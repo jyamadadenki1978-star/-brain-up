@@ -71,7 +71,7 @@ export function App() {
 
   const [digitLevel, setDigitLevel] = useState<number>(() => Number(localStorage.getItem('wm_level')) || 3);
   const [digitBest, setDigitBest] = useState<number>(() => Number(localStorage.getItem('wm_best')) || 0);
-  const [panelLevel, setPanelLevel] = useState<number>(() => Number(localStorage.getItem('pm_level')) || 3);
+  const [panelLevel, setPanelLevel] = useState<number>(() => Number(localStorage.getItem('pm_level')) || 2);
   const [panelBest, setPanelBest] = useState<number>(() => Number(localStorage.getItem('pm_best')) || 0);
 
   const [phase, setPhase] = useState<'idle' | 'showing' | 'input' | 'result'>('idle');
@@ -277,18 +277,19 @@ export function App() {
       setPhase('showing');
       setTimeout(() => setPhase('input'), Math.max(1200, digitLevel * 550));
     } else if (gameMode === 'panels') {
+      const totalCells = panelLevel <= 2 ? 4 : 9;
       const cells: number[] = [];
       while (cells.length < panelLevel) {
-        const c = Math.floor(Math.random() * 9);
+        const c = Math.floor(Math.random() * totalCells);
         if (cells[cells.length - 1] !== c) cells.push(c);
       }
       setSequence(cells);
       setPhase('showing');
       cells.forEach((cellIdx, stepIdx) => {
-        setTimeout(() => { setLitCell(cellIdx); playTone('flash', muted, cellIdx); }, stepIdx * 650 + 300);
-        setTimeout(() => setLitCell(null), stepIdx * 650 + 750);
+        setTimeout(() => { setLitCell(cellIdx); playTone('flash', muted, cellIdx); }, stepIdx * 1100 + 400);
+        setTimeout(() => setLitCell(null), stepIdx * 1100 + 950);
       });
-      setTimeout(() => { setLitCell(null); setPhase('input'); }, cells.length * 650 + 450);
+      setTimeout(() => { setLitCell(null); setPhase('input'); }, cells.length * 1100 + 550);
     }
   };
 
@@ -585,10 +586,10 @@ export function App() {
 
                 {phase === 'showing' && gameMode === 'panels' && (
                   <div className="center-box">
-                    <div className="kid-guide-badge watch">👀 {lang === 'ja' ? 'ひかった ばしょを みてね！' : 'Watch the glowing panels!'}</div>
-                    <div className="panel-grid">
-                      {Array.from({ length: 9 }).map((_, idx) => (
-                        <div key={idx} className={litCell === idx ? `panel-cell lit ${NUM_COLORS[idx]}` : 'panel-cell'}>{litCell === idx ? '✨' : ''}</div>
+                    <div className="kid-guide-badge watch">👀 {lang === 'ja' ? 'ゆっくり みてね！ ひかった ばしょを おぼえよう' : 'Watch carefully!'}</div>
+                    <div className="panel-grid" style={{ gridTemplateColumns: panelLevel <= 2 ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)' }}>
+                      {Array.from({ length: panelLevel <= 2 ? 4 : 9 }).map((_, idx) => (
+                        <div key={idx} className={litCell === idx ? `panel-cell lit ${NUM_COLORS[idx]}` : 'panel-cell'}>{litCell === idx ? '🌟' : ''}</div>
                       ))}
                     </div>
                   </div>
@@ -609,10 +610,10 @@ export function App() {
                 {phase === 'input' && gameMode === 'panels' && (
                   <div className="center-box">
                     <div className="kid-guide-badge tap">👆 {lang === 'ja' ? `ひかった ばしょを おしてね！（あと ${sequence.length - userInput.length}こ）` : `Tap the panels! (${sequence.length - userInput.length} left)`}</div>
-                    <div className="panel-grid">
-                      {Array.from({ length: 9 }).map((_, idx) => {
+                    <div className="panel-grid" style={{ gridTemplateColumns: panelLevel <= 2 ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)' }}>
+                      {Array.from({ length: panelLevel <= 2 ? 4 : 9 }).map((_, idx) => {
                         const orderIdx = userInput.indexOf(idx);
-                        return <button key={idx} className={orderIdx !== -1 ? 'panel-cell tapped' : 'panel-cell interactive'} onClick={() => handleMemorySelect(idx)}>{orderIdx !== -1 ? `${orderIdx + 1}` : ''}</button>;
+                        return <button key={idx} className={orderIdx !== -1 ? 'panel-cell tapped' : 'panel-cell interactive'} onClick={() => handleMemorySelect(idx)}>{orderIdx !== -1 ? `⭐${orderIdx + 1}` : ''}</button>;
                       })}
                     </div>
                   </div>
