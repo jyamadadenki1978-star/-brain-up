@@ -569,12 +569,14 @@ export function App() {
 
                 {phase === 'idle' && (
                   <div className="center-box">
-                    <button className="bouncy-btn btn-pink" onClick={startMemoryRound}>{t.startBtn}</button>
+                    <div className="kid-guide-badge">👇 {lang === 'ja' ? 'したの ボタンを おして スタート！' : 'Tap START below!'}</div>
+                    <button className="bouncy-btn btn-pink pulse-guide" onClick={startMemoryRound}>{t.startBtn}</button>
                   </div>
                 )}
 
                 {phase === 'showing' && gameMode === 'digits' && (
                   <div className="center-box">
+                    <div className="kid-guide-badge watch">👀 {lang === 'ja' ? 'すうじを おぼえてね！' : 'Remember the numbers!'}</div>
                     <div className="flash-board pop-in">
                       {sequence.map((num, idx) => <span key={idx} className={`flash-ball ${NUM_COLORS[(num - 1) % 9]}`}>{num}</span>)}
                     </div>
@@ -583,6 +585,7 @@ export function App() {
 
                 {phase === 'showing' && gameMode === 'panels' && (
                   <div className="center-box">
+                    <div className="kid-guide-badge watch">👀 {lang === 'ja' ? 'ひかった ばしょを みてね！' : 'Watch the glowing panels!'}</div>
                     <div className="panel-grid">
                       {Array.from({ length: 9 }).map((_, idx) => (
                         <div key={idx} className={litCell === idx ? `panel-cell lit ${NUM_COLORS[idx]}` : 'panel-cell'}>{litCell === idx ? '✨' : ''}</div>
@@ -593,6 +596,7 @@ export function App() {
 
                 {phase === 'input' && gameMode === 'digits' && (
                   <div className="center-box">
+                    <div className="kid-guide-badge tap">👆 {lang === 'ja' ? `おなじ じゅんばんに おしてね！（あと ${sequence.length - userInput.length}こ）` : `Tap in order! (${sequence.length - userInput.length} left)`}</div>
                     <div className="input-preview">
                       {Array.from({ length: sequence.length }).map((_, i) => <span key={i} className={userInput[i] ? 'slot filled pop-in' : 'slot'}>{userInput[i] ?? '？'}</span>)}
                     </div>
@@ -604,6 +608,7 @@ export function App() {
 
                 {phase === 'input' && gameMode === 'panels' && (
                   <div className="center-box">
+                    <div className="kid-guide-badge tap">👆 {lang === 'ja' ? `ひかった ばしょを おしてね！（あと ${sequence.length - userInput.length}こ）` : `Tap the panels! (${sequence.length - userInput.length} left)`}</div>
                     <div className="panel-grid">
                       {Array.from({ length: 9 }).map((_, idx) => {
                         const orderIdx = userInput.indexOf(idx);

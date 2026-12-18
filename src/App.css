@@ -1912,3 +1912,82 @@ body {
   justify-content: center;
   font-size: 1.35rem;
 }
+
+/* === スマホ一画面フィット＆子ども向けガイド === */
+.kid-guide-badge {
+  background: #fff3cd;
+  color: #856404;
+  border: 2px solid #ffeeba;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.kid-guide-badge.watch {
+  background: #e3f2fd;
+  color: #0d47a1;
+  border-color: #90caf9;
+}
+.kid-guide-badge.tap {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border-color: #a5d6a7;
+}
+.pulse-guide {
+  animation: pulseBtn 1.5s infinite;
+}
+@keyframes pulseBtn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@media (max-width: 600px) {
+  .app-shell, .game-frame {
+    padding-top: 6px !important;
+    padding-bottom: 8px !important;
+  }
+  .boss-bar-card {
+    padding: 8px 10px !important;
+    margin-bottom: 6px !important;
+  }
+  .mode-grid {
+    gap: 5px !important;
+    margin-bottom: 8px !important;
+  }
+  .mode-btn {
+    padding: 7px 6px !important;
+    font-size: 0.82rem !important;
+  }
+  .stats-row {
+    margin-bottom: 6px !important;
+  }
+  .panel-grid {
+    width: min(64vw, 225px) !important;
+    height: min(64vw, 225px) !important;
+    gap: 8px !important;
+    margin: 4px auto !important;
+  }
+  .panel-cell {
+    min-height: 0 !important;
+    height: 100% !important;
+    font-size: 1.3rem !important;
+    border-width: 3px !important;
+  }
+  .numpad {
+    gap: 6px !important;
+    max-width: 260px !important;
+    margin: 4px auto !important;
+  }
+  .candy-btn {
+    padding: 10px 0 !important;
+    font-size: 1.25rem !important;
+  }
+  .logic-card {
+    padding: 10px !important;
+  }
+  .logic-emoji {
+    font-size: 2.4rem !important;
+  }
+}
