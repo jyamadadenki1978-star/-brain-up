@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import type { LangCode } from './i18n';
 
 const LANG_BCP47: Record<LangCode, string> = {
@@ -50,12 +52,30 @@ function pickBestVoice(langCode: string): SpeechSynthesisVoice | null {
 }
 
 let speakTimer: ReturnType<typeof setTimeout> | null = null;
-(window as any).__(window as any).__currentUttr = null;
+(window as any).__currentUttr = null;
 
 export async function speakText(text: string, muted: boolean, lang: LangCode = 'ja') {
   if (muted || typeof window === 'undefined') return;
   const reading = toNaturalReading(text, lang);
   if (!reading.trim()) return;
+
+  const bcp47 = LANG_BCP47[lang];
+
+  if (Capacitor.isNativePlatform()) {
+    try {
+      await TextToSpeech.stop().catch(() => {});
+      await TextToSpeech.speak({
+        text: reading,
+        lang: bcp47,
+        rate: 0.95,
+        pitch: 1.02,
+        volume: 1.0,
+        category: 'playback',
+        queueStrategy: 0,
+      });
+      return;
+    } catch {}
+  }
 
   if (!('speechSynthesis' in window)) return;
   try {
@@ -67,7 +87,6 @@ export async function speakText(text: string, muted: boolean, lang: LangCode = '
         if (window.speechSynthesis.paused) {
           window.speechSynthesis.resume();
         }
-        const bcp47 = LANG_BCP47[lang];
         const uttr = new SpeechSynthesisUtterance(reading);
         uttr.lang = bcp47;
         const bestVoice = pickBestVoice(bcp47);
