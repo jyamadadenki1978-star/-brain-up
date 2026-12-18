@@ -1,3 +1,4 @@
+import { MAMA_STORIES } from './mamaStories';
 import type { LangCode, RegionCode } from './i18n';
 
 export type Topic =
@@ -321,7 +322,6 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     ],
   },
 };
-
 export function getOfflineCounselorReply(
   _question: string,
   topic: Topic,
@@ -331,8 +331,10 @@ export function getOfflineCounselorReply(
 ): string {
   const list = REPLIES[topic]?.[lang] || REPLIES.general[lang] || REPLIES.general.en;
   const main = list[turnCount % list.length];
+  const stories = MAMA_STORIES[topic]?.[lang] || MAMA_STORIES[topic]?.ja || MAMA_STORIES.general?.[lang] || MAMA_STORIES.general?.ja || [];
+  const story = stories.length > 0 ? '\n\n' + stories[turnCount % stories.length] : '';
   if (topic === 'support' || turnCount === 1) {
-    return `${main}\n\n${REGION_SUPPORT_INFO[region]}`;
+    return `${main}${story}\n\n${REGION_SUPPORT_INFO[region]}`;
   }
-  return main;
+  return `${main}${story}`;
 }
