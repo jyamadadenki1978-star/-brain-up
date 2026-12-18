@@ -14,222 +14,325 @@ export type Topic =
   | 'general';
 
 export function detectTopic(text: string, lastTopic: Topic): Topic {
-  const t = text.toLowerCase();
-  if (/支援|相談|窓口|病院|療育|センター|受給者証|support|help|clinic|hospital|apoyo|ayuda|apoio|ajuda|hỗ trợ|bệnh viện|帮助|医院|咨询/.test(t)) return 'support';
-  if (/弟|妹|兄|姉|きょうだい|いじめ|叩く|たた|蹴る|喧嘩|けんか|sibling|brother|sister|hit|hermano|irmão|em|打/.test(t)) return 'sibling';
-  if (/学校|園|行きたくない|登校|不登校|先生|school|escuela|escola|trường|学校|上学/.test(t)) return 'school';
-  if (/朝|起きない|支度|遅刻|着替え|morning|wake|mañana|manhã|sáng|早上/.test(t)) return 'morning';
-  if (/怒鳴|自己嫌悪|イライラ|叱|怒り|限界|つらい|しんどい|angry|yell|stress|enojo|raiva|nóng|发火|生气/.test(t)) return 'anger';
-  if (/宿題|勉強|プリント|集中|homework|study|tarea|lição|bài tập|作业/.test(t)) return 'homework';
-  if (/寝ない|睡眠|夜ふかし|起きる|sleep|bed|dormir|ngủ|睡觉/.test(t)) return 'sleep';
-  if (/食べない|偏食|食事|ごはん|eat|food|comer|ăn|吃饭/.test(t)) return 'eat';
-  if (/友達|ともだち|トラブル|他害|集団|friend|amigo|bạn|朋友/.test(t)) return 'friend';
-  if (/パニック|癇癪|かんしゃく|泣き止まない|暴れる|panic|tantrum|meltdown|berrinche|crise|hoảng loạn|崩溃/.test(t)) return 'panic';
-  return lastTopic;
+  const s = text.toLowerCase();
+  if (/支援|相談|窓口|病院|療育|センター|support|center|clinic|ayuda|apoyo|hỗ trợ|支持|지원|tulong|ช่วยเหลือ/.test(s)) return 'support';
+  if (/パニック|かんしゃく|泣|叫|暴|tantrum|meltdown|cry|crisis|rabia|birra|khủng hoảng|崩溃|떼쓰|패닉|iyak|อาละวาด|ร้องไห้/.test(s)) return 'panic';
+  if (/学校|園|登校|集団|先生|school|class|teacher|escuela|escola|trường|学校|학교|eskwela|โรงเรียน/.test(s)) return 'school';
+  if (/友達|友だち|コミュニケーション|言葉|話|friend|speech|talk|amigo|fala|bạn|朋友|친구|kaibigan|เพื่อน/.test(s)) return 'friend';
+  if (/怒|イライラ|叱|責|罪悪感|angry|temper|guilt|enojo|culpa|giận|自责|화|자책|galit|โกรธ/.test(s)) return 'anger';
+  if (/兄弟|姉妹|妹|弟|兄|姉|sibling|brother|sister|hermano|irmão|anh em|兄弟|동생|kapatid|พี่น้อง/.test(s)) return 'sibling';
+  if (/朝|支度|起き|時間|morning|wake|mañana|manhã|sáng|早上|아침|umaga|เช้า/.test(s)) return 'morning';
+  if (/宿題|勉強|集中|homework|study|tarea|lição|bài tập|作业|숙제|takdang|การบ้าน/.test(s)) return 'homework';
+  if (/寝|睡眠|夜|sleep|bed|dormir|ngủ|睡觉|잠|tulog|นอน/.test(s)) return 'sleep';
+  if (/食べ|食事|偏食|eat|food|meal|comer|ăn|吃饭|밥|kain|กิน/.test(s)) return 'eat';
+  return lastTopic || 'general';
 }
 
 const REGION_SUPPORT_INFO: Record<RegionCode, string> = {
   JP:
     '📍 [Japan / 日本]\n' +
-    '• Municipal Health Center (市区町村 保健センター / 子育て支援課) - Free consultation\n' +
-    '• Child Development Support Center (児童発達支援センター)\n' +
-    '• Yorisoi Multilingual Hotline: 0120-279-338 (Free / JA, EN, ES, PT, VI, ZH)',
+    '• 市区町村 保健センター / 子育て支援課 (Municipal Health Center - Free)\n' +
+    '• 児童発達支援センター (Child Development Support Center)\n' +
+    '• よりそいホットライン / Yorisoi Multilingual Hotline: 0120-279-338 (無料・多言語対応)',
   NA:
     '📍 [US & Canada / 北米]\n' +
-    '• US: Local School District Early Intervention / Special Education (IDEA) & CDC "Learn the Signs. Act Early."\n' +
-    '• US Crisis & Family Support: Contact local emergency services or 211 (Free 24/7 local resources)\n' +
+    '• US: Local School District Early Intervention / Special Education (IDEA) & CDC\n' +
+    '• US Family Support: 211 (Free 24/7 local resources)\n' +
     '• Canada: Provincial Child Development Services & Kids Help Phone (1-800-668-6868)',
   LATAM:
     '📍 [Latin America / 中南米]\n' +
-    '• Brazil (SUS - Free): CAPSij (Centro de Atenção Psicossocial Infantojuvenil), APAE, CRAS\n' +
-    '• Mexico / Spanish-speaking: DIF (Desarrollo Integral de la Familia), CRIT Teletón, Centros de Salud Pública',
+    '• Brazil (SUS - Free): CAPSij, APAE, CRAS\n' +
+    '• Spanish-speaking: DIF, CRIT Teletón, Centros de Salud Pública',
   EU:
     '📍 [Europe & UK / 欧州・英国]\n' +
-    '• UK: NHS GP / Health Visitor, Local Council SENDIASS (Free Special Educational Needs advice)\n' +
-    '• EU: Public Pediatrician (Kinderarzt / Pédiatre / Pediatra) & Early Intervention Centers (Frühförderung / CAMSP / Atención Temprana)',
+    '• UK: NHS GP / Health Visitor, Local Council SENDIASS\n' +
+    '• EU: Public Pediatrician & Early Intervention Centers (Frühförderung / CAMSP / Atención Temprana)',
   SEA:
     '📍 [Southeast Asia / 東南アジア]\n' +
-    '• Vietnam: Bệnh viện Nhi Trung ương (Hà Nội), Bệnh viện Nhi Đồng 1 & 2 (TP.HCM), Vietnam Autism Network (VAN)\n' +
-    '• Philippines / Thailand / Others: Public Pediatric Developmental Clinics & National Autism Societies',
+    '• Philippines: Public Pediatric Developmental Clinics & Autism Society Philippines\n' +
+    '• Thailand: Rajanukul Institute & Public Child Development Clinics\n' +
+    '• Vietnam: Bệnh viện Nhi Trung ương / Nhi Đồng 1 & 2',
   CN:
     '📍 [China / 中国・華語圏]\n' +
-    '• Public Maternal & Child Health Hospital (公立 妇幼保健院 儿童保健科)\n' +
-    '• Children’s Hospital Developmental Behavioral Pediatrics (公立儿童医院 发育行为儿科)\n' +
-    '• China Disabled Persons’ Federation (中国残联) - Free child rehabilitation subsidy window',
+    '• 公立 妇幼保健院 儿童保健科 / 儿童医院 发育行为儿科\n' +
+    '• 中国残联 儿童康复救助窗口 (Free child rehabilitation subsidy)',
   GLOBAL:
     '📍 [Global / 国際・その他]\n' +
-    '• Local Pediatrician (小児科) or Public Community Health Center (地域保健所)\n' +
-    '• School Counselor / Special Education Coordinator\n' +
+    '• Local Pediatrician or Public Community Health Center\n' +
     '• WHO Caregiver Skills Training (CST) free family program',
 };
 
 const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
   support: {
     ja: ['公的支援につながることは、お母さんとお子さんを守る大切な一歩です🏛️ 診断がまだなくても無料で相談できます。'],
-    en: ['Connecting with public support is a vital step to protect both you and your child 🏛️ Free consultations are available even without a formal diagnosis.'],
-    es: ['Conectar con el apoyo público es un paso muy importante para protegerte a ti y a tu hijo 🏛️ Hay consultas gratuitas incluso sin diagnóstico.'],
-    pt: ['Buscar apoio na rede pública é um passo fundamental para proteger você e seu filho 🏛️ O atendimento é gratuito mesmo sem diagnóstico.'],
+    en: ['Connecting with public support is a vital step to protect both you and your child 🏛️ Free consultations are available even without a diagnosis.'],
+    es: ['Conectar con el apoyo público es un paso muy importante 🏛️ Hay consultas gratuitas incluso sin diagnóstico.'],
+    pt: ['Buscar apoio na rede pública é um passo fundamental 🏛️ O atendimento é gratuito mesmo sem diagnóstico.'],
     vi: ['Kết nối với cơ quan hỗ trợ công lập là bước quan trọng bảo vệ mẹ và bé 🏛️ Mẹ được tư vấn miễn phí ngay cả khi chưa có chẩn đoán.'],
     zh: ['寻求公办机构的支持是保护妈妈和孩子的重要一步🏛️ 即使还没有正式诊断，也可以免费咨询。'],
-    ko: ['寻求公办机构的支持是保护妈妈和孩子的重要一步🏛️ 即使还没有正式诊断，也可以免费咨询。'],
-    tl: ['寻求公办机构的支持是保护妈妈和孩子的重要一步🏛️ 即使还没有正式诊断，也可以免费咨询。'],
-    th: ['寻求公办机构的支持是保护妈妈和孩子的重要一步🏛️ 即使还没有正式诊断，也可以免费咨询。'],
-  },
-  sibling: {
-    ja: [
-      '下の子への攻撃は心が痛みますよね😢 まずは無言で間に割って入り、物理的に部屋や遊び場を分けることから始めましょう。',
-      '現実的に止める3ステップ🛡️\n① 興奮中は説教せず無言で引き離す\n② 「お兄ちゃん（お姉ちゃん）だから」は封印し、「手は出さない約束」と短く伝える\n③ 1日5分だけ上の子と1対1の特別タイムを作る。',
-    ],
-    en: [
-      'Seeing sibling aggression is heartbreaking 😢 Start by calmly stepping between them without lecturing and separating their spaces.',
-      '3 Practical Steps 🛡️\n① Separate them quietly during a meltdown (words escalate anger)\n② Avoid "You are the older one"; state the simple rule: "Hands are not for hitting"\n③ Give the older child 5 minutes of 1-on-1 special time daily.',
-    ],
-    es: [
-      'Ver agresiones entre hermanos duele mucho 😢 Primero sepáralos físicamente en silencio sin dar sermones.',
-      '3 pasos prácticos 🛡️\n① Sepáralos con calma durante la crisis\n② Evita decir "Eres el mayor"; di corto: "No se pega"\n③ Dedica 5 minutos diarios exclusivos solo al hijo mayor.',
-    ],
-    pt: [
-      'Ver agressões entre irmãos desgasta muito 😢 Primeiro separe-os fisicamente em silêncio, sem dar sermão na hora.',
-      '3 passos práticos 🛡️\n① Separe os ambientes com calma durante a crise\n② Evite "Você é o mais velho"; diga curto: "Não pode bater"\n③ Reserve 5 minutos por dia de atenção exclusiva só para o mais velho.',
-    ],
-    vi: [
-      'Khi bé lớn đánh em nhỏ, mẹ chắc hẳn rất đau lòng 😢 Trước tiên mẹ hãy nhẹ nhàng tách hai bé sang hai không gian khác nhau nhé.',
-      '3 bước ngăn chặn thực tế 🛡️\n① Không mắng dài dòng lúc bé đang nóng giận, hãy tách hai bé ra\n② Tránh nói "Con là anh/chị", chỉ nhắc ngắn gọn: "Không được đánh em"\n③ Dành 5 phút mỗi ngày chơi riêng với bé lớn.',
-    ],
-    zh: [
-      '看到老大欺负老二，妈妈一定非常心痛😢 请先保持冷静，默默走到中间将两个孩子物理隔开。',
-      '现实中有效制止的3个步骤🛡️\n① 情绪激动时不要讲大道理，直接带到不同房间分开\n② 不说“你是哥哥/姐姐”，只简短重申规则：“不能动手打人”\n③ 每天抽出5分钟只陪伴老大一人的专属时间。',
-    ],
-    ko: [
-      '看到老大欺负老二，妈妈一定非常心痛😢 请先保持冷静，默默走到中间将两个孩子物理隔开。',
-      '现实中有效制止的3个步骤🛡️\n① 情绪激动时不要讲大道理，直接带到不同房间分开\n② 不说“你是哥哥/姐姐”，只简短重申规则：“不能动手打人”\n③ 每天抽出5分钟只陪伴老大一人的专属时间。',
-    ],
-    tl: [
-      '看到老大欺负老二，妈妈一定非常心痛😢 请先保持冷静，默默走到中间将两个孩子物理隔开。',
-      '现实中有效制止的3个步骤🛡️\n① 情绪激动时不要讲大道理，直接带到不同房间分开\n② 不说“你是哥哥/姐姐”，只简短重申规则：“不能动手打人”\n③ 每天抽出5分钟只陪伴老大一人的专属时间。',
-    ],
-    th: [
-      '看到老大欺负老二，妈妈一定非常心痛😢 请先保持冷静，默默走到中间将两个孩子物理隔开。',
-      '现实中有效制止的3个步骤🛡️\n① 情绪激动时不要讲大道理，直接带到不同房间分开\n② 不说“你是哥哥/姐姐”，只简短重申规则：“不能动手打人”\n③ 每天抽出5分钟只陪伴老大一人的专属时间。',
-    ],
+    ko: ['공공 지원 기관과 연결되는 것은 엄마와 아이를 지키는 소중한 첫걸음입니다 🏛️ 진단이 아직 없어도 무료로 상담할 수 있어요.'],
+    tl: ['Ang paglapit sa public support ay mahalagang hakbang para sa iyo at sa anak mo 🏛️ Libre ang konsultasyon kahit wala pang diagnosis.'],
+    th: ['การติดต่อศูนย์ช่วยเหลือภาครัฐเป็นก้าวสำคัญที่ช่วยปกป้องทั้งคุณแม่และลูกค่ะ 🏛️ ปรึกษาได้ฟรีแม้ยังไม่มีใบวินิจฉัย'],
   },
   panic: {
-    ja: ['パニック中は言葉が入りません😭 ①説得を止める、②危険な物だけ遠ざけて静かに見守る、③落ち着いてから冷たいお茶を差し出す、の3つだけで十分です。'],
-    en: ['During a meltdown, the brain cannot process words 😭 ① Stop lecturing, ② Remove dangerous items and stay calm nearby, ③ Offer cool water once calm.'],
-    es: ['Durante una crisis el cerebro no procesa palabras 😭 ① Deja de explicar, ② Aleja objetos peligrosos y acompaña en silencio, ③ Ofrece agua fresca al calmarse.'],
-    pt: ['Durante uma crise o cérebro não processa palavras 😭 ① Pare de explicar, ② Afaste objetos perigosos e observe em silêncio, ③ Ofereça água fresca quando acalmar.'],
-    vi: ['Khi bé hoảng loạn, não bộ không tiếp nhận lời nói 😭 ① Ngừng giải thích, ② Cất đồ nguy hiểm và giữ bình tĩnh, ③ Đưa nước mát khi bé dịu lại.'],
-    zh: ['情绪崩溃时大脑无法听进道理😭 ①停止说教，②移开危险物品并安静陪伴，③等孩子平静后再递上一杯水即可。'],
-    ko: ['情绪崩溃时大脑无法听进道理😭 ①停止说教，②移开危险物品并安静陪伴，③等孩子平静后再递上一杯水即可。'],
-    tl: ['情绪崩溃时大脑无法听进道理😭 ①停止说教，②移开危险物品并安静陪伴，③等孩子平静后再递上一杯水即可。'],
-    th: ['情绪崩溃时大脑无法听进道理😭 ①停止说教，②移开危险物品并安静陪伴，③等孩子平静后再递上一杯水即可。'],
-  },
-  anger: {
-    ja: ['毎日ギリギリで踏ん張っているからこそ感情が溢れるのです💐 怒鳴りそうになったら「ママちょっとトイレ！」と宣言して6秒だけ離れて深呼吸してくださいね。'],
-    en: ['You are carrying so much every day 💐 When you feel ready to yell, say "Mommy needs 6 seconds" and step into another room to breathe.'],
-    es: ['Llevas mucha carga cada día 💐 Cuando sientas que vas a gritar, di "Mamá vuelve en 6 segundos" y sal a respirar un momento.'],
-    pt: ['Você carrega muito todos os dias 💐 Quando sentir que vai gritar, diga "Mamãe já volta" e saia por 6 segundos para respirar.'],
-    vi: ['Mẹ đã cố gắng quá sức mỗi ngày rồi 💐 Khi sắp nổi nóng, mẹ hãy nói "Mẹ đi vệ sinh một chút" và rời đi 6 giây để hít thở nhé.'],
-    zh: ['妈妈每天都在全力以赴💐 快要发火时，请说“妈妈去趟洗手间”，离开现场6秒钟深呼吸一下吧。'],
-    ko: ['妈妈每天都在全力以赴💐 快要发火时，请说“妈妈去趟洗手间”，离开现场6秒钟深呼吸一下吧。'],
-    tl: ['妈妈每天都在全力以赴💐 快要发火时，请说“妈妈去趟洗手间”，离开现场6秒钟深呼吸一下吧。'],
-    th: ['妈妈每天都在全力以赴💐 快要发火时，请说“妈妈去趟洗手间”，离开现场6秒钟深呼吸一下吧。'],
+    ja: [
+      'パニックやかんしゃくの嵐の中、本当によく耐えていますね🫂 嵐が過ぎるまでは「説得」はお休みして、安全な場所で「そばにいるよ」と静かに見守るだけで100点です。',
+      '落ち着いてきたら、言葉で叱る代わりに「びっくりしたね」「いやだったね」と気持ちを短く代弁してあげると、少しずつ切り替えやすくなります。',
+    ],
+    en: [
+      'You are doing so well weathering this storm 🫂 While a meltdown is peaking, pause explanations—just keep them safe and stay calmly nearby.',
+      'Once calm returns, name their feeling simply ("That was frustrating") instead of lecturing. That helps their brain recover.',
+    ],
+    es: [
+      'Estás resistiendo una tormenta muy difícil 🫂 Durante la crisis, evita dar sermones; solo mantén un espacio seguro y quédate cerca con calma.',
+      'Cuando pase la tormenta, ponle nombre corto a su emoción ("Te sentiste frustrado") en lugar de regañar.',
+    ],
+    pt: [
+      'Você está enfrentando uma tempestade difícil com muita força 🫂 Durante a crise, evite explicações longas; apenas garanta segurança e fique por perto.',
+      'Depois que acalmar, nomeie o sentimento de forma simples ("Você ficou frustrado") em vez de dar bronca.',
+    ],
+    vi: [
+      'Mẹ đã rất kiên cường khi đối mặt với cơn khủng hoảng của con 🫂 Lúc con đang bùng nổ, hãy tạm dừng giải thích và chỉ giữ an toàn bên cạnh con.',
+      'Khi con dịu lại, hãy gọi tên cảm xúc ngắn gọn ("Con đang khó chịu đúng không") thay vì mắng con nhé.',
+    ],
+    zh: [
+      '面对孩子的情绪风暴，你已经做得非常棒了🫂 情绪爆发时先暂停讲道理，只要保证安全、安静陪伴在旁边就是满分。',
+      '等孩子平静下来后，用简短的话帮他说出感受（“刚才吓到了吧”），比责备更有帮助。',
+    ],
+    ko: [
+      '아이의 감정 폭풍 속에서 정말 잘 버텨내고 계세요 🫂 패닉이 한창일 때는 훈육을 잠시 멈추고, 안전한 곳에서 조용히 곁을 지켜주는 것만으로 100점입니다.',
+      '진정된 뒤에는 길게 혼내기보다 「속상했구나」「놀랐구나」라고 마음을 짧게 읽어주면 회복이 빨라집니다.',
+    ],
+    tl: [
+      'Napakatatag mo sa gitna ng matinding iyak o meltdown ng anak mo 🫂 Habang galit pa siya, huwag muna magpaliwanag—siguraduhin lang na ligtas siya at manatili sa tabi niya.',
+      'Kapag kalmado na, sabihin nang maikli ang nararamdaman niya ("Nahirapan ka ba?") sa halip na pagalitan.',
+    ],
+    th: [
+      'คุณแม่เก่งมากที่อดทนผ่านพายุอารมณ์ของลูกมาได้ 🫂 ช่วงที่ลูกร้องไห้หนัก ให้พักการสั่งสอนไว้ก่อน แค่ดูแลความปลอดภัยและอยู่ข้างๆ อย่างสงบก็ยอดเยี่ยมแล้วค่ะ',
+      'เมื่อลูกเริ่มสงบลง ลองพูดสั้นๆ แทนความรู้สึก เช่น "ตกใจใช่ไหมลูก" แทนการดุ จะช่วยให้ลูกปรับอารมณ์ได้เร็วขึ้นค่ะ',
+    ],
   },
   school: {
-    ja: ['行き渋りはまず「教えてくれてありがとう」と受け止め、「保健室までママと行く」「1時間目だけ顔を出す」など小さな選択肢を出すのが効果的です🏫'],
-    en: ['Validate their feelings first ("Thank you for telling me"), then offer tiny steps like walking to the school nurse’s office together 🏫'],
-    es: ['Valida su emoción primero ("Gracias por decírmelo") y ofrece pasos pequeños como ir juntos hasta la enfermería 🏫'],
-    pt: ['Valide o sentimento primeiro ("Obrigado por me contar") e ofereça passos pequenos, como ir só até a secretaria juntos 🏫'],
-    vi: ['Mẹ hãy công nhận cảm xúc của con trước, sau đó đưa ra lựa chọn nhỏ như "Mẹ đưa con đến phòng y tế trường nhé" 🏫'],
-    zh: ['请先接纳孩子不想去的情绪，再给出小台阶选择，比如“妈妈陪你走到医务室看看”🏫'],
-    ko: ['请先接纳孩子不想去的情绪，再给出小台阶选择，比如“妈妈陪你走到医务室看看”🏫'],
-    tl: ['请先接纳孩子不想去的情绪，再给出小台阶选择，比如“妈妈陪你走到医务室看看”🏫'],
-    th: ['请先接纳孩子不想去的情绪，再给出小台阶选择，比如“妈妈陪你走到医务室看看”🏫'],
-  },
-  morning: {
-    ja: ['朝の支度は「時計の針が6になるまでに靴下履けるかな？」とゲーム化するか、「🌅 ルーティン」タブの絵カードを1つずつ押してもらうと動けます⏰'],
-    en: ['Turn morning prep into a beat-the-clock game or tap the visual cards one by one in the Routine tab ⏰'],
-    es: ['Convierte la mañana en un juego con reloj o usa las tarjetas visuales de la pestaña Rutina ⏰'],
-    pt: ['Transforme a manhã em brincadeira com relógio ou use os cartões visuais na aba Rotina ⏰'],
-    vi: ['Buổi sáng mẹ hãy biến việc chuẩn bị thành trò chơi hoặc cho bé bấm từng thẻ hình trong mục Thói quen ⏰'],
-    zh: ['早上准备时把催促变成计时小游戏，或者让孩子在每日习惯页面一张张点击图卡吧⏰'],
-    ko: ['早上准备时把催促变成计时小游戏，或者让孩子在每日习惯页面一张张点击图卡吧⏰'],
-    tl: ['早上准备时把催促变成计时小游戏，或者让孩子在每日习惯页面一张张点击图卡吧⏰'],
-    th: ['早上准备时把催促变成计时小游戏，或者让孩子在每日习惯页面一张张点击图卡吧⏰'],
-  },
-  homework: {
-    ja: ['宿題は「名前を書くだけ」「最初の1問だけ」とハードルを下げ、5分タイマーが鳴ったら途中でも終わりにしてOKにしましょう✏️'],
-    en: ['Lower the bar to "just write your name" or "just 1 question" with a 5-minute timer ✏️'],
-    es: ['Baja la meta a "solo escribe tu nombre" o "solo 1 pregunta" con un temporizador de 5 minutos ✏️'],
-    pt: ['Reduza a meta para "só escrever o nome" ou "fazer 1 questão" com timer de 5 minutos ✏️'],
-    vi: ['Mẹ hãy hạ mục tiêu xuống "chỉ viết tên" hoặc "làm 1 câu đầu" với đồng hồ 5 phút nhé ✏️'],
-    zh: ['把作业目标降到“只写名字”或“先做第一题”，配合5分钟计时器吧✏️'],
-    ko: ['把作业目标降到“只写名字”或“先做第一题”，配合5分钟计时器吧✏️'],
-    tl: ['把作业目标降到“只写名字”或“先做第一题”，配合5分钟计时器吧✏️'],
-    th: ['把作业目标降到“只写名字”或“先做第一题”，配合5分钟计时器吧✏️'],
-  },
-  sleep: {
-    ja: ['寝る1時間前から照明を少し暗くし、毎日同じ順番（お風呂→歯磨き→トイレ→絵本1冊）で脳に寝る合図を送ると入眠しやすくなります🌙'],
-    en: ['Dim the lights 1 hour before bed and keep the exact same bedtime sequence every night 🌙'],
-    es: ['Baja las luces 1 hora antes de dormir y mantén exactamente la misma rutina cada noche 🌙'],
-    pt: ['Diminua as luzes 1 hora antes de dormir e mantenha a mesma sequência todas as noites 🌙'],
-    vi: ['Giảm ánh sáng trước khi ngủ 1 tiếng và giữ đúng trình tự quen thuộc mỗi tối nhé 🌙'],
-    zh: ['睡前1小时调暗灯光，每天保持固定的睡前顺序，有助于孩子放松入睡🌙'],
-    ko: ['睡前1小时调暗灯光，每天保持固定的睡前顺序，有助于孩子放松入睡🌙'],
-    tl: ['睡前1小时调暗灯光，每天保持固定的睡前顺序，有助于孩子放松入睡🌙'],
-    th: ['睡前1小时调暗灯光，每天保持固定的睡前顺序，有助于孩子放松入睡🌙'],
-  },
-  eat: {
-    ja: ['偏食は「感覚の特性」です🍚 豆粒サイズだけお皿に乗せて「見るだけでもOK」にし、食べられるものが3種類あれば合格としましょう。'],
-    en: ['Picky eating is sensory sensitivity 🍚 Put a tiny pea-sized piece on the plate just to look at—no pressure to eat.'],
-    es: ['La selectividad alimentaria es sensorial 🍚 Pon un trocito mínimo en el plato solo para mirarlo, sin presionar.'],
-    pt: ['A seletividade alimentar é sensorial 🍚 Coloque uma porção mínima no prato apenas para ele se acostumar visualmente.'],
-    vi: ['Kén ăn là do nhạy cảm giác quan 🍚 Mẹ chỉ cần để một miếng rất nhỏ trên đĩa để bé làm quen bằng mắt nhé.'],
-    zh: ['挑食是感官敏感的特性🍚 只需在盘子里放一小口，哪怕孩子只是看一看也值得表扬。'],
-    ko: ['挑食是感官敏感的特性🍚 只需在盘子里放一小口，哪怕孩子只是看一看也值得表扬。'],
-    tl: ['挑食是感官敏感的特性🍚 只需在盘子里放一小口，哪怕孩子只是看一看也值得表扬。'],
-    th: ['挑食是感官敏感的特性🍚 只需在盘子里放一小口，哪怕孩子只是看一看也值得表扬。'],
+    ja: [
+      '行き渋りや集団での疲れは、お子さんが外で一生懸命がんばっている証拠でもあります🌱 朝は「玄関まで行けたら花丸」のようにハードルを下げて大丈夫です。',
+      '先生には「見通しがあると安心するタイプです」と短いメモで伝えておくと、園や学校でも配慮してもらいやすくなります。',
+    ],
+    en: [
+      'School refusal often means your child is working extra hard to cope in a busy group 🌱 Lower the morning goal to tiny steps—even getting dressed is a win.',
+      'Sharing a short note with teachers about needing clear visual schedules can make school much easier.',
+    ],
+    es: [
+      'Que le cueste ir a la escuela suele significar que hace un esfuerzo enorme en grupo 🌱 Baja la meta de la mañana a pasos muy pequeños.',
+      'Comparte con el maestro una nota corta explicando que necesita anticipación visual.',
+    ],
+    pt: [
+      'A recusa escolar muitas vezes mostra o quanto ele se esforça no grupo 🌱 Reduza a meta da manhã para pequenos passos.',
+      'Envie um bilhete curto à escola explicando que ele se sente mais seguro com rotina visual.',
+    ],
+    vi: [
+      'Việc con ngại đi học cho thấy con đã phải cố gắng rất nhiều ở môi trường tập thể 🌱 Mẹ hãy chia nhỏ mục tiêu buổi sáng thành từng bước thật nhẹ nhàng nhé.',
+      'Mẹ có thể nhắn ngắn gọn cho giáo viên biết con cần được báo trước lịch trình bằng hình ảnh.',
+    ],
+    zh: [
+      '抗拒上学往往说明孩子在集体环境中已经非常努力了🌱 早上可以把目标放低，哪怕只做到穿好衣服也是进步。',
+      '可以给老师写一张简短的纸条，说明孩子有明确的预告和视觉提示会更安心。',
+    ],
+    ko: [
+      '등원이나 등교를 힘들어하는 것은 아이가 밖에서 그만큼 애쓰고 있다는 신호이기도 해요 🌱 아침 목표를 「현관까지만 가보자」처럼 아주 작게 낮춰도 괜찮아요.',
+      '선생님께 「미리 순서를 알려주면 안심하는 아이입니다」라고 짧은 메모를 전달하면 학교에서도 도움을 받기 쉬워집니다.',
+    ],
+    tl: [
+      'Ang pag-ayaw sa eskwela ay madalas senyales na sobrang napapagod siya sa pakikibagay sa grupo 🌱 Gawing maliliit ang goal sa umaga—kahit pagbibihis lang ay panalo na.',
+      'Magbigay ng maikling sulat sa guro na mas panatag siya kapag may malinaw na visual schedule.',
+    ],
+    th: [
+      'การที่ลูกไม่อยากไปโรงเรียน มักแปลว่าลูกต้องใช้พลังอย่างมากในการปรับตัวเข้ากับกลุ่มเพื่อนค่ะ 🌱 ตอนเช้าลองลดเป้าหมายให้เล็กลง แค่แต่งตัวเสร็จก็เก่งมากแล้วค่ะ',
+      'ลองเขียนโน้ตสั้นๆ บอกคุณครูว่าลูกจะสบายใจขึ้นหากรู้ตารางล่วงหน้าด้วยภาพ จะช่วยให้คุณครูดูแลได้ง่ายขึ้นค่ะ',
+    ],
   },
   friend: {
-    ja: ['お友達トラブルは「何があってどう感じたか」を短く聞き取り、次に使う言葉（「やめて」「かして」）を1つだけ練習するのが近道です🤝'],
-    en: ['Listen briefly to how they felt, then practice one simple phrase to use next time, like "Stop please" or "My turn next?" 🤝'],
-    es: ['Escucha cómo se sintió y practica una frase corta para la próxima vez, como "Para por favor" 🤝'],
-    pt: ['Ouça o que ele sentiu e ensine uma frase curta para a próxima vez, como "Para, por favor" 🤝'],
-    vi: ['Lắng nghe cảm xúc của con trước, sau đó dạy con 1 câu ngắn gọn để dùng lần sau nhé 🤝'],
-    zh: ['先倾听孩子的感受，再教给孩子一句下次可以直接使用的简短表达🤝'],
-    ko: ['先倾听孩子的感受，再教给孩子一句下次可以直接使用的简短表达🤝'],
-    tl: ['先倾听孩子的感受，再教给孩子一句下次可以直接使用的简短表达🤝'],
-    th: ['先倾听孩子的感受，再教给孩子一句下次可以直接使用的简短表达🤝'],
+    ja: [
+      'お友達との関わりや言葉の表現は、お子さんのペースで必ず育っていきます🌈 まずは家庭の中で「楽しかったね」「貸してって言えたね」と小さな成功を積み重ねましょう。',
+      'アプリの「😊 きもち読み取り」ゲームで表情のサインを遊びながら練習するのも効果的です。',
+    ],
+    en: [
+      'Social and communication skills grow at each child’s own pace 🌈 Celebrate small wins at home first.',
+      'Playing the Emotion Reading game together is a gentle way to practice social cues.',
+    ],
+    es: [
+      'La comunicación y las amistades crecen al ritmo de cada niño 🌈 Celebra cada pequeño avance en casa.',
+      'Jugar juntos a leer emociones ayuda mucho de forma divertida.',
+    ],
+    pt: [
+      'A comunicação e a socialização crescem no ritmo de cada criança 🌈 Comemore cada pequena conquista em casa.',
+      'Brincar juntos no jogo de ler emoções ajuda bastante.',
+    ],
+    vi: [
+      'Kỹ năng giao tiếp và kết bạn sẽ phát triển theo nhịp riêng của con 🌈 Mẹ hãy khen ngợi những bước tiến nhỏ mỗi ngày nhé.',
+      'Chơi trò đoán cảm xúc cùng con cũng giúp con hiểu nét mặt người khác dễ hơn.',
+    ],
+    zh: [
+      '社交和语言能力都会按照孩子自己的节奏慢慢成长🌈 先在家里多肯定每一次小小的表达。',
+      '一起玩应用里的“情绪识别”小游戏，也能在轻松中练习读懂表情。',
+    ],
+    ko: [
+      '친구 관계와 의사소통은 아이만의 속도로 반드시 자라납니다 🌈 집에서 「재밌었네」「빌려달라고 말했네」처럼 작은 성공부터 칭찬해 주세요.',
+      '앱의 「😊 감정 읽기」 게임으로 표정 신호를 놀이처럼 연습하는 것도 큰 도움이 됩니다.',
+    ],
+    tl: [
+      'Lalago ang komunikasyon at pakikipagkaibigan sa sariling bilis ng anak mo 🌈 Ipagdiwang ang maliliit na tagumpay sa bahay.',
+      'Makatutulong din ang paglalaro ng Emotion Reading game nang magkasama.',
+    ],
+    th: [
+      'ทักษะการสื่อสารและการเข้ากับเพื่อนจะค่อยๆ เติบโตตามจังหวะของลูกเองค่ะ 🌈 เริ่มจากชมเชยความสำเร็จเล็กๆ ในบ้านก่อนนะคะ',
+      'การเล่นเกม "อ่านสีหน้าและอารมณ์" ด้วยกันก็ช่วยฝึกการสังเกตอารมณ์คนอื่นได้อย่างสนุกสนานค่ะ',
+    ],
+  },
+  anger: {
+    ja: [
+      '毎日それだけ真剣にお子さんを守っているからこそ、感情があふれてしまうのです💖 怒りすぎた自分をどうか責めないでください。',
+      '「さっきは大きな声を出してごめんね、大好きだよ」と後から一言伝えられれば、親子の絆はまったく壊れません。',
+    ],
+    en: [
+      'You only feel this frustrated because you care so deeply 💖 Please don’t beat yourself up for losing your temper.',
+      'Saying "I’m sorry I yelled earlier, I love you" afterwards repairs everything and models kindness.',
+    ],
+    es: [
+      'Te sientes así porque te importa muchísimo tu hijo 💖 No te castigues por haber perdido la paciencia.',
+      'Decir después "Perdón por gritar, te quiero mucho" repara el vínculo por completo.',
+    ],
+    pt: [
+      'Você só se sente assim porque ama e se importa demais 💖 Não se culpe por ter perdido a paciência.',
+      'Dizer depois "Desculpa por ter gritado, eu te amo" restaura todo o vínculo.',
+    ],
+    vi: [
+      'Mẹ nóng giận cũng chỉ vì quá lo lắng và yêu thương con thôi 💖 Xin mẹ đừng tự trách mình nhé.',
+      'Sau đó chỉ cần nói "Mẹ xin lỗi vì lúc nãy to tiếng, mẹ yêu con" là tình cảm mẹ con lại ấm áp ngay.',
+    ],
+    zh: [
+      '正是因为你全心全意爱着孩子，才会在疲惫时忍不住发火💖 请千万不要苛责自己。',
+      '事后只要抱抱孩子说一句“刚才妈妈声音太大了对不起，妈妈爱你”，亲子关系就会立刻修复。',
+    ],
+    ko: [
+      '매일 그만큼 진심으로 아이를 지키고 돌보기 때문에 감정이 넘칠 때도 있는 거예요 💖 화낸 자신을 절대 자책하지 마세요.',
+      '나중에 「아까 큰소리 내서 미안해, 사랑해」라고 한마디만 전해주면 부모와 아이의 유대는 절대 무너지지 않습니다.',
+    ],
+    tl: [
+      'Nangyayari lang iyan dahil sobra kang nagmamahal at nag-aalala sa anak mo 💖 Huwag mong sisihin ang sarili mo.',
+      'Ang pagsabi ng "Pasensya na kung napasigaw ako kanina, mahal kita" ay sapat na upang ayusin ang lahat.',
+    ],
+    th: [
+      'ที่เผลอหงุดหงิดไปก็เพราะคุณแม่ทุ่มเทและเป็นห่วงลูกมากที่สุดค่ะ 💖 อย่าโทษตัวเองเลยนะคะ',
+      'หลังจากใจเย็นลง แค่กอดลูกแล้วบอกว่า "ขอโทษที่เมื่อกี้เสียงดังนะ แม่รักหนูนะ" ความสัมพันธ์ก็กลับมาอบอุ่นเหมือนเดิมแล้วค่ะ',
+    ],
+  },
+  sibling: {
+    ja: ['きょうだいそれぞれ特性が違うと大変ですよね🌷 1日5分だけでも「あなただけの時間」を作ると心が安定しやすくなります。'],
+    en: ['Raising siblings with different needs takes huge energy 🌷 Even 5 minutes of 1-on-1 time each day helps.',
+    ],
+    es: ['Criar hermanos con distintas necesidades requiere mucha energía 🌷 Incluso 5 minutos a solas con cada uno ayuda mucho.'],
+    pt: ['Cuidar de irmãos com necessidades diferentes exige muita energia 🌷 Mesmo 5 minutos exclusivos por dia já fazem diferença.'],
+    vi: ['Nuôi dạy các con với tính cách khác nhau thật sự vất vả 🌷 Chỉ cần 5 phút riêng tư mỗi ngày cho từng bé cũng giúp con an tâm hơn.'],
+    zh: ['照顾性格需求不同的兄弟姐妹非常辛苦🌷 每天哪怕抽出5分钟一对一陪伴，孩子也会安心很多。'],
+    ko: ['형제자매마다 특성이 다르면 돌보기가 배로 힘들죠 🌷 하루 5분만이라도 「너만의 시간」을 만들어주면 마음이 한결 편안해집니다.'],
+    tl: ['Mahirap mag-alaga ng magkakapatid na magkaiba ang pangangailangan 🌷 Kahit 5 minutong solo time bawat araw ay malaking tulong na.'],
+    th: ['การดูแลพี่น้องที่นิสัยต่างกันเหนื่อยมากเลยนะคะ 🌷 แค่แบ่งเวลาส่วนตัวให้ลูกคนละ 5 นาทีต่อวัน ก็ช่วยให้ใจเขาสงบขึ้นได้มากค่ะ'],
+  },
+  morning: {
+    ja: ['朝のバタバタは「口で急かす」代わりに、アプリの絵カードルーティンを一緒に指差し確認するとスムーズになります🌅'],
+    en: ['Instead of rushing verbally in the morning, try tapping the visual routine cards together 🌅'],
+    es: ['En lugar de apurar con palabras por la mañana, usen juntos las tarjetas visuales de rutina 🌅'],
+    pt: ['Em vez de apressar falando de manhã, usem juntos os cartões visuais de rotina 🌅'],
+    vi: ['Thay vì giục giã bằng lời vào buổi sáng, mẹ hãy cùng con bấm vào thẻ hình lịch trình nhé 🌅'],
+    zh: ['早上与其用语言催促，不如和孩子一起指着应用里的图卡一项项打卡，会顺畅很多🌅'],
+    ko: ['아침에 말로 재촉하는 대신, 앱의 그림카드 일과표를 함께 손가락으로 짚으며 확인해 보세요 🌅'],
+    tl: ['Sa halip na magmadali sa salita sa umaga, gamitin nang magkasama ang visual routine cards 🌅'],
+    th: ['ตอนเช้าแทนที่จะเร่งด้วยคำพูด ลองชวนลูกใช้นิ้วจิ้มดูบัตรภาพกิจวัตรในแอปไปด้วยกันจะราบรื่นขึ้นเยอะเลยค่ะ 🌅'],
+  },
+  homework: {
+    ja: ['宿題は「2分だけタイマーをかけて1問だけやる」と始めると、脳のエンジンがかかりやすくなります✏️'],
+    en: ['Start homework with a tiny goal: set the visual timer for just 2 minutes and do 1 problem ✏️'],
+    es: ['Empieza la tarea con una meta pequeña: pon el temporizador visual 2 minutos para hacer 1 ejercicio ✏️'],
+    pt: ['Comece a lição com uma meta curta: coloque o timer visual por 2 minutos para fazer 1 questão ✏️'],
+    vi: ['Hãy bắt đầu bài tập bằng mục tiêu nhỏ: bật đồng hồ 2 phút và làm 1 câu thôi nhé ✏️'],
+    zh: ['写作业可以从“先开2分钟计时器只做1道题”开始，大脑更容易进入状态✏️'],
+    ko: ['숙제는 「2분만 타이머를 켜고 딱 1문제만 풀자」라고 시작하면 두뇌 엔진이 훨씬 쉽게 켜집니다 ✏️'],
+    tl: ['Simulan ang takdang-aralin sa maliit na goal: mag-timer ng 2 minuto para sa 1 tanong lang ✏️'],
+    th: ['การบ้านลองเริ่มจากเป้าหมายเล็กๆ เช่น ตั้งนาฬิกาภาพ 2 นาทีแล้วทำแค่ 1 ข้อ สมองจะเริ่มทำงานได้ง่ายขึ้นค่ะ ✏️'],
+  },
+  sleep: {
+    ja: ['寝る前は「お風呂→歯みがき→おやすみ」の順番を毎日同じにして、深呼吸タイマーでゆっくりクールダウンしましょう🌙'],
+    en: ['Keep the bedtime order identical every night and use the breathing balloon timer to wind down 🌙'],
+    es: ['Mantén el mismo orden cada noche y usa el globo de respiración para relajarse antes de dormir 🌙'],
+    pt: ['Mantenha a mesma ordem todas as noites e use o balão de respiração para relaxar 🌙'],
+    vi: ['Hãy giữ đúng thứ tự trước khi ngủ mỗi tối và dùng bóng thở thư giãn cùng con nhé 🌙'],
+    zh: ['睡前保持每天相同的顺序，再用深呼吸气球计时器慢慢放松下来吧🌙'],
+    ko: ['자기 전에는 「목욕→양치→잘 자요」 순서를 매일 똑같이 유지하고, 심호흡 풍선으로 천천히 진정해 보세요 🌙'],
+    tl: ['Panatilihing pareho ang pagkakasunod-sunod bago matulog at gamitin ang breathing balloon timer 🌙'],
+    th: ['ก่อนนอนให้เรียงลำดับเดิมทุกคืน แล้วใช้ตัวจับเวลาเป่าลูกโป่งหายใจลึกๆ เพื่อผ่อนคลายก่อนนอนนะคะ 🌙'],
+  },
+  eat: {
+    ja: ['偏食は感覚の敏感さから来ることが多いので、無理に食べさせず「一口見られたね・匂いを嗅げたね」で十分花丸です🍽️'],
+    en: ['Picky eating often comes from sensory sensitivity. Even smelling or looking at a new food is great progress 🍽️'],
+    es: ['La selectividad alimentaria suele venir de sensibilidad sensorial. Incluso oler o mirar un alimento nuevo es un avance 🍽️'],
+    pt: ['A seletividade alimentar muitas vezes vem da sensibilidade sensorial. Só cheirar ou olhar já é um ótimo passo 🍽️'],
+    vi: ['Kén ăn thường do nhạy cảm giác quan, mẹ đừng ép con mà hãy khen ngợi dù con chỉ nhìn hay ngửi thử món mới 🍽️'],
+    zh: ['挑食很多时候源于感官敏感，不要强迫进食，能看一看、闻一闻就已经很棒了🍽️'],
+    ko: ['편식은 감각 예민함에서 오는 경우가 많으니 억지로 먹이지 마시고 「한 번 쳐다봤네・냄새 맡았네」만으로도 충분히 칭찬해 주세요 🍽️'],
+    tl: ['Ang pagiging pihikan sa pagkain ay madalas dahil sa sensory sensitivity. Kahit pag-amoy o pagtingin sa bagong pagkain ay magandang simula na 🍽️'],
+    th: ['การเลือกกินมักเกิดจากประสาทสัมผัสที่ไวต่อสิ่งเร้า อย่าบังคับนะคะ แค่ลูกยอมมองหรือดมอาหารใหม่ๆ ก็เก่งมากแล้วค่ะ 🍽️'],
   },
   general: {
-    ja: ['毎日1人でたくさんのことを抱えて、本当にお疲れさまです💐 言葉にしづらいモヤモヤも、ここでは全部吐き出して大丈夫ですよ。'],
-    en: ['You are doing an amazing job carrying so much 💐 Feel free to share any worry here without judgment.'],
-    es: ['Estás haciendo un gran trabajo cargando tanto cada día 💐 Desahógate aquí con total confianza.'],
-    pt: ['Você está fazendo um trabalho incrível carregando tanta coisa 💐 Pode desabafar aqui sem medo.'],
-    vi: ['Mẹ đã vất vả nhiều rồi khi gánh vác mọi thứ 💐 Hãy chia sẻ bất cứ điều gì mẹ lo lắng ở đây nhé.'],
-    zh: ['妈妈一个人承担了这么多，真的辛苦了💐 在这里可以毫无顾虑地倾诉任何烦恼。'],
-    ko: ['妈妈一个人承担了这么多，真的辛苦了💐 在这里可以毫无顾虑地倾诉任何烦恼。'],
-    tl: ['妈妈一个人承担了这么多，真的辛苦了💐 在这里可以毫无顾虑地倾诉任何烦恼。'],
-    th: ['妈妈一个人承担了这么多，真的辛苦了💐 在这里可以毫无顾虑地倾诉任何烦恼。'],
+    ja: [
+      'お話ししてくださってありがとうございます🌷 毎日お子さんのことを一番に考えているあなたは本当に素敵です。まずはご自身の心と体を休めてくださいね。',
+      '具体的な地域や都道府県を入力すると、上のボタンから近くの公的相談窓口や小児科クリニックもすぐに探せますよ。',
+    ],
+    en: [
+      'Thank you for sharing 🌷 You are doing a wonderful job caring for your child. Please take care of your own heart and rest too.',
+      'You can enter your city or state above anytime to search nearby public support centers and pediatric clinics.',
+    ],
+    es: [
+      'Gracias por compartir 🌷 Estás haciendo una labor maravillosa por tu hijo. Cuida también tu propio descanso.',
+      'Puedes escribir tu ciudad o estado arriba para buscar centros públicos y clínicas cercanas.',
+    ],
+    pt: [
+      'Obrigada por compartilhar 🌷 Você está fazendo um trabalho maravilhoso pelo seu filho. Cuide também do seu descanso.',
+      'Você pode digitar sua cidade ou estado acima para buscar centros públicos e clínicas próximas.',
+    ],
+    vi: [
+      'Cảm ơn mẹ đã chia sẻ 🌷 Mẹ đang làm rất tốt việc đồng hành cùng con. Hãy nhớ chăm sóc và nghỉ ngơi cho chính mình nhé.',
+      'Mẹ có thể nhập tên tỉnh/thành phố ở phía trên để tìm trung tâm hỗ trợ và phòng khám nhi gần nhất.',
+    ],
+    zh: [
+      '谢谢你愿意倾诉🌷 你每天全心全意陪伴孩子真的很了不起，也请一定要照顾好自己的身心休息。',
+      '在上方输入所在的省市名称，就可以直接搜索当地的官方支持机构和儿童发育门诊。',
+    ],
+    ko: [
+      '이야기해 주셔서 감사해요 🌷 매일 아이를 가장 먼저 생각하는 부모님은 정말 멋진 분입니다. 먼저 부모님 자신의 마음과 몸도 꼭 쉬어가세요.',
+      '위쪽에 거주하는 시/도・도시 이름을 입력하면 가까운 공공 발달지원센터와 소아클리닉도 바로 찾을 수 있습니다.',
+    ],
+    tl: [
+      'Salamat sa pagbabahagi 🌷 Napakagaling ng pag-aalaga mo sa iyong anak. Alagaan at ipahinga mo rin ang sarili mo.',
+      'Maaari mong ilagay ang iyong lungsod o probinsya sa itaas para mahanap ang malapit na support center at clinic.',
+    ],
+    th: [
+      'ขอบคุณที่เล่าให้ฟังนะคะ 🌷 คุณพ่อคุณแม่ที่ใส่ใจลูกขนาดนี้ยอดเยี่ยมมากจริงๆ อย่าลืมพักผ่อนและดูแลใจตัวเองด้วยนะคะ',
+      'สามารถพิมพ์ชื่อจังหวัดหรือเมืองด้านบน เพื่อค้นหาศูนย์ช่วยเหลือภาครัฐและคลินิกเด็กใกล้บ้านได้ทันทีเลยค่ะ',
+    ],
   },
 };
 
 export function getOfflineCounselorReply(
-  input: string,
+  _question: string,
   topic: Topic,
-  turnCountInTopic: number,
+  turnCount: number,
   lang: LangCode = 'ja',
   region: RegionCode = 'JP'
 ): string {
-  const stages = REPLIES[topic]?.[lang] || REPLIES.general[lang];
-  const asksHow = /どう|止め|とめ|方法|対処|具体的|解決|無理|だめ|ダメ|できない|奥の手|次|how|como|làm sao|怎么/.test(input.toLowerCase());
-  let idx = turnCountInTopic;
-  if (asksHow && idx === 0 && stages.length > 1) idx = 1;
-  if (idx >= stages.length) idx = stages.length - 1;
-
-  const baseReply = stages[idx];
-  const needsSupport =
-    topic === 'support' || idx >= 1 || /限界|助けて|病院|相談|help|ajuda|giúp|帮助|support|apoyo|apoio/.test(input.toLowerCase());
-
-  return needsSupport ? `${baseReply}\n\n${REGION_SUPPORT_INFO[region]}` : baseReply;
+  const list = REPLIES[topic]?.[lang] || REPLIES.general[lang] || REPLIES.general.en;
+  const main = list[turnCount % list.length];
+  if (topic === 'support' || turnCount === 1) {
+    return `${main}\n\n${REGION_SUPPORT_INFO[region]}`;
+  }
+  return main;
 }
