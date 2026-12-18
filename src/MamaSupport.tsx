@@ -1,3 +1,4 @@
+import { PublicSosGuide } from './PublicSosGuide';
 import React, { useState } from 'react';
 import { MamaChat } from './MamaChat';
 import type { LangCode } from './i18n';
@@ -211,6 +212,7 @@ export const MamaSupport: React.FC<MamaSupportProps> = ({ lang }) => {
   return (
     <section>
       <div className="mama-cheer-card" style={{ marginBottom: 10 }}>
+      <PublicSosGuide lang={lang} />
         <div className="mama-cheer-top">
           <span>{t.cheerTitle}</span>
           <button

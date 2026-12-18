@@ -213,5 +213,26 @@ export const MAMA_STORIES: Record<string, Partial<Record<LangCode, string[]>>> =
     en: [
       '[Real Parent Breakthrough] Many parents share: "Once I stopped comparing my child to others and compared them only to themselves one month ago, I finally saw their amazing progress."\n💡 [30%-is-Enough Phrase] "Getting through today is already a 100% victory!"',
     ],
+    es: [
+      '[Experiencia real] Muchos padres cuentan: "Cuando dejé de comparar a mi hijo con otros y solo lo comparé consigo mismo hace un mes, pude ver sus grandes avances."\n💡 [Frase suficiente] "¡Haber llegado al final del día ya es una victoria del 100%!"',
+    ],
+    pt: [
+      '[História real] Muitos pais contam: "Quando parei de comparar meu filho com os outros e comparei apenas com ele mesmo há um mês, vi o quanto ele evoluiu."\n💡 [Frase suficiente] "Chegar ao fim de hoje já é uma vitória de 100%!"',
+    ],
+    vi: [
+      '[Chia sẻ thực tế] Nhiều cha mẹ tâm sự: "Khi ngừng so sánh con với bạn khác và chỉ so với chính con của 1 tháng trước, tôi mới thấy con đã tiến bộ kỳ diệu thế nào."\n💡 [Câu nói nhẹ nhàng] "Hôm nay hai mẹ con mình bình an qua một ngày đã là 100 điểm rồi!"',
+    ],
+    zh: [
+      '【过来人妈妈的突破】很多家长分享：“不再拿孩子和别人比，只和一个月前的自己比之后，终于看到了孩子惊人的进步。”\n💡【30分及格的话】“今天平安度过每一天，就已经是100分满分啦！”',
+    ],
+    ko: [
+      '【선배 엄마의 돌파구】 "주변 아이들과 비교하는 것을 멈추고 한 달 전 우리 아이와만 비교하기 시작했더니, 작은 성장이 보여 매일매일이 행복해졌습니다."\n💡【30점 합격 한마디】 "오늘 하루 무사히 보낸 것만으로도 이미 100점 만점이에요!"',
+    ],
+    tl: [
+      '[Totoong Karanasan] Sabi ng maraming magulang: "Nang itigil ko ang pagkumpara sa anak ko sa iba at ikinumpara lang siya sa sarili niya noong nakaraang buwan, nakita ko ang galing niya."\n💡 [Simpleng Salita] "Ang matapos ang araw na ito ay 100% panalo na!"',
+    ],
+    th: [
+      '[ประสบการณ์จริงจากคุณแม่] คุณแม่หลายท่านเล่าว่า "พอเลิกเปรียบเทียบลูกกับคนอื่น แล้วเทียบกับตัวลูกเองเมื่อ 1 เดือนก่อน ก็มองเห็นพัฒนาการที่น่าทึ่งของลูกทุกวันเลยค่ะ"\n💡 [คำพูดสั้นๆ ได้ผล] "แค่วันนี้ผ่านไปได้อย่างปลอดภัยก็ 100 คะแนนเต็มแล้วค่ะ!"',
+    ],
   },
 };

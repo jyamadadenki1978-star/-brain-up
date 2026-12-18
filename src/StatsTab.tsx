@@ -1,3 +1,5 @@
+import { VOCAB_250 } from './vocabData';
+import { getMasteredCount } from './forgettingCurve';
 import React, { useState } from 'react';
 import { BuddyGacha } from './BuddyGacha';
 import { MamaSupport } from './MamaSupport';
@@ -379,6 +381,42 @@ export const StatsTab: React.FC<StatsTabProps> = ({
   return (
     <section>
       <div className="mode-switch">
+      {(() => {
+        const totalSt = getMasteredCount(VOCAB_250);
+        const byLv = ([1, 2, 3, 4, 5] as const).map((lv) => {
+          const pool = VOCAB_250.filter((v) => v.lv === lv);
+          return { lv, ...getMasteredCount(pool), total: pool.length };
+        });
+        const copyReport = () => {
+          const lines = [
+            '【HugKids 発達・語彙トレーニング成長レポート】',
+            '・250語マスター定着数: ' + totalSt.mastered + ' / 250語（学習中: ' + totalSt.learning + '語）',
+            ...byLv.map((x) => '  Lv.' + x.lv + ': ' + x.mastered + '/' + x.total + '語 定着'),
+            '・累計トレーニング回数: ' + totalPlays + '回',
+          ];
+          navigator.clipboard?.writeText(lines.join('\n'));
+          alert('先生に見せる成長レポートをコピーしました！');
+        };
+        return (
+          <div style={{ background: '#ffffff', borderRadius: '18px', padding: '14px', marginBottom: '12px', border: '2px solid #818cf8', boxShadow: '0 3px 10px rgba(0,0,0,0.06)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+              <strong style={{ fontSize: '0.95rem', color: '#312e81' }}>🏆 忘却曲線 250語マスター進捗</strong>
+              <span style={{ fontWeight: 900, color: '#4f46e5', fontSize: '0.95rem' }}>{totalSt.mastered} / 250語</span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '4px', marginBottom: '10px', textAlign: 'center', fontSize: '0.72rem' }}>
+              {byLv.map((b) => (
+                <div key={b.lv} style={{ background: '#eef2ff', borderRadius: '8px', padding: '5px 2px' }}>
+                  <div style={{ fontWeight: 800, color: '#4338ca' }}>Lv.{b.lv}</div>
+                  <div style={{ fontWeight: 900, color: '#1e1b4b' }}>{b.mastered}/{b.total}</div>
+                </div>
+              ))}
+            </div>
+            <button onClick={copyReport} style={{ width: '100%', padding: '8px', borderRadius: '10px', border: 'none', background: '#4f46e5', color: '#fff', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}>
+              🩺 小児科・療育の先生に見せる成長レポートをコピー
+            </button>
+          </div>
+        );
+      })()}
         <button
           className={subView === 'child' ? 'mode-btn active-mode' : 'mode-btn'}
           onClick={() => setSubView('child')}
