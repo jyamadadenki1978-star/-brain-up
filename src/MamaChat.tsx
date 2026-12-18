@@ -19,6 +19,9 @@ const WELCOME_MSG: Record<LangCode, string> = {
   pt: 'Olá. Você está fazendo um trabalho incrível apoiando seu filho todos os dias. Este es um espaço seguro e sem julgamentos. Conte o que está sentindo.',
   vi: 'Xin chào. Bạn đang làm rất tốt việc đồng hành cùng con mỗi ngày. Đây là không gian an toàn, không phán xét. Hãy chia sẻ bất cứ điều gì bạn đang lo lắng.',
   zh: '你好。每天陪伴和照顾孩子真的辛苦了。这里是完全安全、没有指责的倾诉空间，有什么烦恼都可以随时告诉我。',
+  ko: '안녕하세요. 매일 아이와 함께하며 정말 고생이 많으세요. 이곳은 누구도 탓하지 않는 안전한 공간입니다. 고민을 편하게 이야기해 주세요.',
+  tl: 'Kumusta. Napakagaling ng ginagawa mo para sa iyong anak araw-araw. Ligtas na espasyo ito—ibahagi ang anumang nasa isip mo.',
+  th: 'สวัสดีค่ะ เหนื่อยหน่อยนะคะที่ดูแลลูกทุกวัน ที่นี่คือพื้นที่ปลอดภัยที่ไม่มีใครตัดสินคุณ เล่าเรื่องที่กังวลใจได้เลยค่ะ',
 };
 
 const QUICK_WORRIES: Record<LangCode, { topic: Topic; q: string }[]> = {
@@ -58,6 +61,24 @@ const QUICK_WORRIES: Record<LangCode, { topic: Topic; q: string }[]> = {
     { topic: 'friend', q: '担心孩子的社交和沟通能力' },
     { topic: 'anger', q: '总是忍不住发火，事后又很自责' },
   ],
+  ko: [
+    { topic: 'panic', q: '떼쓰기・패닉이 심할 때는 어떻게 대처하나요?' },
+    { topic: 'school', q: '유치원・학교 가기를 힘들어하고 집단생활이 어려워요' },
+    { topic: 'friend', q: '친구 관계나 의사소통이 걱정돼요' },
+    { topic: 'anger', q: '자꾸 화를 내고 나서 자책하게 돼요' },
+  ],
+  tl: [
+    { topic: 'panic', q: 'Paano pakalmahin ang matinding tantrum o meltdown?' },
+    { topic: 'school', q: 'Ayaw pumasok sa eskwela o hirap sa grupo' },
+    { topic: 'friend', q: 'Nag-aalala sa pakikipagkaibigan at komunikasyon' },
+    { topic: 'anger', q: 'Nagalit ako nang sobra at nakokonsensya ako' },
+  ],
+  th: [
+    { topic: 'panic', q: 'รับมืออย่างไรเมื่อลูกร้องไห้อาละวาดหนัก?' },
+    { topic: 'school', q: 'ลูกไม่อยากไปโรงเรียนหรือเข้ากลุ่มเพื่อนยาก' },
+    { topic: 'friend', q: 'กังวลเรื่องการสื่อสารและการเข้าสังคมของลูก' },
+    { topic: 'anger', q: 'เผลอดุลูกแรงเกินไปแล้วรู้สึกผิดมาก' },
+  ],
 };
 
 const EMPATHY_CARDS: Record<LangCode, { id: string; text: string; baseCount: number }[]> = {
@@ -90,6 +111,21 @@ const EMPATHY_CARDS: Record<LangCode, { id: string; text: string; baseCount: num
     { id: 'e1', text: '今天能顺利度过就已经是100分的满分父母了！', baseCount: 128 },
     { id: 'e2', text: '比起旁人的眼光，眼前孩子的笑容才是最重要的。', baseCount: 94 },
     { id: 'e3', text: '就算白天发过脾气，晚上抱着睡着的宝贝说声爱你就好。', baseCount: 156 },
+  ],
+  ko: [
+    { id: 'e1', text: '오늘 아침밥 먹인 것만으로도 이미 100점 만점이에요!', baseCount: 128 },
+    { id: 'e2', text: '남들의 시선보다 눈앞의 우리 아이 웃음이 가장 소중해요.', baseCount: 94 },
+    { id: 'e3', text: '화낸 날 밤에도 자는 얼굴을 보며 사랑한다고 말해주면 괜찮아요.', baseCount: 156 },
+  ],
+  tl: [
+    { id: 'e1', text: 'Ang makaraos sa araw na ito ay 10/10 na para sa isang magulang!', baseCount: 128 },
+    { id: 'e2', text: 'Mas mahalaga ang ngiti ng anak mo kaysa tingin ng ibang tao.', baseCount: 94 },
+    { id: 'e3', text: 'Kahit pagod ka, ang pagmamahal mo ang pinakaligtas niyang tahanan.', baseCount: 156 },
+  ],
+  th: [
+    { id: 'e1', text: 'แค่พาลูกผ่านวันนี้ไปได้ คุณก็เป็นคุณพ่อคุณแม่ 100 คะแนนเต็มแล้ว!', baseCount: 128 },
+    { id: 'e2', text: 'รอยยิ้มของลูกสำคัญกว่าสายตาของคนรอบข้างเสมอ', baseCount: 94 },
+    { id: 'e3', text: 'แม้บางวันจะเผลอดุไป แต่ความรักของคุณคือบ้านที่ปลอดภัยที่สุดของลูก', baseCount: 156 },
   ],
 };
 
@@ -183,6 +219,45 @@ const LOCAL_UI: Record<LangCode, {
     copiedMsg: '已复制！',
     sendLabel: '发送',
     inputPlaceholder: '请输入您的烦恼或想咨询的问题...',
+  },
+  ko: {
+    cityLabel: '🏙️ 시/도・주・도시 이름 (예: 서울, 기후현, California)',
+    cityPlaceholder: '예: 서울 / 岐阜県 / California...',
+    publicBtn: '🏛️ 공공 발달지원센터 검색',
+    mapBtn: '🏥 가까운 소아발달클리닉 (지도)',
+    groupBtn: '🤝 지역 부모 모임・지원단체',
+    cardTitle: '📋 창구 제시용 상담 메모 (한국어+영어)',
+    cardDesc: '해외나 말이 통하지 않는 기관에서 이 화면을 보여주세요.',
+    copyBtn: '📋 메모 복사',
+    copiedMsg: '복사되었습니다!',
+    sendLabel: '상담하기',
+    inputPlaceholder: '고민이나 지금 마음을 적어주세요...',
+  },
+  tl: {
+    cityLabel: '🏙️ Probinsya / Estado / Lungsod (hal. Manila, Gifu, California)',
+    cityPlaceholder: 'hal. Manila, Gifu, California...',
+    publicBtn: '🏛️ Maghanap ng Public Support Center',
+    mapBtn: '🏥 Malapit na Pediatric Clinic (Mapa)',
+    groupBtn: '🤝 Lokal na Grupo ng mga Magulang',
+    cardTitle: '📋 Consultation Card (Tagalog + English)',
+    cardDesc: 'Ipakita ang screen na ito sa clinic o eskwelahan.',
+    copyBtn: '📋 Kopyahin',
+    copiedMsg: 'Nakopya na!',
+    sendLabel: 'Ipadala',
+    inputPlaceholder: 'Isulat ang iyong tanong o nararamdaman...',
+  },
+  th: {
+    cityLabel: '🏙️ จังหวัด / รัฐ / เมือง (เช่น กรุงเทพ, กิฟุ, California)',
+    cityPlaceholder: 'เช่น กรุงเทพ / 岐阜県 / California...',
+    publicBtn: '🏛️ ค้นหาศูนย์ช่วยเหลือเด็กภาครัฐ',
+    mapBtn: '🏥 คลินิกพัฒนาการเด็กใกล้ฉัน (แผนที่)',
+    groupBtn: '🤝 กลุ่มผู้ปกครองในพื้นที่',
+    cardTitle: '📋 บัตรสื่อสารสำหรับยื่นที่โรงพยาบาล/โรงเรียน',
+    cardDesc: 'ยื่นหน้าจอนี้ให้เจ้าหน้าที่ดูได้ทันทีหากกังวลเรื่องภาษา',
+    copyBtn: '📋 คัดลอกข้อความ',
+    copiedMsg: 'คัดลอกแล้ว!',
+    sendLabel: 'ส่งข้อความ',
+    inputPlaceholder: 'พิมพ์เรื่องที่กังวลใจได้ที่นี่...',
   },
 };
 
@@ -354,6 +429,24 @@ Area / 地域: ${localCity || region}
             >
               {t.groupBtn}
             </a>
+            {region === 'JP' && (
+              <a
+                href={['https://google.com', encodeURIComponent('よりそいホットライン 外国語 相談 0120-279-338')].join('')}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  padding: '6px 10px',
+                  borderRadius: 999,
+                  background: '#e11d48',
+                  color: '#fff',
+                  fontSize: 12,
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                📞 日本在住外国人・多言語無料相談(0120-279-338)
+              </a>
+            )}
             <button
               type="button"
               onClick={() => setShowCard((v) => !v)}

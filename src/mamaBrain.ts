@@ -71,6 +71,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Buscar apoio na rede pública é um passo fundamental para proteger você e seu filho 🏛️ O atendimento é gratuito mesmo sem diagnóstico.'],
     vi: ['Kết nối với cơ quan hỗ trợ công lập là bước quan trọng bảo vệ mẹ và bé 🏛️ Mẹ được tư vấn miễn phí ngay cả khi chưa có chẩn đoán.'],
     zh: ['寻求公办机构的支持是保护妈妈和孩子的重要一步🏛️ 即使还没有正式诊断，也可以免费咨询。'],
+    ko: ['寻求公办机构的支持是保护妈妈和孩子的重要一步🏛️ 即使还没有正式诊断，也可以免费咨询。'],
+    tl: ['寻求公办机构的支持是保护妈妈和孩子的重要一步🏛️ 即使还没有正式诊断，也可以免费咨询。'],
+    th: ['寻求公办机构的支持是保护妈妈和孩子的重要一步🏛️ 即使还没有正式诊断，也可以免费咨询。'],
   },
   sibling: {
     ja: [
@@ -97,6 +100,18 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
       '看到老大欺负老二，妈妈一定非常心痛😢 请先保持冷静，默默走到中间将两个孩子物理隔开。',
       '现实中有效制止的3个步骤🛡️\n① 情绪激动时不要讲大道理，直接带到不同房间分开\n② 不说“你是哥哥/姐姐”，只简短重申规则：“不能动手打人”\n③ 每天抽出5分钟只陪伴老大一人的专属时间。',
     ],
+    ko: [
+      '看到老大欺负老二，妈妈一定非常心痛😢 请先保持冷静，默默走到中间将两个孩子物理隔开。',
+      '现实中有效制止的3个步骤🛡️\n① 情绪激动时不要讲大道理，直接带到不同房间分开\n② 不说“你是哥哥/姐姐”，只简短重申规则：“不能动手打人”\n③ 每天抽出5分钟只陪伴老大一人的专属时间。',
+    ],
+    tl: [
+      '看到老大欺负老二，妈妈一定非常心痛😢 请先保持冷静，默默走到中间将两个孩子物理隔开。',
+      '现实中有效制止的3个步骤🛡️\n① 情绪激动时不要讲大道理，直接带到不同房间分开\n② 不说“你是哥哥/姐姐”，只简短重申规则：“不能动手打人”\n③ 每天抽出5分钟只陪伴老大一人的专属时间。',
+    ],
+    th: [
+      '看到老大欺负老二，妈妈一定非常心痛😢 请先保持冷静，默默走到中间将两个孩子物理隔开。',
+      '现实中有效制止的3个步骤🛡️\n① 情绪激动时不要讲大道理，直接带到不同房间分开\n② 不说“你是哥哥/姐姐”，只简短重申规则：“不能动手打人”\n③ 每天抽出5分钟只陪伴老大一人的专属时间。',
+    ],
   },
   panic: {
     ja: ['パニック中は言葉が入りません😭 ①説得を止める、②危険な物だけ遠ざけて静かに見守る、③落ち着いてから冷たいお茶を差し出す、の3つだけで十分です。'],
@@ -105,6 +120,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Durante uma crise o cérebro não processa palavras 😭 ① Pare de explicar, ② Afaste objetos perigosos e observe em silêncio, ③ Ofereça água fresca quando acalmar.'],
     vi: ['Khi bé hoảng loạn, não bộ không tiếp nhận lời nói 😭 ① Ngừng giải thích, ② Cất đồ nguy hiểm và giữ bình tĩnh, ③ Đưa nước mát khi bé dịu lại.'],
     zh: ['情绪崩溃时大脑无法听进道理😭 ①停止说教，②移开危险物品并安静陪伴，③等孩子平静后再递上一杯水即可。'],
+    ko: ['情绪崩溃时大脑无法听进道理😭 ①停止说教，②移开危险物品并安静陪伴，③等孩子平静后再递上一杯水即可。'],
+    tl: ['情绪崩溃时大脑无法听进道理😭 ①停止说教，②移开危险物品并安静陪伴，③等孩子平静后再递上一杯水即可。'],
+    th: ['情绪崩溃时大脑无法听进道理😭 ①停止说教，②移开危险物品并安静陪伴，③等孩子平静后再递上一杯水即可。'],
   },
   anger: {
     ja: ['毎日ギリギリで踏ん張っているからこそ感情が溢れるのです💐 怒鳴りそうになったら「ママちょっとトイレ！」と宣言して6秒だけ離れて深呼吸してくださいね。'],
@@ -113,6 +131,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Você carrega muito todos os dias 💐 Quando sentir que vai gritar, diga "Mamãe já volta" e saia por 6 segundos para respirar.'],
     vi: ['Mẹ đã cố gắng quá sức mỗi ngày rồi 💐 Khi sắp nổi nóng, mẹ hãy nói "Mẹ đi vệ sinh một chút" và rời đi 6 giây để hít thở nhé.'],
     zh: ['妈妈每天都在全力以赴💐 快要发火时，请说“妈妈去趟洗手间”，离开现场6秒钟深呼吸一下吧。'],
+    ko: ['妈妈每天都在全力以赴💐 快要发火时，请说“妈妈去趟洗手间”，离开现场6秒钟深呼吸一下吧。'],
+    tl: ['妈妈每天都在全力以赴💐 快要发火时，请说“妈妈去趟洗手间”，离开现场6秒钟深呼吸一下吧。'],
+    th: ['妈妈每天都在全力以赴💐 快要发火时，请说“妈妈去趟洗手间”，离开现场6秒钟深呼吸一下吧。'],
   },
   school: {
     ja: ['行き渋りはまず「教えてくれてありがとう」と受け止め、「保健室までママと行く」「1時間目だけ顔を出す」など小さな選択肢を出すのが効果的です🏫'],
@@ -121,6 +142,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Valide o sentimento primeiro ("Obrigado por me contar") e ofereça passos pequenos, como ir só até a secretaria juntos 🏫'],
     vi: ['Mẹ hãy công nhận cảm xúc của con trước, sau đó đưa ra lựa chọn nhỏ như "Mẹ đưa con đến phòng y tế trường nhé" 🏫'],
     zh: ['请先接纳孩子不想去的情绪，再给出小台阶选择，比如“妈妈陪你走到医务室看看”🏫'],
+    ko: ['请先接纳孩子不想去的情绪，再给出小台阶选择，比如“妈妈陪你走到医务室看看”🏫'],
+    tl: ['请先接纳孩子不想去的情绪，再给出小台阶选择，比如“妈妈陪你走到医务室看看”🏫'],
+    th: ['请先接纳孩子不想去的情绪，再给出小台阶选择，比如“妈妈陪你走到医务室看看”🏫'],
   },
   morning: {
     ja: ['朝の支度は「時計の針が6になるまでに靴下履けるかな？」とゲーム化するか、「🌅 ルーティン」タブの絵カードを1つずつ押してもらうと動けます⏰'],
@@ -129,6 +153,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Transforme a manhã em brincadeira com relógio ou use os cartões visuais na aba Rotina ⏰'],
     vi: ['Buổi sáng mẹ hãy biến việc chuẩn bị thành trò chơi hoặc cho bé bấm từng thẻ hình trong mục Thói quen ⏰'],
     zh: ['早上准备时把催促变成计时小游戏，或者让孩子在每日习惯页面一张张点击图卡吧⏰'],
+    ko: ['早上准备时把催促变成计时小游戏，或者让孩子在每日习惯页面一张张点击图卡吧⏰'],
+    tl: ['早上准备时把催促变成计时小游戏，或者让孩子在每日习惯页面一张张点击图卡吧⏰'],
+    th: ['早上准备时把催促变成计时小游戏，或者让孩子在每日习惯页面一张张点击图卡吧⏰'],
   },
   homework: {
     ja: ['宿題は「名前を書くだけ」「最初の1問だけ」とハードルを下げ、5分タイマーが鳴ったら途中でも終わりにしてOKにしましょう✏️'],
@@ -137,6 +164,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Reduza a meta para "só escrever o nome" ou "fazer 1 questão" com timer de 5 minutos ✏️'],
     vi: ['Mẹ hãy hạ mục tiêu xuống "chỉ viết tên" hoặc "làm 1 câu đầu" với đồng hồ 5 phút nhé ✏️'],
     zh: ['把作业目标降到“只写名字”或“先做第一题”，配合5分钟计时器吧✏️'],
+    ko: ['把作业目标降到“只写名字”或“先做第一题”，配合5分钟计时器吧✏️'],
+    tl: ['把作业目标降到“只写名字”或“先做第一题”，配合5分钟计时器吧✏️'],
+    th: ['把作业目标降到“只写名字”或“先做第一题”，配合5分钟计时器吧✏️'],
   },
   sleep: {
     ja: ['寝る1時間前から照明を少し暗くし、毎日同じ順番（お風呂→歯磨き→トイレ→絵本1冊）で脳に寝る合図を送ると入眠しやすくなります🌙'],
@@ -145,6 +175,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Diminua as luzes 1 hora antes de dormir e mantenha a mesma sequência todas as noites 🌙'],
     vi: ['Giảm ánh sáng trước khi ngủ 1 tiếng và giữ đúng trình tự quen thuộc mỗi tối nhé 🌙'],
     zh: ['睡前1小时调暗灯光，每天保持固定的睡前顺序，有助于孩子放松入睡🌙'],
+    ko: ['睡前1小时调暗灯光，每天保持固定的睡前顺序，有助于孩子放松入睡🌙'],
+    tl: ['睡前1小时调暗灯光，每天保持固定的睡前顺序，有助于孩子放松入睡🌙'],
+    th: ['睡前1小时调暗灯光，每天保持固定的睡前顺序，有助于孩子放松入睡🌙'],
   },
   eat: {
     ja: ['偏食は「感覚の特性」です🍚 豆粒サイズだけお皿に乗せて「見るだけでもOK」にし、食べられるものが3種類あれば合格としましょう。'],
@@ -153,6 +186,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['A seletividade alimentar é sensorial 🍚 Coloque uma porção mínima no prato apenas para ele se acostumar visualmente.'],
     vi: ['Kén ăn là do nhạy cảm giác quan 🍚 Mẹ chỉ cần để một miếng rất nhỏ trên đĩa để bé làm quen bằng mắt nhé.'],
     zh: ['挑食是感官敏感的特性🍚 只需在盘子里放一小口，哪怕孩子只是看一看也值得表扬。'],
+    ko: ['挑食是感官敏感的特性🍚 只需在盘子里放一小口，哪怕孩子只是看一看也值得表扬。'],
+    tl: ['挑食是感官敏感的特性🍚 只需在盘子里放一小口，哪怕孩子只是看一看也值得表扬。'],
+    th: ['挑食是感官敏感的特性🍚 只需在盘子里放一小口，哪怕孩子只是看一看也值得表扬。'],
   },
   friend: {
     ja: ['お友達トラブルは「何があってどう感じたか」を短く聞き取り、次に使う言葉（「やめて」「かして」）を1つだけ練習するのが近道です🤝'],
@@ -161,6 +197,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Ouça o que ele sentiu e ensine uma frase curta para a próxima vez, como "Para, por favor" 🤝'],
     vi: ['Lắng nghe cảm xúc của con trước, sau đó dạy con 1 câu ngắn gọn để dùng lần sau nhé 🤝'],
     zh: ['先倾听孩子的感受，再教给孩子一句下次可以直接使用的简短表达🤝'],
+    ko: ['先倾听孩子的感受，再教给孩子一句下次可以直接使用的简短表达🤝'],
+    tl: ['先倾听孩子的感受，再教给孩子一句下次可以直接使用的简短表达🤝'],
+    th: ['先倾听孩子的感受，再教给孩子一句下次可以直接使用的简短表达🤝'],
   },
   general: {
     ja: ['毎日1人でたくさんのことを抱えて、本当にお疲れさまです💐 言葉にしづらいモヤモヤも、ここでは全部吐き出して大丈夫ですよ。'],
@@ -169,6 +208,9 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     pt: ['Você está fazendo um trabalho incrível carregando tanta coisa 💐 Pode desabafar aqui sem medo.'],
     vi: ['Mẹ đã vất vả nhiều rồi khi gánh vác mọi thứ 💐 Hãy chia sẻ bất cứ điều gì mẹ lo lắng ở đây nhé.'],
     zh: ['妈妈一个人承担了这么多，真的辛苦了💐 在这里可以毫无顾虑地倾诉任何烦恼。'],
+    ko: ['妈妈一个人承担了这么多，真的辛苦了💐 在这里可以毫无顾虑地倾诉任何烦恼。'],
+    tl: ['妈妈一个人承担了这么多，真的辛苦了💐 在这里可以毫无顾虑地倾诉任何烦恼。'],
+    th: ['妈妈一个人承担了这么多，真的辛苦了💐 在这里可以毫无顾虑地倾诉任何烦恼。'],
   },
 };
 

@@ -7,6 +7,9 @@ const LANG_BCP47: Record<LangCode, string> = {
   pt: 'pt-BR',
   vi: 'vi-VN',
   zh: 'zh-CN',
+  ko: 'ko-KR',
+  tl: 'tl-PH',
+  th: 'th-TH',
 };
 
 function toNaturalReading(text: string, lang: LangCode): string {
