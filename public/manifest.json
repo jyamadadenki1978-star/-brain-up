@@ -1,0 +1,15 @@
+{
+  "name": "BrainStep - 親子で楽しく脳トレ＆ルーティン",
+  "short_name": "BrainStep",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffbeb",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

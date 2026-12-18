@@ -1,0 +1,868 @@
+import { useState, useEffect, useRef } from 'react';
+import './App.css';
+import { playTone } from './sound';
+import { StatsTab, type GameMode } from './StatsTab';
+import { BossBattle } from './BossBattle';
+import { ALL_BUDDIES } from './BuddyGacha';
+import { RoutineBoard } from './RoutineBoard';
+import { LogicTidyGame } from './LogicTidyGame';
+import { MedicalTrainGame } from './MedicalTrainGame';
+import { StoryBook } from './StoryBook';
+import { LANGUAGES, UI_DICT, type LangCode } from './i18n';
+import { speakText, listenChildVoice } from './voice';
+
+type Tab = 'game' | 'tasks' | 'timer' | 'stats';
+type ExtendedGameMode = GameMode | 'logic' | 'medical';
+type SgSignalType = 'go' | 'stop' | 'feint';
+type TimerSubMode = 'visual' | 'breathe';
+type QuestSubMode = 'routine' | 'story' | 'decompose';
+type CardRule = 'color' | 'shape';
+
+interface SortCard { color: 'red' | 'blue'; shape: 'star' | 'circle'; }
+interface SubTask { id: string; text: string; done: boolean; }
+
+const PRESET_DECOMPOSITIONS: Record<string, string[]> = {
+  片付け: ['1分だけタイマーをセットする', '床に落ちているゴミを3つだけゴミ箱に入れる', '机の上のコップやお皿をキッチンへ運ぶ', '脱ぎっぱなしの服を1枚だけカゴに入れる', '今日はここまで！自分を思いきり褒める'],
+  おかたづけ: ['おもちゃを3つだけ おもちゃ箱に入れる', 'ゴミを1つだけ ゴミ箱にポイする', '絵本やノートを1さつ 机の上にそろえる', 'できたらバンザイ！⭐をゲット！'],
+  宿題: ['ふでばこと プリントを 机に出す', 'えんぴつを持って 名前だけ書く', '最初の1問だけ やってみる', 'できたら ひと休みしてOK！'],
+  しゅくだい: ['ふでばこと プリントを 机に出す', 'えんぴつを持って 名前だけ書く', '最初の1問だけ やってみる', 'できたら ひと休みしてOK！'],
+  おきがえ: ['着る服を 1まい 目の前に置く', 'ズボン（またはスカート）をはく', '上の服を着て ボタンをとめる', 'へんしん完了！かっこいい！'],
+};
+
+function generateSteps(input: string): string[] {
+  const trimmed = input.trim();
+  for (const [key, steps] of Object.entries(PRESET_DECOMPOSITIONS)) {
+    if (trimmed.includes(key)) return steps;
+  }
+  return [`「${trimmed}」の道具を 1つだけ 目の前に出す`, '最初の 2分だけ 手をつけてみる', '1つできたら 深呼吸する', 'つづきをやるか 休憩するか えらぶ'];
+}
+
+const NUM_COLORS = ['num-c1', 'num-c2', 'num-c3', 'num-c4', 'num-c5', 'num-c6', 'num-c7', 'num-c8', 'num-c9'];
+const randomCard = (): SortCard => ({ color: Math.random() < 0.5 ? 'red' : 'blue', shape: Math.random() < 0.5 ? 'star' : 'circle' });
+const MOOD_EMOJIS = ['😠', '😢', '😫', '🤯'];
+const getTodayKey = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+export function App() {
+  const [lang, setLang] = useState<LangCode>(() => (localStorage.getItem('br_lang') as LangCode) || 'ja');
+  const [activeTab, setActiveTab] = useState<Tab>('game');
+  const [gameMode, setGameMode] = useState<ExtendedGameMode>('digits');
+  const [questSubMode, setQuestSubMode] = useState<QuestSubMode>('routine');
+  const [muted, setMuted] = useState<boolean>(false);
+
+  const [stars, setStars] = useState<number>(() => Number(localStorage.getItem('wm_stars')) || 5);
+  const [unlockedBuddies, setUnlockedBuddies] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('br_buddies') || '["owl"]'); } catch { return ['owl']; }
+  });
+  const [selectedBuddyId, setSelectedBuddyId] = useState<string>(() => localStorage.getItem('br_sel_buddy') || 'owl');
+  const [selectedHat, setSelectedHat] = useState<string>(() => localStorage.getItem('br_sel_hat') || '');
+
+  const [bossHp, setBossHp] = useState<number>(() => Number(localStorage.getItem('br_boss_hp')) || 3);
+  const [bossDefeated, setBossDefeated] = useState<number>(() => Number(localStorage.getItem('br_boss_def')) || 0);
+
+  const [playDates, setPlayDates] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('br_play_dates') || '[]'); } catch { return []; }
+  });
+  const [totalPlays, setTotalPlays] = useState<number>(() => Number(localStorage.getItem('br_total_plays')) || 0);
+  const [combo, setCombo] = useState<number>(0);
+  const [failStreak, setFailStreak] = useState<number>(0);
+  const [autoSwitchNotice, setAutoSwitchNotice] = useState<string | null>(null);
+
+  const [digitLevel, setDigitLevel] = useState<number>(() => Number(localStorage.getItem('wm_level')) || 3);
+  const [digitBest, setDigitBest] = useState<number>(() => Number(localStorage.getItem('wm_best')) || 0);
+  const [panelLevel, setPanelLevel] = useState<number>(() => Number(localStorage.getItem('pm_level')) || 3);
+  const [panelBest, setPanelBest] = useState<number>(() => Number(localStorage.getItem('pm_best')) || 0);
+
+  const [phase, setPhase] = useState<'idle' | 'showing' | 'input' | 'result'>('idle');
+  const [sequence, setSequence] = useState<number[]>([]);
+  const [userInput, setUserInput] = useState<number[]>([]);
+  const [litCell, setLitCell] = useState<number | null>(null);
+  const [lastResult, setLastResult] = useState<{ ok: boolean; msg: string } | null>(null);
+
+  const [sgLevel, setSgLevel] = useState<number>(() => Number(localStorage.getItem('sg_level')) || 1);
+  const [sgBestLevel, setSgBestLevel] = useState<number>(() => Number(localStorage.getItem('sg_best_lv')) || 1);
+  const [sgPhase, setSgPhase] = useState<'idle' | 'waiting' | 'signal' | 'roundEnd'>('idle');
+  const [sgSignal, setSgSignal] = useState<SgSignalType>('go');
+  const [sgScore, setSgScore] = useState<number>(0);
+  const [sgRound, setSgRound] = useState<number>(0);
+  const [sgFeedback, setSgFeedback] = useState<string>('');
+  const sgDeckRef = useRef<SgSignalType[]>([]);
+  const sgScoreRef = useRef<number>(0);
+  const sgLevelRef = useRef<number>(sgLevel);
+  const signalStartRef = useRef<number>(0);
+  const sgTimerRef = useRef<number | null>(null);
+
+  const [cardBest, setCardBest] = useState<number>(() => Number(localStorage.getItem('cd_best')) || 0);
+  const [cardPhase, setCardPhase] = useState<'idle' | 'playing' | 'ended'>('idle');
+  const [cardRule, setCardRule] = useState<CardRule>('color');
+  const [currentCard, setCurrentCard] = useState<SortCard>({ color: 'red', shape: 'star' });
+  const [cardScore, setCardScore] = useState<number>(0);
+  const [cardTimeLeft, setCardTimeLeft] = useState<number>(30);
+  const [ruleBanner, setRuleBanner] = useState<string | null>(null);
+  const [cardFlash, setCardFlash] = useState<'ok' | 'ng' | null>(null);
+  const cardStreakRef = useRef<number>(0);
+  const nextRuleShiftRef = useRef<number>(3);
+  const cardScoreRef = useRef<number>(0);
+
+  const [timerSubMode, setTimerSubMode] = useState<TimerSubMode>('visual');
+  const [totalSeconds, setTotalSeconds] = useState<number>(180);
+  const [remainingSeconds, setRemainingSeconds] = useState<number>(180);
+  const [timerRunning, setTimerRunning] = useState<boolean>(false);
+  const [timerFinished, setTimerFinished] = useState<boolean>(false);
+
+  const [breathActive, setBreathActive] = useState<boolean>(false);
+  const [breathTick, setBreathTick] = useState<number>(0);
+  const [flyingBalloon, setFlyingBalloon] = useState<{ emoji: string; label: string } | null>(null);
+  const [listeningVoice, setListeningVoice] = useState<boolean>(false);
+  const [voiceHeardText, setVoiceHeardText] = useState<string | null>(null);
+
+  const damageBoss = () => {
+    setBossHp((hp) => {
+      if (hp <= 1) {
+        setBossDefeated((d) => d + 1);
+        setStars((s) => s + 2);
+        return 3;
+      }
+      return hp - 1;
+    });
+  };
+
+  const recordActivity = () => {
+    const today = getTodayKey();
+    setPlayDates((prev) => (prev.includes(today) ? prev : [...prev, today]));
+    setTotalPlays((p) => p + 1);
+  };
+
+  useEffect(() => { sgLevelRef.current = sgLevel; }, [sgLevel]);
+
+  useEffect(() => {
+    localStorage.setItem('br_lang', lang);
+    localStorage.setItem('wm_level', String(digitLevel));
+    localStorage.setItem('wm_best', String(digitBest));
+    localStorage.setItem('pm_level', String(panelLevel));
+    localStorage.setItem('pm_best', String(panelBest));
+    localStorage.setItem('sg_level', String(sgLevel));
+    localStorage.setItem('sg_best_lv', String(sgBestLevel));
+    localStorage.setItem('cd_best', String(cardBest));
+    localStorage.setItem('wm_stars', String(stars));
+    localStorage.setItem('br_buddies', JSON.stringify(unlockedBuddies));
+    localStorage.setItem('br_sel_buddy', selectedBuddyId);
+    localStorage.setItem('br_sel_hat', selectedHat);
+    localStorage.setItem('br_boss_hp', String(bossHp));
+    localStorage.setItem('br_boss_def', String(bossDefeated));
+    localStorage.setItem('br_play_dates', JSON.stringify(playDates));
+    localStorage.setItem('br_total_plays', String(totalPlays));
+  }, [lang, digitLevel, digitBest, panelLevel, panelBest, sgLevel, sgBestLevel, cardBest, stars, unlockedBuddies, selectedBuddyId, selectedHat, bossHp, bossDefeated, playDates, totalPlays]);
+
+  useEffect(() => () => { if (sgTimerRef.current) window.clearTimeout(sgTimerRef.current); }, []);
+
+  useEffect(() => {
+    if (cardPhase !== 'playing') return;
+    const id = window.setInterval(() => {
+      setCardTimeLeft((prev) => {
+        if (prev <= 1) {
+          setCardPhase('ended');
+          recordActivity();
+          const finalSc = cardScoreRef.current;
+          setCardBest((b) => Math.max(b, finalSc));
+          if (finalSc >= 5) damageBoss();
+          const earned = finalSc >= 15 ? 3 : finalSc >= 8 ? 2 : finalSc >= 1 ? 1 : 0;
+          if (earned > 0) { playTone('win', muted); setStars((s) => s + earned); }
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [cardPhase, muted]);
+
+  useEffect(() => {
+    if (!timerRunning) return;
+    const id = window.setInterval(() => {
+      setRemainingSeconds((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          setTimerFinished(true);
+          recordActivity();
+          playTone('chime', muted);
+          setStars((s) => s + 1);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning, muted]);
+
+  useEffect(() => {
+    if (!breathActive) return;
+    const id = window.setInterval(() => setBreathTick((prev) => (prev + 1) % 12), 1000);
+    return () => window.clearInterval(id);
+  }, [breathActive]);
+
+  const clearSgTimer = () => { if (sgTimerRef.current) { window.clearTimeout(sgTimerRef.current); sgTimerRef.current = null; } };
+
+  const switchGameMode = (mode: ExtendedGameMode, isAuto = false) => {
+    clearSgTimer();
+    if (isAuto) playTone('switch', muted);
+    else { playTone('tap', muted); setAutoSwitchNotice(null); }
+    setGameMode(mode);
+    setPhase('idle');
+    setSequence([]);
+    setUserInput([]);
+    setLitCell(null);
+    setLastResult(null);
+    setSgPhase('idle');
+    setCardPhase('idle');
+    setFailStreak(0);
+  };
+
+  const startCardGame = () => {
+    playTone('tap', muted);
+    setAutoSwitchNotice(null);
+    cardScoreRef.current = 0;
+    cardStreakRef.current = 0;
+    nextRuleShiftRef.current = 3 + Math.floor(Math.random() * 2);
+    setCardScore(0);
+    setCardTimeLeft(30);
+    setCardRule('color');
+    setCurrentCard(randomCard());
+    setRuleBanner(null);
+    setCardFlash(null);
+    setCardPhase('playing');
+  };
+
+  const handleCardAnswer = (choice: 'left' | 'right') => {
+    if (cardPhase !== 'playing') return;
+    const isCorrect =
+      cardRule === 'color'
+        ? (choice === 'left' && currentCard.color === 'red') || (choice === 'right' && currentCard.color === 'blue')
+        : (choice === 'left' && currentCard.shape === 'star') || (choice === 'right' && currentCard.shape === 'circle');
+
+    if (isCorrect) {
+      playTone('step', muted);
+      const nextSc = cardScoreRef.current + 1;
+      cardScoreRef.current = nextSc;
+      setCardScore(nextSc);
+      setCardFlash('ok');
+      cardStreakRef.current += 1;
+      if (cardStreakRef.current >= nextRuleShiftRef.current) {
+        const nextRule: CardRule = cardRule === 'color' ? 'shape' : 'color';
+        setCardRule(nextRule);
+        cardStreakRef.current = 0;
+        nextRuleShiftRef.current = 3 + Math.floor(Math.random() * 3);
+        playTone('switch', muted);
+        setRuleBanner(nextRule === 'color' ? '🔄 🎨 COLOR!' : '🔄 🔷 SHAPE!');
+        setTimeout(() => setRuleBanner(null), 1500);
+      }
+    } else {
+      playTone('lose', muted);
+      setCardFlash('ng');
+      cardStreakRef.current = 0;
+    }
+    setTimeout(() => setCardFlash(null), 180);
+    setCurrentCard(randomCard());
+  };
+
+  const startMemoryRound = () => {
+    playTone('tap', muted);
+    setAutoSwitchNotice(null);
+    setUserInput([]);
+    setLastResult(null);
+
+    if (gameMode === 'digits') {
+      const nums = Array.from({ length: digitLevel }, () => Math.floor(Math.random() * 9) + 1);
+      setSequence(nums);
+      setPhase('showing');
+      setTimeout(() => setPhase('input'), Math.max(1200, digitLevel * 550));
+    } else if (gameMode === 'panels') {
+      const cells: number[] = [];
+      while (cells.length < panelLevel) {
+        const c = Math.floor(Math.random() * 9);
+        if (cells[cells.length - 1] !== c) cells.push(c);
+      }
+      setSequence(cells);
+      setPhase('showing');
+      cells.forEach((cellIdx, stepIdx) => {
+        setTimeout(() => { setLitCell(cellIdx); playTone('flash', muted, cellIdx); }, stepIdx * 650 + 300);
+        setTimeout(() => setLitCell(null), stepIdx * 650 + 750);
+      });
+      setTimeout(() => { setLitCell(null); setPhase('input'); }, cells.length * 650 + 450);
+    }
+  };
+
+  const handleMemorySelect = (val: number) => {
+    if (phase !== 'input') return;
+    if (gameMode === 'panels') playTone('flash', muted, val);
+    else playTone('tap', muted);
+
+    const next = [...userInput, val];
+    setUserInput(next);
+    const currentLevel = gameMode === 'digits' ? digitLevel : panelLevel;
+
+    if (next.length === sequence.length) {
+      recordActivity();
+      let matchCount = 0;
+      for (let i = 0; i < sequence.length; i++) {
+        if (next[i] === sequence[i]) matchCount++;
+        else break;
+      }
+      if (matchCount === sequence.length) {
+        playTone('win', muted);
+        damageBoss();
+        const nextLevel = Math.min(9, currentLevel + 1);
+        const nextCombo = combo + 1;
+        const gainedStars = 1 + (nextCombo >= 3 ? 1 : 0);
+        if (gameMode === 'digits') { setDigitLevel(nextLevel); setDigitBest((p) => Math.max(p, digitLevel)); }
+        else { setPanelLevel(nextLevel); setPanelBest((p) => Math.max(p, panelLevel)); }
+        setCombo(nextCombo);
+        setFailStreak(0);
+        setStars((p) => p + gainedStars);
+        setLastResult({ ok: true, msg: `🎉 ⭐+${gainedStars}` });
+        setPhase('result');
+      } else {
+        playTone('lose', muted);
+        const prevLevel = Math.max(2, currentLevel - 1);
+        if (gameMode === 'digits') setDigitLevel(prevLevel);
+        else setPanelLevel(prevLevel);
+        setCombo(0);
+        const nextFails = failStreak + 1;
+        setFailStreak(nextFails);
+        if (nextFails >= 2) {
+          const nextGame: ExtendedGameMode = gameMode === 'digits' ? 'panels' : 'logic';
+          setAutoSwitchNotice('🔄 Mode Change!');
+          switchGameMode(nextGame, true);
+          return;
+        }
+        setLastResult({ ok: false, msg: `(${matchCount}/${sequence.length})` });
+        setPhase('result');
+      }
+    }
+  };
+
+  const startStopGoGame = () => {
+    playTone('tap', muted);
+    setAutoSwitchNotice(null);
+    const lv = sgLevelRef.current;
+    const deck: SgSignalType[] = lv >= 5 ? ['go', 'go', 'go', 'stop', 'feint'] : ['go', 'go', 'go', 'stop', 'stop'];
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    sgDeckRef.current = deck;
+    sgScoreRef.current = 0;
+    setSgScore(0);
+    setSgRound(1);
+    setSgFeedback('');
+    queueNextSgSignal(1);
+  };
+
+  const queueNextSgSignal = (roundNum: number) => {
+    clearSgTimer();
+    setSgPhase('waiting');
+    setSgFeedback('⏳ ...');
+    const lv = sgLevelRef.current;
+    const waitMs = Math.max(550, 950 - lv * 35) + Math.floor(Math.random() * 1100);
+    sgTimerRef.current = window.setTimeout(() => {
+      const sig: SgSignalType = sgDeckRef.current[roundNum - 1] ?? 'go';
+      setSgSignal(sig);
+      setSgPhase('signal');
+      signalStartRef.current = Date.now();
+      playTone('flash', muted, sig === 'go' ? 5 : sig === 'feint' ? 2 : 0);
+      const limitMs = Math.max(750, 1750 - lv * 100);
+      sgTimerRef.current = window.setTimeout(() => {
+        if (sig === 'stop' || sig === 'feint') handleSgSuccess(roundNum, null);
+        else handleSgMiss(roundNum, '⏰ !');
+      }, limitMs);
+    }, waitMs);
+  };
+
+  const handleSgTap = () => {
+    if (sgPhase === 'waiting') { clearSgTimer(); handleSgMiss(sgRound, '⚡ !'); return; }
+    if (sgPhase !== 'signal') return;
+    clearSgTimer();
+    const elapsed = Date.now() - signalStartRef.current;
+    if (sgSignal === 'go') handleSgSuccess(sgRound, elapsed);
+    else handleSgMiss(sgRound, '🛑 !');
+  };
+
+  const finishStopGoSet = (finalScore: number, lastMsgPrefix: string) => {
+    recordActivity();
+    const currentLv = sgLevelRef.current;
+    let nextLv = currentLv;
+    if (finalScore >= 4) {
+      nextLv = Math.min(10, currentLv + 1);
+      setSgBestLevel((p) => Math.max(p, nextLv));
+      damageBoss();
+    } else if (finalScore <= 2) {
+      nextLv = Math.max(1, currentLv - 1);
+    }
+    setSgLevel(nextLv);
+    const bonus = finalScore >= 4 ? 2 : finalScore >= 3 ? 1 : 0;
+    if (bonus > 0) { playTone('win', muted); setStars((s) => s + bonus); }
+    setSgFeedback(`${lastMsgPrefix} [${finalScore}/5] Lv.${nextLv} ${bonus > 0 ? `⭐+${bonus}` : ''}`);
+    setSgPhase('roundEnd');
+  };
+
+  const handleSgSuccess = (roundNum: number, reactionMs: number | null) => {
+    playTone('step', muted);
+    const nextScore = sgScoreRef.current + 1;
+    sgScoreRef.current = nextScore;
+    setSgScore(nextScore);
+    const msg = reactionMs !== null ? `⭕ ${(reactionMs / 1000).toFixed(2)}s` : '⭕ OK!';
+    if (roundNum >= 5) finishStopGoSet(nextScore, '🎉');
+    else { setSgFeedback(msg); sgTimerRef.current = window.setTimeout(() => { setSgRound(roundNum + 1); queueNextSgSignal(roundNum + 1); }, 900); }
+  };
+
+  const handleSgMiss = (roundNum: number, reason: string) => {
+    playTone('lose', muted);
+    if (roundNum >= 5) finishStopGoSet(sgScoreRef.current, reason);
+    else { setSgFeedback(reason); sgTimerRef.current = window.setTimeout(() => { setSgRound(roundNum + 1); queueNextSgSignal(roundNum + 1); }, 1100); }
+  };
+
+  const [taskInput, setTaskInput] = useState('');
+  const [goalTitle, setGoalTitle] = useState<string>(() => localStorage.getItem('ss_goal') || '');
+  const [steps, setSteps] = useState<SubTask[]>(() => {
+    try { return JSON.parse(localStorage.getItem('ss_steps') || '[]'); } catch { return []; }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('ss_goal', goalTitle);
+    localStorage.setItem('ss_steps', JSON.stringify(steps));
+  }, [goalTitle, steps]);
+
+  const startQuest = (title: string) => {
+    if (!title.trim()) return;
+    playTone('tap', muted);
+    const list = generateSteps(title);
+    setGoalTitle(title.trim());
+    setSteps(list.map((text, idx) => ({ id: `${Date.now()}-${idx}`, text, done: false })));
+    setTaskInput('');
+    speakText(list[0], muted, lang);
+  };
+
+  const toggleStep = (id: string) => {
+    setSteps((prev) =>
+      prev.map((s) => {
+        if (s.id === id) {
+          if (!s.done) { playTone('step', muted); recordActivity(); setStars((st) => st + 1); }
+          return { ...s, done: !s.done };
+        }
+        return s;
+      })
+    );
+  };
+
+  const handleVoiceQuest = () => {
+    playTone('tap', muted);
+    setListeningVoice(true);
+    setVoiceHeardText('🎤 ...');
+    listenChildVoice(
+      (cleaned) => {
+        setListeningVoice(false);
+        if (cleaned) { setVoiceHeardText(`✨ "${cleaned}"`); startQuest(cleaned); }
+        else setVoiceHeardText('!');
+      },
+      () => { setListeningVoice(false); setVoiceHeardText('!'); },
+      lang
+    );
+  };
+
+  const completedCount = steps.filter((s) => s.done).length;
+  const taskPercent = steps.length > 0 ? Math.round((completedCount / steps.length) * 100) : 0;
+
+  const ratio = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
+  const deg = Math.round(ratio * 360);
+  const ringColor = ratio > 0.5 ? '#10b981' : ratio > 0.2 ? '#f59e0b' : '#ef4444';
+  const minsText = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+  const secsText = String(remainingSeconds % 60).padStart(2, '0');
+
+  const t = UI_DICT[lang];
+  const breathInfo = !breathActive
+    ? { label: t.breathGuide[0], scale: 1 }
+    : breathTick < 4
+    ? { label: `${t.breathGuide[1]} (${4 - breathTick})`, scale: 1.28 }
+    : breathTick < 6
+    ? { label: `${t.breathGuide[2]} (${6 - breathTick})`, scale: 1.28 }
+    : { label: `${t.breathGuide[3]} (${12 - breathTick})`, scale: 0.92 };
+
+  const activeBuddyObj = ALL_BUDDIES.find((b) => b.id === selectedBuddyId) || ALL_BUDDIES[0];
+  const currentLevel = gameMode === 'digits' ? digitLevel : panelLevel;
+  const currentBest = gameMode === 'digits' ? digitBest : panelBest;
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <div className="lang-bar">
+          {LANGUAGES.map((item) => (
+            <button
+              key={item.code}
+              className={lang === item.code ? 'lang-btn active-lang' : 'lang-btn'}
+              onClick={() => { playTone('tap', muted); setLang(item.code); }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="top-bar">
+          <div className="star-counter">⭐ {stars}</div>
+          <h1 className="app-title">🌈 BrainStep</h1>
+          <button className="sound-btn" onClick={() => setMuted(!muted)}>{muted ? '🔇' : '🔊'}</button>
+        </div>
+
+        <div className="buddy-box">
+          <div className="buddy-avatar">
+            {selectedHat && <span className="buddy-hat">{selectedHat}</span>}
+            <span>{activeBuddyObj.emoji}</span>
+          </div>
+          <div className="buddy-bubble" onClick={() => speakText(t.welcome, muted, lang)}>
+            <span>{t.welcome}</span>
+            <span className="speak-hint">🔊</span>
+          </div>
+        </div>
+      </header>
+
+      <nav className="tab-bar">
+        <button className={activeTab === 'game' ? 'tab active tab-pink' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('game'); }}>{t.tabs[0]}</button>
+        <button className={activeTab === 'tasks' ? 'tab active tab-mint' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('tasks'); }}>{t.tabs[1]}</button>
+        <button className={activeTab === 'timer' ? 'tab active tab-sunny' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('timer'); }}>{t.tabs[2]}</button>
+        <button className={activeTab === 'stats' ? 'tab active tab-indigo' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('stats'); }}>{t.tabs[3]}</button>
+      </nav>
+
+      <main className="game-frame">
+        {activeTab === 'game' && (
+          <section>
+            <BossBattle bossHp={bossHp} maxHp={3} defeatedCount={bossDefeated} />
+
+            <div className="mode-grid">
+              <button className={gameMode === 'digits' ? 'mode-btn active-mode' : 'mode-btn'} onClick={() => switchGameMode('digits')}>{t.modes[0]}</button>
+              <button className={gameMode === 'panels' ? 'mode-btn active-mode' : 'mode-btn'} onClick={() => switchGameMode('panels')}>{t.modes[1]}</button>
+              <button className={gameMode === 'stopgo' ? 'mode-btn active-sg' : 'mode-btn'} onClick={() => switchGameMode('stopgo')}>{t.modes[2]}</button>
+              <button className={gameMode === 'cards' ? 'mode-btn active-card-mode' : 'mode-btn'} onClick={() => switchGameMode('cards')}>{t.modes[3]}</button>
+              <button className={gameMode === 'logic' ? 'mode-btn active-logic-mode full-span' : 'mode-btn '} onClick={() => switchGameMode('logic')}>{t.modes[4]}</button>
+              <button className={gameMode === 'medical' ? 'mode-btn active-sg' : 'mode-btn'} onClick={() => switchGameMode('medical')}>{t.modes[5]}</button>
+            </div>
+
+            {autoSwitchNotice && <div className="switch-banner pop-in">{autoSwitchNotice}</div>}
+
+            {gameMode === 'medical' && (
+              <MedicalTrainGame lang={lang} muted={muted} onSuccess={() => { recordActivity(); damageBoss(); setStars((s) => s + 1); }} />
+            )}
+
+            {gameMode === 'logic' && (
+              <LogicTidyGame
+                lang={lang}
+                muted={muted}
+                onSuccess={() => { recordActivity(); damageBoss(); setStars((s) => s + 1); }}
+              />
+            )}
+
+            {(gameMode === 'digits' || gameMode === 'panels') && (
+              <>
+                <div className="stats-row">
+                  <span className="pill pill-lv">🎯 Lv.<strong>{currentLevel}</strong></span>
+                  <span className="pill pill-best">👑 <strong>{currentBest}</strong></span>
+                  {combo > 0 && <span className="pill combo-pill">🔥 {combo}</span>}
+                </div>
+
+                {phase === 'idle' && (
+                  <div className="center-box">
+                    <button className="bouncy-btn btn-pink" onClick={startMemoryRound}>{t.startBtn}</button>
+                  </div>
+                )}
+
+                {phase === 'showing' && gameMode === 'digits' && (
+                  <div className="center-box">
+                    <div className="flash-board pop-in">
+                      {sequence.map((num, idx) => <span key={idx} className={`flash-ball ${NUM_COLORS[(num - 1) % 9]}`}>{num}</span>)}
+                    </div>
+                  </div>
+                )}
+
+                {phase === 'showing' && gameMode === 'panels' && (
+                  <div className="center-box">
+                    <div className="panel-grid">
+                      {Array.from({ length: 9 }).map((_, idx) => (
+                        <div key={idx} className={litCell === idx ? `panel-cell lit ${NUM_COLORS[idx]}` : 'panel-cell'}>{litCell === idx ? '✨' : ''}</div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {phase === 'input' && gameMode === 'digits' && (
+                  <div className="center-box">
+                    <div className="input-preview">
+                      {Array.from({ length: sequence.length }).map((_, i) => <span key={i} className={userInput[i] ? 'slot filled pop-in' : 'slot'}>{userInput[i] ?? '？'}</span>)}
+                    </div>
+                    <div className="numpad">
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, idx) => <button key={n} className={`candy-btn ${NUM_COLORS[idx]}`} onClick={() => handleMemorySelect(n)}>{n}</button>)}
+                    </div>
+                  </div>
+                )}
+
+                {phase === 'input' && gameMode === 'panels' && (
+                  <div className="center-box">
+                    <div className="panel-grid">
+                      {Array.from({ length: 9 }).map((_, idx) => {
+                        const orderIdx = userInput.indexOf(idx);
+                        return <button key={idx} className={orderIdx !== -1 ? 'panel-cell tapped' : 'panel-cell interactive'} onClick={() => handleMemorySelect(idx)}>{orderIdx !== -1 ? `${orderIdx + 1}` : ''}</button>;
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {phase === 'result' && lastResult && (
+                  <div className="center-box pop-in">
+                    <p className={lastResult.ok ? 'result-ok' : 'result-ng'}>{lastResult.msg}</p>
+                    <button className="bouncy-btn btn-pink" onClick={startMemoryRound}>{t.nextBtn}</button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {gameMode === 'stopgo' && (
+              <div className="center-box">
+                <div className="stats-row">
+                  <span className="pill pill-lv">🎯 <strong>Lv.{sgLevel}</strong></span>
+                  <span className="pill pill-best">👑 <strong>Lv.{sgBestLevel}</strong></span>
+                  {sgPhase !== 'idle' && <span className="pill combo-pill">🚦 {sgRound}/5 ({sgScore})</span>}
+                </div>
+
+                {sgPhase === 'idle' && (
+                  <>
+                    <div className="sg-rules">
+                      <div className="rule-badge go-rule">🔵 GO = Tap!</div>
+                      <div className="rule-badge stop-rule">🛑 STOP = Hold!</div>
+                      {sgLevel >= 5 && <div className="rule-badge feint-rule">🟡 FEINT = Hold!</div>}
+                    </div>
+                    <button className="bouncy-btn btn-pink" onClick={startStopGoGame}>{t.startBtn}</button>
+                  </>
+                )}
+
+                {(sgPhase === 'waiting' || sgPhase === 'signal') && (
+                  <>
+                    <p className="sg-feedback">{sgFeedback}</p>
+                    <button
+                      className={sgPhase === 'waiting' ? 'sg-pad sg-wait' : sgSignal === 'go' ? 'sg-pad sg-go pop-in' : sgSignal === 'feint' ? 'sg-pad sg-feint pop-in' : 'sg-pad sg-stop pop-in'}
+                      onClick={handleSgTap}
+                    >
+                      {sgPhase === 'waiting' ? <span>⏳ ...</span> : sgSignal === 'go' ? <span>🔵 GO!</span> : sgSignal === 'feint' ? <span>🟡 !</span> : <span>🛑 STOP!</span>}
+                    </button>
+                  </>
+                )}
+
+                {sgPhase === 'roundEnd' && (
+                  <div className="pop-in">
+                    <p className="result-ok">{sgFeedback}</p>
+                    <button className="bouncy-btn btn-pink" onClick={startStopGoGame}>{t.nextBtn}</button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {gameMode === 'cards' && (
+              <div className="center-box">
+                <div className="stats-row">
+                  <span className="pill pill-lv">⏱️ <strong>{cardTimeLeft}s</strong></span>
+                  <span className="pill pill-best">👑 <strong>{cardBest}</strong></span>
+                  {cardPhase === 'playing' && <span className="pill combo-pill">🃏 <strong>{cardScore}</strong></span>}
+                </div>
+
+                {cardPhase === 'idle' && (
+                  <button className="bouncy-btn btn-purple" onClick={startCardGame}>{t.startBtn}</button>
+                )}
+
+                {cardPhase === 'playing' && (
+                  <>
+                    {ruleBanner ? (
+                      <div className="rule-shift-alert pop-in">{ruleBanner}</div>
+                    ) : (
+                      <div className={cardRule === 'color' ? 'rule-indicator rule-color' : 'rule-indicator rule-shape'}>
+                        {cardRule === 'color' ? '🎨 🔴 / 🔵' : '🔷 ★ / ●'}
+                      </div>
+                    )}
+                    <div className={`sort-card ${cardFlash === 'ok' ? 'card-flash-ok' : cardFlash === 'ng' ? 'card-flash-ng' : ''}`}>
+                      <span className={currentCard.color === 'red' ? 'card-symbol sym-red' : 'card-symbol sym-blue'}>
+                        {currentCard.shape === 'star' ? '★' : '●'}
+                      </span>
+                    </div>
+                    <div className="sort-btn-row">
+                      {cardRule === 'color' ? (
+                        <>
+                          <button className="sort-btn sort-red" onClick={() => handleCardAnswer('left')}>🔴</button>
+                          <button className="sort-btn sort-blue" onClick={() => handleCardAnswer('right')}>🔵</button>
+                        </>
+                      ) : (
+                        <>
+                          <button className="sort-btn sort-star" onClick={() => handleCardAnswer('left')}>★</button>
+                          <button className="sort-btn sort-circle" onClick={() => handleCardAnswer('right')}>●</button>
+                        </>
+                      )}
+                    </div>
+                  </>
+                )}
+
+                {cardPhase === 'ended' && (
+                  <div className="pop-in">
+                    <p className="result-ok">🎉 {cardScore}!</p>
+                    <button className="bouncy-btn btn-purple" onClick={startCardGame}>{t.nextBtn}</button>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        )}
+
+        {activeTab === 'tasks' && (
+          <section>
+            <div className="routine-tabs">
+              <button className={questSubMode === 'routine' ? 'rt-tab active-rt-morning' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('routine'); }}>
+                {t.subRoutine}
+              </button>
+              <button className={questSubMode === 'story' ? 'rt-tab active-rt-bag' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('story'); }}>
+                {t.storyTab}
+              </button>
+              <button className={questSubMode === 'decompose' ? 'rt-tab active-rt-night' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('decompose'); }}>
+                {t.subQuest}
+              </button>
+            </div>
+
+            {questSubMode === 'routine' && (
+              <RoutineBoard lang={lang} muted={muted} onRewardStars={(c) => { recordActivity(); setStars((s) => s + c); }} />
+            )}
+
+            {questSubMode === 'story' && (
+              <StoryBook lang={lang} muted={muted} onFinishStory={() => { recordActivity(); setStars((s) => s + 1); }} />
+            )}
+
+            {questSubMode === 'decompose' && (
+              <>
+                <button className="voice-mic-btn" onClick={handleVoiceQuest} disabled={listeningVoice}>
+                  {listeningVoice ? '🎤 ...' : '🎤 Voice'}
+                </button>
+                {voiceHeardText && <p className="voice-status">{voiceHeardText}</p>}
+
+                <div className="quick-quest-row">
+                  <button className="quick-quest-btn" onClick={() => startQuest('おかたづけ')}>🧸</button>
+                  <button className="quick-quest-btn" onClick={() => startQuest('しゅくだい')}>✏️</button>
+                  <button className="quick-quest-btn" onClick={() => startQuest('おきがえ')}>👕</button>
+                </div>
+
+                <div className="input-row">
+                  <input type="text" value={taskInput} onChange={(e) => setTaskInput(e.target.value)} placeholder="..." onKeyDown={(e) => e.key === 'Enter' && startQuest(taskInput)} />
+                  <button className="bouncy-btn btn-mint small-btn" onClick={() => startQuest(taskInput)}>GO</button>
+                </div>
+
+                {goalTitle && (
+                  <div className="steps-box">
+                    <div className="quest-header">
+                      <h3>🚩 {goalTitle}</h3>
+                      <span className="quest-count">{completedCount} / {steps.length}</span>
+                    </div>
+                    <div className="quest-bar-bg">
+                      <div className="quest-bar-fill" style={{ width: `${taskPercent}%` }} />
+                    </div>
+                    {taskPercent === 100 && <div className="clear-banner pop-in">🎊 ⭐ 🎊</div>}
+                    <ul className="step-list">
+                      {steps.map((step) => (
+                        <li key={step.id} className={step.done ? 'step-item done' : 'step-item'} onClick={() => toggleStep(step.id)}>
+                          <span className="check-star">{step.done ? '⭐' : '○'}</span>
+                          <span>{step.text}</span>
+                          <button className="mini-speak-btn" onClick={(e) => { e.stopPropagation(); speakText(step.text, muted, lang); }}>🔊</button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        )}
+
+        {activeTab === 'timer' && (
+          <section>
+            <div className="mode-switch">
+              <button className={timerSubMode === 'visual' ? 'mode-btn active-sunny-sub' : 'mode-btn'} onClick={() => { playTone('tap', muted); setTimerSubMode('visual'); }}>{t.timerVisual}</button>
+              <button className={timerSubMode === 'breathe' ? 'mode-btn active-calm-sub' : 'mode-btn'} onClick={() => { playTone('tap', muted); setTimerSubMode('breathe'); }}>{t.timerBreathe}</button>
+            </div>
+
+            {timerSubMode === 'visual' && (
+              <div className="center-box">
+                <div className="preset-row">
+                  {[1, 3, 5, 15].map((m) => (
+                    <button key={m} className={totalSeconds === m * 60 ? 'preset-btn active-preset' : 'preset-btn'} onClick={() => { playTone('tap', muted); setTimerRunning(false); setTimerFinished(false); setTotalSeconds(m * 60); setRemainingSeconds(m * 60); }}>
+                      {m}m
+                    </button>
+                  ))}
+                </div>
+                <div className="visual-clock" style={{ background: `conic-gradient(${ringColor} ${deg}deg, #e2e8f0 ${deg}deg)` }}>
+                  <div className="visual-clock-inner">
+                    <span className="clock-time">{minsText}:{secsText}</span>
+                    <span className="clock-label">{timerFinished ? '🎉' : timerRunning ? '⏱️' : '⏳'}</span>
+                  </div>
+                </div>
+                <div className="timer-controls">
+                  <button className="bouncy-btn btn-sunny" onClick={() => { playTone('tap', muted); if (remainingSeconds === 0) { setRemainingSeconds(totalSeconds); setTimerFinished(false); } setTimerRunning((p) => !p); }}>
+                    {timerRunning ? t.pauseBtn : t.startBtn}
+                  </button>
+                  <button className="bouncy-btn btn-gray small-btn" onClick={() => { playTone('tap', muted); setTimerRunning(false); setTimerFinished(false); setRemainingSeconds(totalSeconds); }}>{t.resetBtn}</button>
+                </div>
+              </div>
+            )}
+
+            {timerSubMode === 'breathe' && (
+              <div className="center-box">
+                <p className="breath-title">{breathInfo.label}</p>
+                <div className="bubble-stage">
+                  <div className="breath-bubble" style={{ transform: `scale(${breathInfo.scale})` }}>🫧</div>
+                </div>
+                <button className={breathActive ? 'bouncy-btn btn-gray small-btn' : 'bouncy-btn btn-calm'} onClick={() => { playTone('tap', muted); setBreathTick(0); setBreathActive(!breathActive); }}>
+                  {breathActive ? t.pauseBtn : t.startBtn}
+                </button>
+
+                <div className="worry-box">
+                  <div className="mood-grid">
+                    {MOOD_EMOJIS.map((em, idx) => (
+                      <button key={idx} className="mood-btn" onClick={() => { playTone('whoosh', muted); setFlyingBalloon({ emoji: em, label: t.moods[idx] }); setTimeout(() => setFlyingBalloon(null), 1600); }}>
+                        <span className="mood-emoji">{em}</span>
+                        <span className="mood-text">{t.moods[idx]}</span>
+                      </button>
+                    ))}
+                  </div>
+                  {flyingBalloon && <div className="balloon-sky"><div className="flying-balloon">🎈{flyingBalloon.emoji} {flyingBalloon.label} 👋</div></div>}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {activeTab === 'stats' && (
+          <StatsTab
+            lang={lang}
+            digitBest={digitBest}
+            panelBest={panelBest}
+            sgBestLevel={sgBestLevel}
+            cardBest={cardBest}
+            playDates={playDates}
+            totalPlays={totalPlays}
+            stars={stars}
+            unlockedIds={unlockedBuddies}
+            selectedBuddyId={selectedBuddyId}
+            selectedHat={selectedHat}
+            muted={muted}
+            onSpendStars={(cost) => setStars((s) => Math.max(0, s - cost))}
+            onUnlockBuddy={(id) => setUnlockedBuddies((prev) => (prev.includes(id) ? prev : [...prev, id]))}
+            onSelectBuddy={(id) => setSelectedBuddyId(id)}
+            onSelectHat={(hat) => setSelectedHat(hat)}
+            onJumpToGame={(mode) => { switchGameMode(mode); setActiveTab('game'); }}
+          />
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;

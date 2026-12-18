@@ -1,0 +1,472 @@
+import React, { useState, useRef } from 'react';
+import { detectTopic, getOfflineCounselorReply, type Topic } from './mamaBrain';
+import { REGIONS, type LangCode, type RegionCode } from './i18n';
+
+interface MamaChatProps {
+  lang: LangCode;
+}
+
+interface ChatMsg {
+  id: string;
+  sender: 'mama' | 'ai';
+  text: string;
+}
+
+const WELCOME_MSG: Record<LangCode, string> = {
+  ja: 'こんにちは。毎日お子さんと向き合っていて、本当にお疲れさまです。ここは誰にも責められない安心の場所です。気になることを何でもお話しくださいね。',
+  en: 'Hello. You are doing an amazing job supporting your child every day. This is a safe, judgment-free space. Share whatever is on your mind.',
+  es: 'Hola. Estás haciendo un trabajo increíble apoyando a tu hijo cada día. Este es un espacio seguro sin juicios. Cuéntame lo que te preocupa.',
+  pt: 'Olá. Você está fazendo um trabalho incrível apoiando seu filho todos os dias. Este es um espaço seguro e sem julgamentos. Conte o que está sentindo.',
+  vi: 'Xin chào. Bạn đang làm rất tốt việc đồng hành cùng con mỗi ngày. Đây là không gian an toàn, không phán xét. Hãy chia sẻ bất cứ điều gì bạn đang lo lắng.',
+  zh: '你好。每天陪伴和照顾孩子真的辛苦了。这里是完全安全、没有指责的倾诉空间，有什么烦恼都可以随时告诉我。',
+};
+
+const QUICK_WORRIES: Record<LangCode, { topic: Topic; q: string }[]> = {
+  ja: [
+    { topic: 'panic', q: 'かんしゃく・パニックが激しい時の対応は？' },
+    { topic: 'school', q: '園や学校に行き渋る・集団が苦手' },
+    { topic: 'friend', q: '友達とのトラブルやコミュニケーションが心配' },
+    { topic: 'anger', q: 'つい怒りすぎて自己嫌悪になってしまう' },
+  ],
+  en: [
+    { topic: 'panic', q: 'How to handle intense meltdowns?' },
+    { topic: 'school', q: 'Refusing school or struggling in groups' },
+    { topic: 'friend', q: 'Worried about friendships & communication' },
+    { topic: 'anger', q: 'I lose my temper and feel guilty afterwards' },
+  ],
+  es: [
+    { topic: 'panic', q: '¿Cómo manejar las crisis o rabietas intensas?' },
+    { topic: 'school', q: 'No quiere ir a la escuela o le cuesta el grupo' },
+    { topic: 'friend', q: 'Preocupación por amigos y comunicación' },
+    { topic: 'anger', q: 'Me enojo demasiado y luego me siento culpable' },
+  ],
+  pt: [
+    { topic: 'panic', q: 'Como lidar com crises e birras intensas?' },
+    { topic: 'school', q: 'Recusa escolar ou dificuldade em grupo' },
+    { topic: 'friend', q: 'Preocupação com amizades e comunicação' },
+    { topic: 'anger', q: 'Acabo gritando e me sinto culpada depois' },
+  ],
+  vi: [
+    { topic: 'panic', q: 'Làm sao khi con ăn vạ, khủng hoảng cảm xúc?' },
+    { topic: 'school', q: 'Con sợ đi học hoặc khó hòa nhập nhóm' },
+    { topic: 'friend', q: 'Lo lắng về giao tiếp và bạn bè của con' },
+    { topic: 'anger', q: 'Tôi hay nóng giận rồi lại tự trách mình' },
+  ],
+  zh: [
+    { topic: 'panic', q: '孩子情绪崩溃、发脾气时该怎么办？' },
+    { topic: 'school', q: '孩子抗拒上学或不适应集体生活' },
+    { topic: 'friend', q: '担心孩子的社交和沟通能力' },
+    { topic: 'anger', q: '总是忍不住发火，事后又很自责' },
+  ],
+};
+
+const EMPATHY_CARDS: Record<LangCode, { id: string; text: string; baseCount: number }[]> = {
+  ja: [
+    { id: 'e1', text: '今日も朝ごはんを食べさせただけで100点満点！', baseCount: 128 },
+    { id: 'e2', text: '周りの目より、目の前のわが子の笑顔が一番大事。', baseCount: 94 },
+    { id: 'e3', text: '怒りすぎた夜も、寝顔を見て「大好き」と思えたら大丈夫。', baseCount: 156 },
+  ],
+  en: [
+    { id: 'e1', text: 'Getting through today already makes you a 10/10 parent!', baseCount: 128 },
+    { id: 'e2', text: 'Your child’s smile matters more than strangers’ stares.', baseCount: 94 },
+    { id: 'e3', text: 'Even after a hard day, your love is their safest home.', baseCount: 156 },
+  ],
+  es: [
+    { id: 'e1', text: '¡Haber superado el día de hoy ya te hace una mamá 10/10!', baseCount: 128 },
+    { id: 'e2', text: 'La sonrisa de tu hijo importa más que las miradas ajenas.', baseCount: 94 },
+    { id: 'e3', text: 'Incluso tras un día difícil, tu amor es su hogar más seguro.', baseCount: 156 },
+  ],
+  pt: [
+    { id: 'e1', text: 'Ter vencido o dia de hoje já faz de você uma mãe nota 10!', baseCount: 128 },
+    { id: 'e2', text: 'O sorriso do seu filho importa mais que os olhares alheios.', baseCount: 94 },
+    { id: 'e3', text: 'Mesmo após um dia difícil, seu amor é o porto seguro dele.', baseCount: 156 },
+  ],
+  vi: [
+    { id: 'e1', text: 'Hôm nay bạn đã cố gắng hết sức rồi, bạn là người mẹ tuyệt vời!', baseCount: 128 },
+    { id: 'e2', text: 'Nụ cười của con quan trọng hơn mọi ánh nhìn xung quanh.', baseCount: 94 },
+    { id: 'e3', text: 'Dù có lúc mệt mỏi, tình yêu của bạn vẫn là nơi bình yên nhất của con.', baseCount: 156 },
+  ],
+  zh: [
+    { id: 'e1', text: '今天能顺利度过就已经是100分的满分父母了！', baseCount: 128 },
+    { id: 'e2', text: '比起旁人的眼光，眼前孩子的笑容才是最重要的。', baseCount: 94 },
+    { id: 'e3', text: '就算白天发过脾气，晚上抱着睡着的宝贝说声爱你就好。', baseCount: 156 },
+  ],
+};
+
+const LOCAL_UI: Record<LangCode, {
+  cityLabel: string;
+  cityPlaceholder: string;
+  publicBtn: string;
+  mapBtn: string;
+  groupBtn: string;
+  cardTitle: string;
+  cardDesc: string;
+  copyBtn: string;
+  copiedMsg: string;
+  sendLabel: string;
+  inputPlaceholder: string;
+}> = {
+  ja: {
+    cityLabel: '🏙️ 都道府県・州・都市名（例: 岐阜県, California, São Paulo）',
+    cityPlaceholder: '例: 岐阜県 / California / Madrid...',
+    publicBtn: '🏛️ 公的発達相談窓口を検索',
+    mapBtn: '🏥 近くの小児発達クリニック(地図)',
+    groupBtn: '🤝 地域の親の会・支援団体',
+    cardTitle: '📋 窓口で見せる「相談メモ」（母国語＋英語併記）',
+    cardDesc: '海外や言葉が不安な窓口でも、この画面を見せるだけで伝わります。',
+    copyBtn: '📋 メモをコピー',
+    copiedMsg: 'コピーしました！',
+    sendLabel: '相談する',
+    inputPlaceholder: '悩みや今の気持ちを書いてください...',
+  },
+  en: {
+    cityLabel: '🏙️ State / Prefecture / City (e.g. California, Gifu, London)',
+    cityPlaceholder: 'e.g. California, Tokyo, São Paulo...',
+    publicBtn: '🏛️ Search Public Support Center',
+    mapBtn: '🏥 Nearby Pediatric Clinic (Map)',
+    groupBtn: '🤝 Local Parent Support Groups',
+    cardTitle: '📋 Consultation Card for Local Staff',
+    cardDesc: 'Show this screen at a local clinic or school if you feel nervous.',
+    copyBtn: '📋 Copy Note',
+    copiedMsg: 'Copied!',
+    sendLabel: 'Send',
+    inputPlaceholder: 'Type your worry or question here...',
+  },
+  es: {
+    cityLabel: '🏙️ Estado / Provincia / Ciudad (ej. Madrid, California, Gifu)',
+    cityPlaceholder: 'ej. Madrid, California, Ciudad de México...',
+    publicBtn: '🏛️ Buscar Centro Público de Apoyo',
+    mapBtn: '🏥 Clínica Pediátrica Cercana (Mapa)',
+    groupBtn: '🤝 Grupos Locales de Familias',
+    cardTitle: '📋 Tarjeta de Consulta (Español + Inglés)',
+    cardDesc: 'Muestra esta pantalla en el centro de salud o escuela.',
+    copyBtn: '📋 Copiar Nota',
+    copiedMsg: '¡Copiado!',
+    sendLabel: 'Enviar',
+    inputPlaceholder: 'Escribe tu consulta aquí...',
+  },
+  pt: {
+    cityLabel: '🏙️ Estado / Província / Cidade (ex. São Paulo, Gifu, Lisboa)',
+    cityPlaceholder: 'ex. São Paulo, Lisboa, Gifu...',
+    publicBtn: '🏛️ Buscar Centro Público de Apoio',
+    mapBtn: '🏥 Clínica Infantil Próxima (Mapa)',
+    groupBtn: '🤝 Grupos Locais de Pais',
+    cardTitle: '📋 Cartão de Consulta (Português + Inglês)',
+    cardDesc: 'Mostre esta tela no posto de saúde ou escola.',
+    copyBtn: '📋 Copiar Nota',
+    copiedMsg: 'Copiado!',
+    sendLabel: 'Enviar',
+    inputPlaceholder: 'Escreva sua dúvida aqui...',
+  },
+  vi: {
+    cityLabel: '🏙️ Tỉnh / Bang / Thành phố (VD: Hà Nội, Gifu, California)',
+    cityPlaceholder: 'VD: Hà Nội, TP.HCM, Tokyo...',
+    publicBtn: '🏛️ Tìm Trung tâm Hỗ trợ Công lập',
+    mapBtn: '🏥 Phòng khám Nhi gần đây (Bản đồ)',
+    groupBtn: '🤝 Hội phụ huynh tại địa phương',
+    cardTitle: '📋 Phiếu trao đổi tại cơ sở hỗ trợ (Việt + Anh)',
+    cardDesc: 'Đưa màn hình này cho nhân viên y tế hoặc giáo viên nếu bạn ngại giao tiếp.',
+    copyBtn: '📋 Sao chép',
+    copiedMsg: 'Đã sao chép!',
+    sendLabel: 'Gửi',
+    inputPlaceholder: 'Nhập điều bạn đang lo lắng...',
+  },
+  zh: {
+    cityLabel: '🏙️ 省 / 州 / 城市名称（例：上海、岐阜县、California）',
+    cityPlaceholder: '例：上海 / 东京 / California...',
+    publicBtn: '🏛️ 搜索当地官方发育支持机构',
+    mapBtn: '🏥 附近儿童发育门诊（地图）',
+    groupBtn: '🤝 当地家长互助组织',
+    cardTitle: '📋 窗口沟通卡片（中文 + 英文对照）',
+    cardDesc: '在海外或语言不通的机构咨询时，直接出示此画面即可。',
+    copyBtn: '📋 复制卡片内容',
+    copiedMsg: '已复制！',
+    sendLabel: '发送',
+    inputPlaceholder: '请输入您的烦恼或想咨询的问题...',
+  },
+};
+
+export const MamaChat: React.FC<MamaChatProps> = ({ lang }) => {
+  const [region, setRegion] = useState<RegionCode>(() => (localStorage.getItem('br_region') as RegionCode) || 'JP');
+  const [localCity, setLocalCity] = useState<string>(() => localStorage.getItem('br_local_city') || '');
+  const [showCard, setShowCard] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const [messages, setMessages] = useState<ChatMsg[]>([
+    { id: 'init', sender: 'ai', text: WELCOME_MSG[lang] },
+  ]);
+  const [inputText, setInputText] = useState('');
+  const lastTopicRef = useRef<Topic>('general');
+  const topicTurnRef = useRef<Record<string, number>>({});
+
+  const [likedIds, setLikedIds] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('mama_liked_ids') || '[]'); } catch { return []; }
+  });
+
+  const t = LOCAL_UI[lang] || LOCAL_UI.en;
+
+  const handleRegionChange = (r: RegionCode) => {
+    setRegion(r);
+    localStorage.setItem('br_region', r);
+  };
+
+  const handleCityChange = (val: string) => {
+    setLocalCity(val);
+    localStorage.setItem('br_local_city', val);
+  };
+
+  const buildSearchUrl = (kind: 'public' | 'map' | 'group') => {
+    const area = localCity.trim() || REGIONS.find((r) => r.code === region)?.label.en || '';
+    if (kind === 'map') {
+      const q = encodeURIComponent(`${area} pediatric developmental clinic child support`);
+      return 'https://google.com' + q;
+    }
+    if (kind === 'public') {
+      const kw = region === 'JP'
+        ? `${area} 発達障害者支援センター 児童発達支援 相談窓口`
+        : `${area} child development support center autism ADHD public services`;
+      return 'https://google.com' + encodeURIComponent(kw);
+    }
+    const kwGroup = region === 'JP'
+      ? `${area} 発達障害 親の会 ペアレントトレーニング`
+      : `${area} autism ADHD parent support group community`;
+    return 'https://google.com' + encodeURIComponent(kwGroup);
+  };
+
+  const memoText = `[Child Support Consultation Note / 相談メモ]
+Area / 地域: ${localCity || region}
+- My child has neurodevelopmental traits (attention / sensory / communication differences).
+- We are looking for public developmental consultation, speech/occupational therapy, or school accommodations.
+- Please speak slowly or use simple words/written notes if possible.`;
+
+  const copyMemo = () => {
+    navigator.clipboard?.writeText(memoText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const sendMessage = (question: string, presetTopic?: Topic) => {
+    if (!question.trim()) return;
+    const topic = presetTopic || detectTopic(question, lastTopicRef.current);
+    const turnCount = topicTurnRef.current[topic] || 0;
+    const baseReply = getOfflineCounselorReply(question.trim(), topic, turnCount, lang, region);
+    const cityNote = localCity.trim()
+      ? `\n\n📍 [${localCity.trim()}] の窓口を探す場合は、上の「公的発達相談窓口を検索」ボタンから直接アクセスできます。`
+      : '';
+
+    lastTopicRef.current = topic;
+    topicTurnRef.current[topic] = turnCount + 1;
+
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}`, sender: 'mama', text: question.trim() },
+      { id: `a-${Date.now() + 1}`, sender: 'ai', text: baseReply + cityNote },
+    ]);
+    setInputText('');
+  };
+
+  const toggleEmpathy = (id: string) => {
+    const next = likedIds.includes(id) ? likedIds.filter((x) => x !== id) : [...likedIds, id];
+    setLikedIds(next);
+    localStorage.setItem('mama_liked_ids', JSON.stringify(next));
+  };
+
+  return (
+    <div className="mama-chat-wrap">
+      <div className="region-box">
+        <span className="region-title">📍 Region / 居住地域:</span>
+        <div className="region-grid">
+          {REGIONS.map((r) => (
+            <button
+              key={r.code}
+              className={region === r.code ? 'region-btn active-region' : 'region-btn'}
+              onClick={() => handleRegionChange(r.code)}
+            >
+              {r.label[lang]}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ marginTop: 10 }}>
+          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
+            {t.cityLabel}
+          </label>
+          <input
+            type="text"
+            value={localCity}
+            onChange={(e) => handleCityChange(e.target.value)}
+            placeholder={t.cityPlaceholder}
+            style={{
+              width: '100%',
+              padding: '8px 10px',
+              borderRadius: 10,
+              border: '1px solid #cbd5e1',
+              fontSize: 14,
+              boxSizing: 'border-box',
+            }}
+          />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+            <a
+              href={buildSearchUrl('public')}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                padding: '6px 10px',
+                borderRadius: 999,
+                background: '#0ea5e9',
+                color: '#fff',
+                fontSize: 12,
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+            >
+              {t.publicBtn}
+            </a>
+            <a
+              href={buildSearchUrl('map')}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                padding: '6px 10px',
+                borderRadius: 999,
+                background: '#10b981',
+                color: '#fff',
+                fontSize: 12,
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+            >
+              {t.mapBtn}
+            </a>
+            <a
+              href={buildSearchUrl('group')}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                padding: '6px 10px',
+                borderRadius: 999,
+                background: '#8b5cf6',
+                color: '#fff',
+                fontSize: 12,
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+            >
+              {t.groupBtn}
+            </a>
+            <button
+              type="button"
+              onClick={() => setShowCard((v) => !v)}
+              style={{
+                padding: '6px 10px',
+                borderRadius: 999,
+                background: '#f59e0b',
+                color: '#fff',
+                border: 'none',
+                fontSize: 12,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              {t.cardTitle}
+            </button>
+          </div>
+
+          {showCard && (
+            <div
+              style={{
+                marginTop: 8,
+                padding: 10,
+                borderRadius: 12,
+                background: '#fffbeb',
+                border: '1px solid #fcd34d',
+                fontSize: 12,
+              }}
+            >
+              <p style={{ margin: '0 0 6px', fontWeight: 700, color: '#92400e' }}>{t.cardDesc}</p>
+              <pre
+                style={{
+                  whiteSpace: 'pre-wrap',
+                  background: '#fff',
+                  padding: 8,
+                  borderRadius: 8,
+                  border: '1px solid #fde68a',
+                  margin: '0 0 6px',
+                  fontFamily: 'inherit',
+                }}
+              >
+                {memoText}
+              </pre>
+              <button
+                type="button"
+                onClick={copyMemo}
+                style={{
+                  padding: '5px 12px',
+                  borderRadius: 8,
+                  border: 'none',
+                  background: '#d97706',
+                  color: '#fff',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                {copied ? t.copiedMsg : t.copyBtn}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="chat-window">
+        {messages.map((m) => (
+          <div key={m.id} className={m.sender === 'mama' ? 'chat-bubble mama-bubble' : 'chat-bubble ai-bubble'}>
+            <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="quick-worries">
+        {QUICK_WORRIES[lang].map((w, idx) => (
+          <button
+            key={idx}
+            type="button"
+            className="worry-chip"
+            onClick={() => sendMessage(w.q, w.topic)}
+          >
+            {w.q}
+          </button>
+        ))}
+      </div>
+
+      <form
+        className="chat-input-row"
+        onSubmit={(e) => {
+          e.preventDefault();
+          sendMessage(inputText);
+        }}
+      >
+        <input
+          type="text"
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+          placeholder={t.inputPlaceholder}
+        />
+        <button type="submit">{t.sendLabel}</button>
+      </form>
+
+      <div className="empathy-board">
+        {EMPATHY_CARDS[lang].map((card) => {
+          const liked = likedIds.includes(card.id);
+          return (
+            <div key={card.id} className="empathy-card">
+              <span>{card.text}</span>
+              <button type="button" onClick={() => toggleEmpathy(card.id)}>
+                {liked ? '❤️' : '🤍'} {card.baseCount + (liked ? 1 : 0)}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
