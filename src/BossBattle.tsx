@@ -24,8 +24,11 @@ export const BossBattle: React.FC<BossBattleProps> = ({ bossHp, maxHp, defeatedC
           {boss.emoji} {boss.name}（撃破 {defeatedCount}たい）
         </span>
         <span className="boss-hp-text">
-          HP {bossHp} / {maxHp}
+          あと {bossHp}かい せいかいで げきは！
         </span>
+      </div>
+      <div style={{ fontSize: '0.78rem', color: '#636e72', marginBottom: '4px', fontWeight: 'bold' }}>
+        ⚡ {maxHp}回せいかいで 1たい げきは！（HP {bossHp} / {maxHp}）
       </div>
       <div className="boss-hp-bg">
         <div className="boss-hp-fill" style={{ width: `${percent}%` }} />
