@@ -7,7 +7,6 @@ import { ALL_BUDDIES } from './BuddyGacha';
 import { RoutineBoard } from './RoutineBoard';
 import { LogicTidyGame } from './LogicTidyGame';
 import { MedicalTrainGame } from './MedicalTrainGame';
-import { StoryBook } from './StoryBook';
 import { LANGUAGES, UI_DICT, type LangCode } from './i18n';
 import { speakText, listenChildVoice } from './voice';
 
@@ -509,7 +508,7 @@ export function App() {
 
         <div className="top-bar">
           <div className="star-counter">⭐ {stars}</div>
-          <h1 className="app-title">🌈 BrainStep</h1>
+          <h1 className="app-title">🤗 HugKids</h1>
           <button className="sound-btn" onClick={() => setMuted(!muted)}>{muted ? '🔇' : '🔊'}</button>
         </div>
 
@@ -722,10 +721,7 @@ export function App() {
               <button className={questSubMode === 'routine' ? 'rt-tab active-rt-morning' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('routine'); }}>
                 {t.subRoutine}
               </button>
-              <button className={questSubMode === 'story' ? 'rt-tab active-rt-bag' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('story'); }}>
-                {t.storyTab}
-              </button>
-              <button className={questSubMode === 'decompose' ? 'rt-tab active-rt-night' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('decompose'); }}>
+                            <button className={questSubMode === 'decompose' ? 'rt-tab active-rt-night' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('decompose'); }}>
                 {t.subQuest}
               </button>
             </div>
@@ -734,10 +730,7 @@ export function App() {
               <RoutineBoard lang={lang} muted={muted} onRewardStars={(c) => { recordActivity(); setStars((s) => s + c); }} />
             )}
 
-            {questSubMode === 'story' && (
-              <StoryBook lang={lang} muted={muted} onFinishStory={() => { recordActivity(); setStars((s) => s + 1); }} />
-            )}
-
+            
             {questSubMode === 'decompose' && (
               <>
                 <button className="voice-mic-btn" onClick={handleVoiceQuest} disabled={listeningVoice}>

@@ -11,84 +11,111 @@ interface MamaSupportProps {
   totalPlays: number;
 }
 
-const MAMA_LABELS: Record<LangCode, {
-  tabAdvice: string;
+const MAMA_UI: Record<LangCode, {
   tabChat: string;
+  tabAdvice: string;
   cheerTitle: string;
   cheers: string[];
-  aiBadge: string;
+  calmTitle: string;
+  calmDesc: string;
+  calmBtn: string;
+  calmActive: string;
   sceneHeading: string;
 }> = {
   ja: {
-    tabAdvice: '🤖 脳タイプ分析＆声かけ',
-    tabChat: '💬 世界公的支援＆AI相談',
-    cheerTitle: '💐 お母さんへAIからのひとこと',
+    tabChat: '💬 親身なAI相談・地域ナビ',
+    tabAdvice: '🗣️ 魔法の声かけ変換',
+    cheerTitle: '🌸 今日のママ・パパへの言葉',
     cheers: [
-      '毎日お子さんと向き合っているだけで100点満点です。今日は5分だけお茶を飲んで深呼吸しましょう☕',
-      'うまくいかない日があっても、お母さんのせいではありません。脳の成長には波があって当然です🌱',
-      '「怒っちゃったな」と気づけること自体が、お子さんを大切に思っている証拠です💐',
+      'あなたが笑っていると、それだけでお子さんの心は安心で満たされます。',
+      '完璧じゃなくて大丈夫。今日もお子さんを守って育てているだけで100点満点です。',
+      'うまくいかない日は、深呼吸して温かい飲み物を一口飲んでくださいね。',
+      'お子さんの一番の味方はあなたです。一人で抱え込まず、ここでいつでも吐き出してください。',
     ],
-    aiBadge: '🤖 お子さんの脳トレ結果からAI分析',
-    sceneHeading: '🗣️ 困ったときの「魔法の声かけ変換」',
+    calmTitle: '🌿 心がザワザワする時の30秒リセット',
+    calmDesc: 'イライラや不安で苦しい時は、まず親御さん自身が深呼吸して心を落ち着けましょう。',
+    calmBtn: '4秒吸って・6秒吐く（ガイド開始）',
+    calmActive: 'ゆっくり鼻から吸って… 口からふぅ〜っと長く吐きましょう…',
+    sceneHeading: '🗣️ 困った時の「魔法の声かけ変換」',
   },
   en: {
-    tabAdvice: '🤖 Brain Type & Tips',
-    tabChat: '💬 Public Support & AI Chat',
-    cheerTitle: '💐 A Warm Note for Mom',
+    tabChat: '💬 Caring AI Chat & Local Help',
+    tabAdvice: '🗣️ Magic Phrase Converter',
+    cheerTitle: '🌸 A Warm Note for You Today',
     cheers: [
-      'Just showing up for your child every day is already 100 points. Take 5 minutes to breathe today ☕',
-      'Hard days are not your fault. Brain development naturally has ups and downs 🌱',
-      'Noticing when you lose patience proves how deeply you care about your child 💐',
+      'When you feel calm and supported, your child feels safe too.',
+      'You don’t have to be perfect. Caring for your child today is already 10/10.',
+      'On tough days, take a slow breath and have a warm sip of tea or water.',
+      'You are your child’s biggest ally. Never carry everything alone—share here anytime.',
     ],
-    aiBadge: '🤖 AI Analysis from Child’s Play Data',
-    sceneHeading: '🗣️ Magic Phrase Reframing',
+    calmTitle: '🌿 30-Second Parent Reset',
+    calmDesc: 'When stress builds up, take a brief pause to steady your own heart first.',
+    calmBtn: 'Start Slow Breathing (4s in / 6s out)',
+    calmActive: 'Breathe in slowly through your nose... and exhale gently...',
+    sceneHeading: '🗣️ Helpful Phrase Swaps for Tough Moments',
   },
   es: {
-    tabAdvice: '🤖 Análisis Cerebral y Consejos',
-    tabChat: '💬 Apoyo Público y Chat AI',
-    cheerTitle: '💐 Un Mensaje para Mamá',
+    tabChat: '💬 Chat IA Empático y Ayuda Local',
+    tabAdvice: '🗣️ Frases Mágicas para Calmar',
+    cheerTitle: '🌸 Mensaje de Apoyo para Ti Hoy',
     cheers: [
-      'Estar al lado de tu hijo cada día ya vale 100 puntos. Tómate 5 minutos para respirar hoy ☕',
-      'Los días difíciles no son tu culpa. El desarrollo cerebral tiene altibajos naturales 🌱',
-      'Notar cuando pierdes la paciencia demuestra cuánto amas a tu hijo 💐',
+      'Cuando tú estás en calma, el corazón de tu hijo también se siente seguro.',
+      'No tienes que ser perfecta. Cuidar de tu hijo hoy ya vale 100 puntos.',
+      'En los días difíciles, respira profundo y tómate un momento para ti.',
+      'No estás sola. Aquí puedes desahogarte sin que nadie te juzgue.',
     ],
-    aiBadge: '🤖 Análisis AI según los juegos de tu hijo',
-    sceneHeading: '🗣️ Frases Mágicas para Momentos Difíciles',
+    calmTitle: '🌿 Pausa de 30 Segundos para Mamá/Papá',
+    calmDesc: 'Antes de responder, regálate una respiración profunda para recuperar la calma.',
+    calmBtn: 'Iniciar Respiración Lenta',
+    calmActive: 'Inhala suave por la nariz... y exhala despacio por la boca...',
+    sceneHeading: '🗣️ Cambio de Frases para Momentos Difíciles',
   },
   pt: {
-    tabAdvice: '🤖 Análise Cerebral e Dicas',
-    tabChat: '💬 Apoio Público e Chat AI',
-    cheerTitle: '💐 Mensagem para a Mamãe',
+    tabChat: '💬 Chat IA Acolhedor e Apoio Local',
+    tabAdvice: '🗣️ Frases Mágicas de Apoio',
+    cheerTitle: '🌸 Uma Mensagem Carinhosa para Você',
     cheers: [
-      'Estar ao lado do seu filho todos os dias já vale nota 100. Descanse 5 minutinhos hoje ☕',
-      'Dias difíceis não são culpa sua. O desenvolvimento cerebral tem altos e baixos naturais 🌱',
-      'Perceber quando ficamos bravas mostra o quanto você ama seu filho 💐',
+      'Quando você está bem e acolhida, seu filho também se sente seguro.',
+      'Você não precisa ser perfeita. Cuidar do seu filho hoje já é nota 10.',
+      'Nos dias difíceis, respire fundo e tome um gole de água com calma.',
+      'Você não está sozinha. Desabafe aqui sempre que precisar.',
     ],
-    aiBadge: '🤖 Análise da AI com base nos jogos',
-    sceneHeading: '🗣️ Frases Mágicas para Momentos Difíceis',
+    calmTitle: '🌿 Pausa de 30 Segundos para Você',
+    calmDesc: 'Quando o cansaço bater, respire fundo primeiro para acalmar seu coração.',
+    calmBtn: 'Iniciar Respiração Calma',
+    calmActive: 'Inspire devagar pelo nariz... e solte o ar bem devagar...',
+    sceneHeading: '🗣️ Troca de Frases para Momentos Difíceis',
   },
   vi: {
-    tabAdvice: '🤖 Phân tích não & Lời khuyên',
-    tabChat: '💬 Hỗ trợ công lập & Tư vấn AI',
-    cheerTitle: '💐 Lời nhắn gửi Mẹ',
+    tabChat: '💬 Trò chuyện AI & Hỗ trợ Địa phương',
+    tabAdvice: '🗣️ Câu nói Kỳ diệu cho Con',
+    cheerTitle: '🌸 Lời nhắn Dịu dàng Dành cho Bạn',
     cheers: [
-      'Chỉ cần mẹ ở bên con mỗi ngày đã là 100 điểm rồi. Hãy nghỉ ngơi 5 phút nhé ☕',
-      'Những ngày khó khăn không phải lỗi của mẹ đâu. Sự phát triển của trẻ luôn có lúc lên xuống 🌱',
-      'Việc mẹ nhận ra mình nóng giận chứng tỏ mẹ yêu thương con rất nhiều 💐',
+      'Khi cha mẹ bình an, trái tim của con cũng sẽ cảm thấy an toàn.',
+      'Bạn không cần phải hoàn hảo. Yêu thương và chăm sóc con hôm nay đã là tuyệt vời nhất.',
+      'Những ngày mệt mỏi, hãy hít thở sâu và dành cho mình một phút nghỉ ngơi nhé.',
+      'Bạn không hề đơn độc. Hãy chia sẻ bất cứ điều gì tại đây bất cứ lúc nào.',
     ],
-    aiBadge: '🤖 Phân tích AI từ kết quả của bé',
-    sceneHeading: '🗣️ Cách nói chuyện tích cực',
+    calmTitle: '🌿 30 Giây Thư giãn cho Cha Mẹ',
+    calmDesc: 'Khi căng thẳng, hãy hít thở sâu để giữ bình tĩnh cho chính mình trước nhé.',
+    calmBtn: 'Bắt đầu Hít thở Chậm',
+    calmActive: 'Hít vào thật chậm bằng mũi... và thở ra nhẹ nhàng...',
+    sceneHeading: '🗣️ Đổi cách nói giúp con dễ hợp tác hơn',
   },
   zh: {
-    tabAdvice: '🤖 脑力分析与沟通建议',
-    tabChat: '💬 全球公办支援与AI咨询',
-    cheerTitle: '💐 AI送给妈妈的暖心话',
+    tabChat: '💬 暖心AI倾诉与当地支持',
+    tabAdvice: '🗣️ 魔法沟通话术转换',
+    cheerTitle: '🌸 今天送给爸爸妈妈的暖心话',
     cheers: [
-      '每天陪伴孩子就已经是100分了。今天请深呼吸休息5分钟吧 ☕',
-      '遇到不顺利的日子也不是妈妈的错，大脑成长本来就有起伏 🌱',
-      '能意识到“刚才发火了”正说明妈妈非常深爱着孩子 💐',
+      '只有父母先安心，孩子的心才会感到真正的安全。',
+      '不必做完美的父母，今天用心陪伴孩子就已经是100分了。',
+      '觉得累的时候，请先深呼吸，喝一口温水歇一歇。',
+      '你不是一个人在战斗，随时都可以在这里倾诉所有的委屈和烦恼。',
     ],
-    aiBadge: '🤖 根据孩子训练结果生成的AI分析',
+    calmTitle: '🌿 父母情绪30秒深呼吸重置',
+    calmDesc: '感到焦虑或快要发火时，先让自己慢下来深呼吸一次。',
+    calmBtn: '开始慢呼吸（吸气4秒・呼气6秒）',
+    calmActive: '用鼻子慢慢深吸气……再用嘴巴缓缓吐气……',
     sceneHeading: '🗣️ 困难时刻的“魔法沟通转换”',
   },
 };
@@ -99,7 +126,7 @@ const SCENE_TIPS = [
     label: '🌅 Morning / 朝の支度',
     ng: '「早くしなさい！ / Hurry up!」',
     ok: '「時計の針が【6】になるまでに履けるかな？ / Can we beat the clock to 6?」',
-    why: '焦らせる言葉は脳をフリーズさせます。ゲーム化すると動き出せます。',
+    why: '焦らせる言葉は脳をフリーズさせます。遊びに変えると動き出せます。',
   },
   {
     id: 'game',
@@ -124,68 +151,59 @@ const SCENE_TIPS = [
   },
 ];
 
-export const MamaSupport: React.FC<MamaSupportProps> = ({
-  lang,
-  digitBest,
-  panelBest,
-  sgBestLevel,
-  cardBest,
-  totalPlays,
-}) => {
-  const [mamaTab, setMamaTab] = useState<'advice' | 'chat'>('chat');
+export const MamaSupport: React.FC<MamaSupportProps> = ({ lang }) => {
+  const [mamaTab, setMamaTab] = useState<'chat' | 'advice'>('chat');
   const [selectedScene, setSelectedScene] = useState<string>('morning');
   const [cheerIdx, setCheerIdx] = useState<number>(0);
+  const [breathing, setBreathing] = useState<boolean>(false);
 
-  const t = MAMA_LABELS[lang];
-
-  const getAiParentingAdvice = () => {
-    if (totalPlays === 0) {
-      return {
-        typeTitle: '🔍 Data Standby / データ分析待機中',
-        summary: 'Play 1-2 brain games to analyze visual vs. auditory strengths. / 「🎮 脳トレ」で1〜2回遊ぶと得意な覚え方を分析します。',
-        actionTip: 'Try Digits & Grid Memory first! / まずは「数字きおく」と「場所きおく」を試してみてください。',
-      };
-    }
-    if (panelBest > digitBest) {
-      return {
-        typeTitle: '👀 Visual Learner / 見て理解する「視覚優位タイプ」',
-        summary: `Visual (${panelBest}) > Auditory (${digitBest}). Visual cues work much better than long verbal instructions.`,
-        actionTip: 'Show picture cards or written notes instead of repeating verbal reminders. / 口で3回言うより絵カードやメモを1枚見せるとスッと動けます！',
-      };
-    }
-    if (digitBest > panelBest) {
-      return {
-        typeTitle: '👂 Auditory & Rhythm Learner / 言葉とリズムで覚えるタイプ',
-        summary: `Auditory (${digitBest}) > Visual (${panelBest}). Rhythmic cues and speaking steps aloud boost memory.`,
-        actionTip: 'Use short rhythmic chants or let your child say the next step aloud. / リズムに乗せたり本人に声に出させると実行力がアップします！',
-      };
-    }
-    if (sgBestLevel <= 2) {
-      return {
-        typeTitle: '⚡ High-Energy Explorer / アクセル全開タイプ',
-        summary: 'Strong curiosity and fast reactions. Practicing impulse control in Stop & Go.',
-        actionTip: 'Tell them what TO do ("Walk slowly") instead of "Don’t run!". / 否定語より「やっていい行動」を短く伝えると落ち着きます。',
-      };
-    }
-    if (cardBest < 8) {
-      return {
-        typeTitle: '🐢 Careful & Steady / じっくりマイペースタイプ',
-        summary: 'Needs extra transition time when rules or schedules change.',
-        actionTip: 'Always give a 3-minute countdown before switching activities. / 「あと3分で終わり」の事前予告だけでパニックが激減します。',
-      };
-    }
-    return {
-      typeTitle: '🌟 Balanced All-Rounder / バランス成長タイプ',
-      summary: `Digits (${digitBest}), Visual (${panelBest}), Flexibility (${cardBest}) are growing steadily!`,
-      actionTip: 'Praise specific small efforts right away to build confidence. / できた小さな行動を具体的に褒めると自己肯定感が伸びます。',
-    };
-  };
-
-  const aiAdvice = getAiParentingAdvice();
+  const t = MAMA_UI[lang] || MAMA_UI.en;
   const currentScene = SCENE_TIPS.find((s) => s.id === selectedScene) || SCENE_TIPS[0];
 
   return (
     <section>
+      <div className="mama-cheer-card" style={{ marginBottom: 10 }}>
+        <div className="mama-cheer-top">
+          <span>{t.cheerTitle}</span>
+          <button
+            type="button"
+            className="mini-refresh-btn"
+            onClick={() => setCheerIdx((prev) => (prev + 1) % t.cheers.length)}
+          >
+            🔄
+          </button>
+        </div>
+        <p className="mama-cheer-text">{t.cheers[cheerIdx % t.cheers.length]}</p>
+      </div>
+
+      <div style={{
+        padding: '10px 12px',
+        borderRadius: 12,
+        background: '#ecfdf5',
+        border: '1px solid #a7f3d0',
+        marginBottom: 12,
+        fontSize: 13,
+      }}>
+        <div style={{ fontWeight: 700, color: '#065f46', marginBottom: 4 }}>{t.calmTitle}</div>
+        <p style={{ margin: '0 0 8px', color: '#047857', fontSize: 12 }}>{t.calmDesc}</p>
+        <button
+          type="button"
+          onClick={() => setBreathing((b) => !b)}
+          style={{
+            padding: '6px 12px',
+            borderRadius: 999,
+            border: 'none',
+            background: breathing ? '#059669' : '#10b981',
+            color: '#fff',
+            fontWeight: 700,
+            fontSize: 12,
+            cursor: 'pointer',
+          }}
+        >
+          {breathing ? t.calmActive : t.calmBtn}
+        </button>
+      </div>
+
       <div className="mama-sub-tabs">
         <button
           className={mamaTab === 'chat' ? 'mama-sub-btn active-msub' : 'mama-sub-btn'}
@@ -205,30 +223,7 @@ export const MamaSupport: React.FC<MamaSupportProps> = ({
         <MamaChat lang={lang} />
       ) : (
         <>
-          <div className="mama-cheer-card">
-            <div className="mama-cheer-top">
-              <span>{t.cheerTitle}</span>
-              <button
-                className="mini-refresh-btn"
-                onClick={() => setCheerIdx((prev) => (prev + 1) % t.cheers.length)}
-              >
-                🔄
-              </button>
-            </div>
-            <p className="mama-cheer-text">{t.cheers[cheerIdx % t.cheers.length]}</p>
-          </div>
-
-          <div className="ai-parent-box">
-            <div className="ai-badge">{t.aiBadge}</div>
-            <h3 className="parent-type-title">{aiAdvice.typeTitle}</h3>
-            <p className="parent-summary">{aiAdvice.summary}</p>
-            <div className="parent-action-card">
-              <strong>💡 Tip:</strong>
-              <p>{aiAdvice.actionTip}</p>
-            </div>
-          </div>
-
-          <h3 className="section-heading" style={{ marginTop: 16 }}>{t.sceneHeading}</h3>
+          <h3 className="section-heading" style={{ marginTop: 12 }}>{t.sceneHeading}</h3>
           <div className="scene-grid">
             {SCENE_TIPS.map((sc) => (
               <button
