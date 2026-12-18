@@ -33,11 +33,11 @@ function toNaturalReading(text: string, lang: LangCode): string {
 function pickBestVoice(langCode: string): SpeechSynthesisVoice | null {
   const voices = window.speechSynthesis.getVoices();
   const prefix = langCode.split('-')[0];
-  const matched = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
+  const matched = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix) || (prefix === 'tl' && v.lang.toLowerCase().startsWith('fil')));
   if (matched.length === 0) return null;
   return (
     matched.find((v) => v.name.includes('Google') || v.name.includes('Natural')) ||
-    matched.find((v) => /Kyoko|Nanami|Samantha|Monica|Luciana|Ting-Ting/i.test(v.name)) ||
+    matched.find((v) => /Kyoko|Nanami|Samantha|Monica|Luciana|Ting-Ting|Yuna|Kanya|Linh/i.test(v.name)) ||
     matched[0]
   );
 }
