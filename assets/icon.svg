@@ -1,0 +1,55 @@
+<svg xmlns="http://w3.org" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="50%" stop-color="#fef9c3"/>
+      <stop offset="100%" stop-color="#fce7f3"/>
+    </linearGradient>
+    <linearGradient id="momCloth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="kidCloth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <!-- Rainbow Arch -->
+  <path d="M 170 660 A 342 342 0 0 1 854 660" fill="none" stroke="#fda4af" stroke-width="34" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 210 660 A 302 302 0 0 1 814 660" fill="none" stroke="#fde047" stroke-width="34" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 250 660 A 262 262 0 0 1 774 660" fill="none" stroke="#86efac" stroke-width="34" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 290 660 A 222 222 0 0 1 734 660" fill="none" stroke="#93c5fd" stroke-width="34" stroke-linecap="round" opacity="0.75"/>
+  <!-- Stars & Hearts -->
+  <text x="200" y="290" font-size="68">⭐</text>
+  <text x="750" y="280" font-size="68">✨</text>
+  <text x="475" y="210" font-size="76">💖</text>
+  <!-- Mother (Left) -->
+  <circle cx="400" cy="430" r="115" fill="#5c3a21"/>
+  <path d="M 285 450 Q 270 620 320 690 L 470 690 Q 490 560 470 450 Z" fill="#5c3a21"/>
+  <circle cx="415" cy="445" r="95" fill="#fde6d8"/>
+  <path d="M 325 425 Q 370 350 485 385 Q 450 335 390 345 Q 330 355 325 425 Z" fill="#5c3a21"/>
+  <!-- Mother Happy Eyes & Smile -->
+  <path d="M 380 435 Q 395 418 410 435" fill="none" stroke="#4a2e1b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 435 435 Q 450 418 465 435" fill="none" stroke="#4a2e1b" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="372" cy="462" r="14" fill="#fca5a5" opacity="0.6"/>
+  <circle cx="472" cy="462" r="14" fill="#fca5a5" opacity="0.6"/>
+  <path d="M 405 475 Q 425 498 445 475" fill="none" stroke="#be185d" stroke-width="8" stroke-linecap="round"/>
+  <!-- Mother Body -->
+  <path d="M 300 840 C 300 630, 530 630, 530 840 Z" fill="url(#momCloth)"/>
+  <!-- Child (Right) -->
+  <circle cx="615" cy="535" r="84" fill="#4a2e1b"/>
+  <circle cx="605" cy="545" r="78" fill="#fde6d8"/>
+  <path d="M 532 520 Q 590 465 675 510 Q 655 455 595 460 Q 540 465 532 520 Z" fill="#4a2e1b"/>
+  <!-- Child Happy Eyes & Smile -->
+  <path d="M 565 538 Q 578 524 591 538" fill="none" stroke="#4a2e1b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 612 538 Q 625 524 638 538" fill="none" stroke="#4a2e1b" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="558" cy="558" r="11" fill="#fca5a5" opacity="0.6"/>
+  <circle cx="642" cy="558" r="11" fill="#fca5a5" opacity="0.6"/>
+  <path d="M 585 568 Q 602 588 619 568" fill="none" stroke="#be185d" stroke-width="7" stroke-linecap="round"/>
+  <!-- Child Body -->
+  <path d="M 495 840 C 495 675, 710 675, 710 840 Z" fill="url(#kidCloth)"/>
+  <!-- Hugging Arms -->
+  <path d="M 365 660 Q 485 735 615 685" fill="none" stroke="#f9a8d4" stroke-width="46" stroke-linecap="round"/>
+  <path d="M 645 695 Q 545 755 445 715" fill="none" stroke="#7dd3fc" stroke-width="38" stroke-linecap="round"/>
+</svg>
