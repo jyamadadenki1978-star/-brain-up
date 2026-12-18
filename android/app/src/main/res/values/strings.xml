@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BrainStep</string>
+    <string name="title_activity_main">BrainStep</string>
+    <string name="package_name">com.brainstep.global</string>
+    <string name="custom_url_scheme">com.brainstep.global</string>
+</resources>
