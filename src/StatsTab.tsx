@@ -1,3 +1,4 @@
+import { analyzeBehavior } from './aiObserver';
 import { VOCAB_250 } from './vocabData';
 import { getMasteredCount } from './forgettingCurve';
 import React, { useState } from 'react';
@@ -394,7 +395,8 @@ export const StatsTab: React.FC<StatsTabProps> = ({
             ...byLv.map((x) => '  Lv.' + x.lv + ': ' + x.mastered + '/' + x.total + '語 定着'),
             '・累計トレーニング回数: ' + totalPlays + '回',
           ];
-          navigator.clipboard?.writeText(lines.join('\n'));
+          const aiReport = analyzeBehavior(lang).doctorSummary;
+          navigator.clipboard?.writeText([...lines, '', aiReport].join('\n'));
           alert('先生に見せる成長レポートをコピーしました！');
         };
         return (

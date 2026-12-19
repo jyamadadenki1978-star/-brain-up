@@ -9,6 +9,10 @@ import { LogicTidyGame } from './LogicTidyGame';
 import { MedicalTrainGame } from './MedicalTrainGame';
 import { LANGUAGES, UI_DICT, type LangCode } from './i18n';
 import { speakText, listenChildVoice } from './voice';
+import { FAVORITE_THEMES, analyzeBehavior } from './aiObserver';
+import { AngerAndSocialDojo } from './AngerAndSocialDojo';
+import { SafetyAndUniversalHub, type UniversalSettings } from './SafetyAndUniversalHub';
+
 
 type Tab = 'game' | 'tasks' | 'timer' | 'stats';
 type ExtendedGameMode = GameMode | 'logic' | 'medical';
@@ -57,6 +61,21 @@ export function App() {
   });
   const [selectedBuddyId, setSelectedBuddyId] = useState<string>(() => localStorage.getItem('br_sel_buddy') || 'owl');
   const [selectedHat, setSelectedHat] = useState<string>(() => localStorage.getItem('br_sel_hat') || '');
+  const [favTheme, setFavTheme] = useState<string>(() => localStorage.getItem('hk_fav_theme') || 'auto');
+  const [customPhoto, setCustomPhoto] = useState<string>(() => localStorage.getItem('hk_custom_photo') || '');
+  const [showDojo, setShowDojo] = useState<boolean>(false);
+  const [uSettings, setUSettings] = useState<UniversalSettings>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('hk_usettings') || '{"noTextMode":false,"bgTint":"default","sfxOff":false,"region":"jp"}');
+    } catch {
+      return { noTextMode: false, bgTint: 'default', sfxOff: false, region: 'jp' };
+    }
+  });
+  const effectiveMuted = muted || uSettings.sfxOff;
+  const activeThemeObj = FAVORITE_THEMES.find((th) => th.id === favTheme) || FAVORITE_THEMES[0];
+  const aiInsight = analyzeBehavior(lang);
+  const bgMap: Record<string, string> = { default: '', ivory: '#fefce8', mint: '#f0fdf4', lavender: '#faf5ff' };
+
 
   const [bossHp, setBossHp] = useState<number>(() => Number(localStorage.getItem('br_boss_hp')) || 3);
   const [bossDefeated, setBossDefeated] = useState<number>(() => Number(localStorage.getItem('br_boss_def')) || 0);
@@ -493,7 +512,7 @@ export function App() {
   const currentBest = gameMode === 'digits' ? digitBest : panelBest;
 
   return (
-    <div className="app-container">
+    <div className="app-container" style={{ backgroundColor: bgMap[uSettings.bgTint] || undefined }}>
       <header className="app-header">
         <div className="lang-bar">
           {LANGUAGES.map((item) => (
@@ -516,7 +535,7 @@ export function App() {
         <div className="buddy-box">
           <div className="buddy-avatar">
             {selectedHat && <span className="buddy-hat">{selectedHat}</span>}
-            <span>{activeBuddyObj.emoji}</span>
+            <span>{activeBuddyObj.emoji}</span><span style={{fontSize: 16, marginLeft: 4}}>{activeThemeObj.rewardEmojis[0]}</span>
           </div>
           <div className="buddy-bubble" onClick={() => speakText(t.welcome, muted, lang)}>
             <span>{t.welcome}</span>
@@ -524,6 +543,85 @@ export function App() {
           </div>
         </div>
       </header>
+
+      {/* 0.1秒で押せる特大イライラ爆発＆クールダウン道場ボタン */}
+      <div style={{ padding: '8px 12px 0' }}>
+        <button
+          onClick={() => { playTone('tap', effectiveMuted); setShowDojo((v) => !v); }}
+          style={{
+            width: '100%', padding: '14px 12px', borderRadius: 18, border: '3px solid #ea580c',
+            background: 'linear-gradient(135deg, #ffedd5, #fed7aa)', color: '#9a3412',
+            fontWeight: 900, fontSize: 17, cursor: 'pointer', boxShadow: '0 4px 10px rgba(234,88,12,0.2)'
+          }}
+        >
+          💥 {uSettings.noTextMode ? '🪨➔🌬️➔🌈' : (lang === 'ja' ? 'イライラ爆発＆クールダウン道場（今すぐ押す）' : 'Cool-Down & Anger Dojo (Tap Now)')}
+        </button>
+      </div>
+
+      {showDojo && (
+        <div style={{ padding: '10px 12px 0' }}>
+          <AngerAndSocialDojo
+            lang={lang}
+            muted={effectiveMuted}
+            noTextMode={uSettings.noTextMode}
+            onAddStars={(n) => setStars((s) => s + n)}
+            onClose={() => setShowDojo(false)}
+          />
+        </div>
+      )}
+
+      {/* AI先回り助言バナー */}
+      {aiInsight.fatigueLevel !== 'low' && (
+        <div style={{ margin: '8px 12px 0', padding: '10px 12px', borderRadius: 14, background: '#fef3c7', border: '2px solid #f59e0b', fontSize: 13, fontWeight: 800, color: '#92400e' }}>
+          {aiInsight.parentAdvice}
+        </div>
+      )}
+
+      {/* 大好き16テーマ選択バー */}
+      <div style={{ padding: '8px 12px 0' }}>
+        <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 6 }}>
+          {FAVORITE_THEMES.map((th) => (
+            <button
+              key={th.id}
+              onClick={() => {
+                setFavTheme(th.id);
+                localStorage.setItem('hk_fav_theme', th.id);
+                playTone('tap', effectiveMuted);
+              }}
+              style={{
+                flexShrink: 0, padding: '6px 10px', borderRadius: 14,
+                border: favTheme === th.id ? `3px solid ${th.accent}` : '1px solid #cbd5e1',
+                background: favTheme === th.id ? '#fff' : '#f8fafc',
+                fontWeight: 800, fontSize: 12, cursor: 'pointer'
+              }}
+            >
+              <span style={{ fontSize: 18 }}>{th.emoji}</span>{' '}
+              {!uSettings.noTextMode && (th.labels[lang] || th.labels.ja)}
+            </button>
+          ))}
+        </div>
+        {favTheme === 'photo' && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4, background: '#ecfdf5', padding: 8, borderRadius: 12 }}>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                  const res = String(reader.result || '');
+                  setCustomPhoto(res);
+                  try { localStorage.setItem('hk_custom_photo', res); } catch {}
+                };
+                reader.readAsDataURL(file);
+              }}
+              style={{ fontSize: 12 }}
+            />
+            {customPhoto && <img src={customPhoto} alt="favorite" style={{ width: 42, height: 42, borderRadius: 10, objectFit: 'cover' }} />}
+          </div>
+        )}
+      </div>
 
       <nav className="tab-bar">
         <button className={activeTab === 'game' ? 'tab active tab-pink' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('game'); }}>{t.tabs[0]}</button>
@@ -859,6 +957,14 @@ export function App() {
             onJumpToGame={(mode) => { switchGameMode(mode); setActiveTab('game'); }}
           />
         )}
+        <SafetyAndUniversalHub
+          lang={lang}
+          settings={uSettings}
+          onChangeSettings={(next) => {
+            setUSettings(next);
+            localStorage.setItem('hk_usettings', JSON.stringify(next));
+          }}
+        />
       </main>
     </div>
   );
