@@ -123,6 +123,28 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
         ))}
       </div>
 
+      {/* 1タップ口コミ共有（シンプル版・QRなし） */}
+      <div style={{ background: '#eff6ff', border: '2px solid #93c5fd', borderRadius: 14, padding: 12, marginBottom: 12, textAlign: 'center' }}>
+        <div style={{ fontWeight: 900, fontSize: 14, color: '#1e40af', marginBottom: 6 }}>
+          💌 同じ悩みのママ・パパにそっと教える
+        </div>
+        <button
+          onClick={() => {
+            const url = 'https://github.io';
+            const text = '【完全無料・広告なし・9言語対応】子どものイライラ爆発クールダウン＆ことば・子育て支援アプリ「HugKids（ハグキッズ）」すごく助かるよ！';
+            if (navigator.share) {
+              navigator.share({ title: 'HugKids', text, url }).catch(() => {});
+            } else {
+              navigator.clipboard?.writeText(text + '\n' + url);
+              alert('紹介文とURLをコピーしました！LINEやSNSにそのまま貼り付けられます。');
+            }
+          }}
+          style={{ padding: '10px 18px', borderRadius: 12, border: 'none', background: '#2563eb', color: '#fff', fontWeight: 900, fontSize: 13, cursor: 'pointer' }}
+        >
+          📲 1タップでLINE・SNSに教える
+        </button>
+      </div>
+
       {/* 2. 親専用ロック（ペアレンタルゲート） */}
       {!unlocked ? (
         <div style={{ background: '#fff1f2', border: '2px solid #fda4af', borderRadius: 14, padding: 12, textAlign: 'center' }}>
@@ -225,6 +247,24 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
               )}
             </div>
           ))}
+
+          {/* 開発者の想い・応援（寄付）案内（規約準拠・おとなロック内） */}
+          <div style={{ marginTop: 12, background: '#fdf2f8', border: '2px solid #f9a8d4', borderRadius: 12, padding: 10, textAlign: 'center' }}>
+            <div style={{ fontWeight: 900, fontSize: 13, color: '#9d174d', marginBottom: 4 }}>
+              💖 開発者の想い ＆ 次の開発（iPhone/Mac実機購入）を応援する
+            </div>
+            <div style={{ fontSize: 12, color: '#831843', marginBottom: 8 }}>
+              困っている親子からは1円もいただかず完全無料で運営しています。応援いただける方は公式ページをご覧ください。
+            </div>
+            <a
+              href="https://github.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: 'inline-block', padding: '8px 16px', borderRadius: 10, background: '#db2777', color: '#fff', fontWeight: 900, fontSize: 12, textDecoration: 'none' }}
+            >
+              🌐 公式ページ・応援窓口を開く
+            </a>
+          </div>
 
           {/* データバックアップ（書き出し・復元） */}
           <div style={{ marginTop: 12, borderTop: '1px solid #e2e8f0', paddingTop: 10 }}>
