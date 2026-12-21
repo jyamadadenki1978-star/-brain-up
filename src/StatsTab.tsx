@@ -459,8 +459,8 @@ export const StatsTab: React.FC<StatsTabProps> = ({
 
           <div className="week-card" style={{ marginTop: 16 }}>
             <div className="week-header">
-              <span>📅 Daily Stamps</span>
-              <span className="play-count-badge">Total: {totalPlays}</span>
+              <span>📅 まいにち スタンプ</span>
+              <span className="play-count-badge">ごうけい: {totalPlays}かい</span>
             </div>
             <div className="week-days">
               {last7Days.map((d) => (

@@ -46,12 +46,12 @@ export const UI_DICT: Record<LangCode, {
   mamaTab: string;
 }> = {
   ja: {
-    tabs: ['🎮 脳トレ', '🌅 ルーティン', '⏳ タイマー', '💐 ガチャ・ママ'],
+    tabs: ['🎮 脳トレ', '🧸 おかたづけ', '⏳ みえるタイマー', '🎁 ガチャ'],
     welcome: 'いっしょに楽しく脳トレしよう！',
     modes: ['🔢 数字きおく', '🟦 場所きおく', '🚦 ストップ＆ゴー', '🃏 カード仕分け', '🧩 推理・おかたづけ', '🚀 注意・きもち'],
-    subRoutine: '🌅 絵カード',
+    subRoutine: '📋 やることリスト',
     storyTab: '📚 読み聞かせ',
-    subQuest: '🪄 2分クエスト',
+    subQuest: '⏱️ 2ふんチャレンジ',
     rtTabs: ['🌅 あさ', '🎒 もちもの', '🌙 ねるまえ'],
     rtItems: {
       m1: 'トイレ', m2: 'かお・てあらい', m3: 'おきがえ', m4: 'あさごはん', m5: 'はみがき',
@@ -64,12 +64,12 @@ export const UI_DICT: Record<LangCode, {
     nextBtn: 'つぎへ ▶',
     pauseBtn: '⏸ 一時停止',
     resetBtn: '↺ リセット',
-    timerVisual: '⏳ 見えるタイマー',
-    timerBreathe: '🫧 深呼吸＆風船',
+    timerVisual: '⏳ いろがへるタイマー',
+    timerBreathe: '🎈 親子でふうせん深呼吸（3回）',
     breathGuide: ['スタートを押してね', '🌬️ ゆっくり吸って…', '✨ ふわっと止めて…', '🍃 ゆっくり吐ききる…'],
     moods: ['イライラ', 'かなしい', 'つかれた', 'パンパン'],
-    gachaTab: '🥚 ガチャ・きろく',
-    mamaTab: '💐 ママAIサポート',
+    gachaTab: '🎁 なかまガチャ（⭐5コで1かい）',
+    mamaTab: '💝 おとなのSOS・お悩み相談',
   },
   en: {
     tabs: ['🎮 Games', '🌅 Routine', '⏳ Timer', '💐 Gacha & Mom'],

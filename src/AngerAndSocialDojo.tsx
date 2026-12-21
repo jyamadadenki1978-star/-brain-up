@@ -311,7 +311,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
           </div>
           <div style={{ fontSize: 12, color: '#374151', marginBottom: 10 }}>
             {lang === 'ja'
-              ? '怒りのピーク（アドレナリン半減期）は6秒。続く10秒（4秒吸って6秒吐く）で脳の暴走が止まります。'
+              ? '【やり方】①最初の6秒：口を閉じて1歩離れる → ②次の4秒：鼻から息を吸う → ③最後の6秒：口からゆっくり吐き切る！'
               : 'Adrenaline peaks for 6s. Follow with 4s inhale + 6s exhale (10s) to reset.'}
           </div>
           {!parentRunning ? (
