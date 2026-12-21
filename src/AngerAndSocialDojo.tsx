@@ -90,25 +90,21 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
 
   useEffect(() => {
     if (subTab !== 'smash' || smashStep !== 'breathe') return;
+    let tick = 0; // 0..11 (各フェーズ3秒 × 4フェーズ = 12秒で完了)
+    setBreathePhase('in');
+    setBreatheCount(3);
     const timer = setInterval(() => {
-      setBreatheCount((prev) => {
-        if (prev > 1) return prev - 1;
-        setBreathePhase((p) => {
-          const next = p === 'in' ? 'out' : 'in';
-          if (next === 'in') {
-            setBreatheRounds((r) => {
-              if (r + 1 >= 2) {
-                setSmashStep('reflect');
-                playTone('win', muted);
-                return 0;
-              }
-              return r + 1;
-            });
-          }
-          return next;
-        });
-        return 3;
-      });
+      tick += 1;
+      if (tick >= 12) {
+        clearInterval(timer);
+        setSmashStep('reflect');
+        playTone('win', muted);
+        return;
+      }
+      const phaseIdx = Math.floor(tick / 3); // 0:吸う1, 1:吐く1, 2:吸う2, 3:吐く2
+      const remain = 3 - (tick % 3);
+      setBreathePhase(phaseIdx % 2 === 0 ? 'in' : 'out');
+      setBreatheCount(remain);
     }, 1000);
     return () => clearInterval(timer);
   }, [subTab, smashStep, muted]);
@@ -139,7 +135,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
       setBreathePhase('in');
       setBreatheCount(3);
       setBreatheRounds(0);
-      speakText(lang === 'ja' ? 'はかいせいこう！つぎは 3びょう しんこきゅうしよう' : 'Smashed! Now breathe for 3 seconds', muted, lang as LangCode);
+      speakText(lang === 'ja' ? 'やったー！いわが われたよ！つぎは、ゆっくり しんこきゅうしようね' : 'Smashed! Now breathe for 3 seconds', muted, lang as LangCode);
     }
   };
 
@@ -164,7 +160,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
       </div>
 
       {/* 3モード切替ボタン */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, marginBottom: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 12 }}>
         <button
           onClick={() => { setSubTab('smash'); resetSmash(); }}
           style={{ padding: '10px 4px', borderRadius: 12, border: 'none', fontWeight: 800, fontSize: 13, background: subTab === 'smash' ? '#ea580c' : '#ffedd5', color: subTab === 'smash' ? '#fff' : '#9a3412', cursor: 'pointer' }}
@@ -177,12 +173,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
         >
           🛡️ {noTextMode ? '🤝' : (lang === 'ja' ? '修羅場練習' : 'Social Sim')}
         </button>
-        <button
-          onClick={() => setSubTab('parent')}
-          style={{ padding: '10px 4px', borderRadius: 12, border: 'none', fontWeight: 800, fontSize: 13, background: subTab === 'parent' ? '#059669' : '#d1fae5', color: subTab === 'parent' ? '#fff' : '#065f46', cursor: 'pointer' }}
-        >
-          🧘 {lang === 'ja' ? '親6秒ブレーキ' : 'Parent Brake'}
-        </button>
+
       </div>
 
       {/* 1. 子ども用：岩破壊 → 3秒深呼吸 → 振り返り */}
