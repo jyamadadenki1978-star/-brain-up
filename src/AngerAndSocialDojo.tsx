@@ -76,7 +76,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
 
   // 1. イライラ爆発道場（岩破壊 → 3秒深呼吸 → 振り返り）
   const [smashStep, setSmashStep] = useState<'hit' | 'breathe' | 'reflect'>('hit');
-  const [hp, setHp] = useState<number>(10);
+  const [hp, setHp] = useState<number>(25);
   const [breathePhase, setBreathePhase] = useState<'in' | 'out'>('in');
   const [breatheCount, setBreatheCount] = useState<number>(3);
   const [, setBreatheRounds] = useState<number>(0);
@@ -91,30 +91,36 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
 
   useEffect(() => {
     if (subTab !== 'smash' || smashStep !== 'breathe') return;
-    let tick = 0; // 0..11 (各フェーズ3秒 × 4フェーズ = 12秒で完了)
+    let tick = 0;
     setBreathePhase('in');
     setBreatheCount(3);
-    if (lang === 'ja') speakText('すってー', muted, lang as LangCode);
-    const timer = setInterval(() => {
-      tick += 1;
-      if (tick >= 12) {
-        clearInterval(timer);
-        setSmashStep('reflect');
-        playTone('win', muted);
-        if (lang === 'ja') speakText('おしまい！とっても じょうずに できたね', muted, lang as LangCode);
-        return;
-      }
-      const phaseIdx = Math.floor(tick / 3); // 0:吸う1, 1:吐く1, 2:吸う2, 3:吐く2
-      const remain = 3 - (tick % 3);
-      const isIn = phaseIdx % 2 === 0;
-      setBreathePhase(isIn ? 'in' : 'out');
-      setBreatheCount(remain);
-      if (tick % 3 === 0 && lang === 'ja') {
-        speakText(isIn ? 'すってー' : 'はいてー', muted, lang as LangCode);
-      }
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [subTab, smashStep, muted]);
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const delayId = setTimeout(() => {
+      if (lang === 'ja') speakText('すってー', muted, lang as LangCode);
+      timer = setInterval(() => {
+        tick += 1;
+        if (tick >= 12) {
+          if (timer) clearInterval(timer);
+          setSmashStep('reflect');
+          playTone('win', muted);
+          if (lang === 'ja') speakText('おしまい！とっても じょうずに できたね', muted, lang as LangCode);
+          return;
+        }
+        const phaseIdx = Math.floor(tick / 3);
+        const remain = 3 - (tick % 3);
+        const isIn = phaseIdx % 2 === 0;
+        setBreathePhase(isIn ? 'in' : 'out');
+        setBreatheCount(remain);
+        if (tick % 3 === 0 && lang === 'ja') {
+          speakText(isIn ? 'すってー' : 'はいてー', muted, lang as LangCode);
+        }
+      }, 1000);
+    }, 2500);
+    return () => {
+      clearTimeout(delayId);
+      if (timer) clearInterval(timer);
+    };
+  }, [subTab, smashStep, muted, lang]);
 
   useEffect(() => {
     if (!parentRunning) return;
@@ -147,7 +153,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
   };
 
   const resetSmash = () => {
-    setHp(10);
+    setHp(25);
     setSmashStep('hit');
   };
 
