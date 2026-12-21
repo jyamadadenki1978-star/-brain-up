@@ -130,7 +130,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
         </div>
         <button
           onClick={() => {
-            const url = 'https://github.io';
+            const url = 'https://jyamadadenki1978-star.github.io/-brain-up/';
             const text = '【完全無料・広告なし・9言語対応】子どものイライラ爆発クールダウン＆ことば・子育て支援アプリ「HugKids（ハグキッズ）」すごく助かるよ！';
             if (navigator.share) {
               navigator.share({ title: 'HugKids', text, url }).catch(() => {});
@@ -211,7 +211,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
             ) : (
               <ul style={{ margin: 0, paddingLeft: 18, color: '#7f1d1d', lineHeight: 1.7 }}>
                 <li><strong>211 (US/Canada)</strong>：Essential Community Services, Food, Housing & Child Care</li>
-                <li><strong>suicide and crisis hotline (US/Canada) / 111 (UK & Vietnam Child Helpline) / 188 (Brazil) / 1366 (Korea)</strong>：24/7 Free Crisis & Family Support</li>
+                <li><strong>suicide and crisis hotline (US/Canada Crisis Lifeline) / 111 (UK & Vietnam Child Helpline) / 188 (Brazil) / 1366 (Korea)</strong>：24/7 Free Crisis & Family Support</li>
                 <li><strong>112 (EU/Global/Korea) / emergency services (US/Canada) / 999 (UK) / 110 & 119 (Japan/China) / 000 (Australia)</strong>：Emergency Police / Ambulance</li>
                 <li><strong>Child Helpline International</strong>：Local free child & family protection lines</li>
               </ul>
@@ -257,7 +257,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
               当事者経験をもとに、完全無料・広告なし・個人データの外部送信ゼロ（端末内保存のみ）で運営しています。
             </div>
             <a
-              href="https://github.io"
+              href="https://jyamadadenki1978-star.github.io/-brain-up/"
               target="_blank"
               rel="noopener noreferrer"
               style={{ display: 'inline-block', padding: '8px 16px', borderRadius: 10, background: '#db2777', color: '#fff', fontWeight: 900, fontSize: 12, textDecoration: 'none' }}
