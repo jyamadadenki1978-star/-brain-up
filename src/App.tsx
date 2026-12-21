@@ -312,9 +312,15 @@ export function App() {
     }
   };
 
+  const handleMemoryBackspace = () => {
+    if (phase !== 'input' || userInput.length === 0) return;
+    playTone('tap', effectiveMuted);
+    setUserInput(prev => prev.slice(0, -1));
+  };
+
   const handleMemorySelect = (val: number) => {
     if (phase !== 'input') return;
-    if (gameMode === 'panels') playTone('flash', muted, val);
+    if (gameMode === 'panels') playTone('flash', effectiveMuted, val);
     else playTone('tap', effectiveMuted);
 
     const next = [...userInput, val];
@@ -702,6 +708,15 @@ export function App() {
                     <div className="numpad">
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, idx) => <button key={n} className={`candy-btn ${NUM_COLORS[idx]}`} onClick={() => handleMemorySelect(n)}>{n}</button>)}
                     </div>
+                    {userInput.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleMemoryBackspace}
+                        style={{ marginTop: 10, padding: '8px 18px', borderRadius: 999, border: '2px solid #94a3b8', background: '#f8fafc', color: '#334155', fontWeight: 700, fontSize: 15, cursor: 'pointer' }}
+                      >
+                        ⌫ {lang === 'ja' ? '1つ けす（なおす）' : 'Backspace'}
+                      </button>
+                    )}
                   </div>
                 )}
 
