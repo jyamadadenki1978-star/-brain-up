@@ -15,7 +15,7 @@ import { SafetyAndUniversalHub, type UniversalSettings } from './SafetyAndUniver
 
 
 type Tab = 'game' | 'tasks' | 'timer' | 'stats';
-type ExtendedGameMode = GameMode | 'logic' | 'medical';
+type ExtendedGameMode = GameMode | 'logic' | 'medical' | 'social';
 type SgSignalType = 'go' | 'stop' | 'feint';
 type TimerSubMode = 'visual' | 'breathe';
 type QuestSubMode = 'routine' | 'story' | 'decompose';
@@ -574,6 +574,7 @@ export function App() {
       {showDojo && (
         <div style={{ padding: '10px 12px 0' }}>
           <AngerAndSocialDojo
+            initialTab="smash"
             lang={lang}
             muted={effectiveMuted}
             noTextMode={uSettings.noTextMode}
@@ -660,6 +661,7 @@ export function App() {
               <button className={gameMode === 'cards' ? 'mode-btn active-card-mode' : 'mode-btn'} onClick={() => switchGameMode('cards')}>{t.modes[3]}</button>
               <button className={gameMode === 'logic' ? 'mode-btn active-logic-mode full-span' : 'mode-btn '} onClick={() => switchGameMode('logic')}>{t.modes[4]}</button>
               <button className={gameMode === 'medical' ? 'mode-btn active-sg' : 'mode-btn'} onClick={() => switchGameMode('medical')}>{t.modes[5]}</button>
+              <button className={gameMode === 'social' ? 'mode-btn active-sg full-span' : 'mode-btn full-span'} onClick={() => switchGameMode('social')}>{lang === 'ja' ? '🛡️ おともだち練習' : '🛡️ Social Quiz'}</button>
             </div>
 
             {autoSwitchNotice && <div className="switch-banner pop-in">{autoSwitchNotice}</div>}

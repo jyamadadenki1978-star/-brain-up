@@ -10,6 +10,7 @@ interface Props {
   noTextMode?: boolean;
   onAddStars: (n: number) => void;
   onClose?: () => void;
+  initialTab?: 'smash' | 'social';
 }
 
 interface SocialScenario {
@@ -70,8 +71,8 @@ const SOCIAL_SCENARIOS: SocialScenario[] = [
   },
 ];
 
-export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars, onClose }: Props) {
-  const [subTab, setSubTab] = useState<'smash' | 'social' | 'parent'>('smash');
+export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars, onClose, initialTab }: Props) {
+  const [subTab, setSubTab] = useState<'smash' | 'social' | 'parent'>(initialTab || 'smash');
 
   // 1. イライラ爆発道場（岩破壊 → 3秒深呼吸 → 振り返り）
   const [smashStep, setSmashStep] = useState<'hit' | 'breathe' | 'reflect'>('hit');
@@ -156,7 +157,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
     <div style={{ background: '#fff7ed', border: '3px solid #fb923c', borderRadius: 20, padding: 14, marginBottom: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
         <div style={{ fontWeight: 900, fontSize: 17, color: '#c2410c' }}>
-          💥 {lang === 'ja' ? 'イライラ爆発＆心のブレーキ道場' : 'Cool-Down & Social Dojo'}
+          {initialTab === 'social' ? (lang === 'ja' ? '🛡️ おともだち・トラブル練習' : 'Social Practice') : (lang === 'ja' ? '💥 イライラ爆発＆クールダウン' : 'Cool-Down Smash')}
         </div>
         {onClose && (
           <button onClick={onClose} style={{ background: '#fed7aa', border: 'none', borderRadius: 12, padding: '6px 12px', fontWeight: 800, cursor: 'pointer' }}>
@@ -166,6 +167,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
       </div>
 
       {/* 3モード切替ボタン */}
+      {!initialTab && (
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 12 }}>
         <button
           onClick={() => { setSubTab('smash'); resetSmash(); }}
@@ -181,6 +183,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
         </button>
 
       </div>
+      )}
 
       {/* 1. 子ども用：岩破壊 → 3秒深呼吸 → 振り返り */}
       {subTab === 'smash' && (
