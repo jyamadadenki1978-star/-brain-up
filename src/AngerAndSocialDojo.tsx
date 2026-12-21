@@ -208,10 +208,10 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
                 style={{
                   width: 160, height: 160, borderRadius: '50%', border: '4px solid #f97316',
                   background: 'radial-gradient(circle, #ffedd5, #fdba74)', fontSize: 72,
-                  cursor: 'pointer', transform: `scale(${0.85 + hp * 0.02})`, transition: 'transform 0.08s'
+                  cursor: 'pointer', transform: `scale(${0.85 + (hp / 25) * 0.35})`, transition: 'transform 0.08s'
                 }}
               >
-                {hp > 5 ? '🪨' : hp > 2 ? '🌋' : '💥'}
+                {hp > 15 ? '🪨' : hp > 6 ? '🌋' : '💥'}
               </button>
               <div style={{ marginTop: 8, fontWeight: 900, fontSize: 18, color: '#ea580c' }}>
                 HP: {'❤️'.repeat(Math.min(hp, 5))} ({hp})
