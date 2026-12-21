@@ -187,7 +187,7 @@ export function App() {
           setCardBest((b) => Math.max(b, finalSc));
           if (finalSc >= 5) damageBoss();
           const earned = finalSc >= 15 ? 3 : finalSc >= 8 ? 2 : finalSc >= 1 ? 1 : 0;
-          if (earned > 0) { playTone('win', muted); setStars((s) => s + earned); }
+          if (earned > 0) { playTone('win', effectiveMuted); setStars((s) => s + earned); }
           return 0;
         }
         return prev - 1;
@@ -204,7 +204,7 @@ export function App() {
           setTimerRunning(false);
           setTimerFinished(true);
           recordActivity();
-          playTone('chime', muted);
+          playTone('chime', effectiveMuted);
           setStars((s) => s + 1);
           return 0;
         }
@@ -224,8 +224,8 @@ export function App() {
 
   const switchGameMode = (mode: ExtendedGameMode, isAuto = false) => {
     clearSgTimer();
-    if (isAuto) playTone('switch', muted);
-    else { playTone('tap', muted); setAutoSwitchNotice(null); }
+    if (isAuto) playTone('switch', effectiveMuted);
+    else { playTone('tap', effectiveMuted); setAutoSwitchNotice(null); }
     setGameMode(mode);
     setPhase('idle');
     setSequence([]);
@@ -238,7 +238,7 @@ export function App() {
   };
 
   const startCardGame = () => {
-    playTone('tap', muted);
+    playTone('tap', effectiveMuted);
     setAutoSwitchNotice(null);
     cardScoreRef.current = 0;
     cardStreakRef.current = 0;
@@ -260,7 +260,7 @@ export function App() {
         : (choice === 'left' && currentCard.shape === 'star') || (choice === 'right' && currentCard.shape === 'circle');
 
     if (isCorrect) {
-      playTone('step', muted);
+      playTone('step', effectiveMuted);
       const nextSc = cardScoreRef.current + 1;
       cardScoreRef.current = nextSc;
       setCardScore(nextSc);
@@ -271,12 +271,12 @@ export function App() {
         setCardRule(nextRule);
         cardStreakRef.current = 0;
         nextRuleShiftRef.current = 3 + Math.floor(Math.random() * 3);
-        playTone('switch', muted);
+        playTone('switch', effectiveMuted);
         setRuleBanner(nextRule === 'color' ? '🔄 🎨 COLOR!' : '🔄 🔷 SHAPE!');
         setTimeout(() => setRuleBanner(null), 1500);
       }
     } else {
-      playTone('lose', muted);
+      playTone('lose', effectiveMuted);
       setCardFlash('ng');
       cardStreakRef.current = 0;
     }
@@ -285,7 +285,7 @@ export function App() {
   };
 
   const startMemoryRound = () => {
-    playTone('tap', muted);
+    playTone('tap', effectiveMuted);
     setAutoSwitchNotice(null);
     setUserInput([]);
     setLastResult(null);
@@ -315,7 +315,7 @@ export function App() {
   const handleMemorySelect = (val: number) => {
     if (phase !== 'input') return;
     if (gameMode === 'panels') playTone('flash', muted, val);
-    else playTone('tap', muted);
+    else playTone('tap', effectiveMuted);
 
     const next = [...userInput, val];
     setUserInput(next);
@@ -329,7 +329,7 @@ export function App() {
         else break;
       }
       if (matchCount === sequence.length) {
-        playTone('win', muted);
+        playTone('win', effectiveMuted);
         damageBoss();
         const nextLevel = Math.min(9, currentLevel + 1);
         const nextCombo = combo + 1;
@@ -342,7 +342,7 @@ export function App() {
         setLastResult({ ok: true, msg: `🎉 ⭐+${gainedStars}` });
         setPhase('result');
       } else {
-        playTone('lose', muted);
+        playTone('lose', effectiveMuted);
         const prevLevel = Math.max(2, currentLevel - 1);
         if (gameMode === 'digits') setDigitLevel(prevLevel);
         else setPanelLevel(prevLevel);
@@ -362,7 +362,7 @@ export function App() {
   };
 
   const startStopGoGame = () => {
-    playTone('tap', muted);
+    playTone('tap', effectiveMuted);
     setAutoSwitchNotice(null);
     const lv = sgLevelRef.current;
     const deck: SgSignalType[] = lv >= 5 ? ['go', 'go', 'go', 'stop', 'feint'] : ['go', 'go', 'go', 'stop', 'stop'];
@@ -420,13 +420,13 @@ export function App() {
     }
     setSgLevel(nextLv);
     const bonus = finalScore >= 4 ? 2 : finalScore >= 3 ? 1 : 0;
-    if (bonus > 0) { playTone('win', muted); setStars((s) => s + bonus); }
+    if (bonus > 0) { playTone('win', effectiveMuted); setStars((s) => s + bonus); }
     setSgFeedback(`${lastMsgPrefix} [${finalScore}/5] Lv.${nextLv} ${bonus > 0 ? `⭐+${bonus}` : ''}`);
     setSgPhase('roundEnd');
   };
 
   const handleSgSuccess = (roundNum: number, reactionMs: number | null) => {
-    playTone('step', muted);
+    playTone('step', effectiveMuted);
     const nextScore = sgScoreRef.current + 1;
     sgScoreRef.current = nextScore;
     setSgScore(nextScore);
@@ -436,7 +436,7 @@ export function App() {
   };
 
   const handleSgMiss = (roundNum: number, reason: string) => {
-    playTone('lose', muted);
+    playTone('lose', effectiveMuted);
     if (roundNum >= 5) finishStopGoSet(sgScoreRef.current, reason);
     else { setSgFeedback(reason); sgTimerRef.current = window.setTimeout(() => { setSgRound(roundNum + 1); queueNextSgSignal(roundNum + 1); }, 1100); }
   };
@@ -454,7 +454,7 @@ export function App() {
 
   const startQuest = (title: string) => {
     if (!title.trim()) return;
-    playTone('tap', muted);
+    playTone('tap', effectiveMuted);
     const list = generateSteps(title);
     setGoalTitle(title.trim());
     setSteps(list.map((text, idx) => ({ id: `${Date.now()}-${idx}`, text, done: false })));
@@ -466,7 +466,7 @@ export function App() {
     setSteps((prev) =>
       prev.map((s) => {
         if (s.id === id) {
-          if (!s.done) { playTone('step', muted); recordActivity(); setStars((st) => st + 1); }
+          if (!s.done) { playTone('step', effectiveMuted); recordActivity(); setStars((st) => st + 1); }
           return { ...s, done: !s.done };
         }
         return s;
@@ -475,7 +475,7 @@ export function App() {
   };
 
   const handleVoiceQuest = () => {
-    playTone('tap', muted);
+    playTone('tap', effectiveMuted);
     setListeningVoice(true);
     setVoiceHeardText('🎤 ...');
     listenChildVoice(
@@ -519,7 +519,7 @@ export function App() {
             <button
               key={item.code}
               className={lang === item.code ? 'lang-btn active-lang' : 'lang-btn'}
-              onClick={() => { playTone('tap', muted); setLang(item.code); }}
+              onClick={() => { playTone('tap', effectiveMuted); setLang(item.code); }}
             >
               {item.label}
             </button>
@@ -624,10 +624,10 @@ export function App() {
       </div>
 
       <nav className="tab-bar">
-        <button className={activeTab === 'game' ? 'tab active tab-pink' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('game'); }}>{t.tabs[0]}</button>
-        <button className={activeTab === 'tasks' ? 'tab active tab-mint' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('tasks'); }}>{t.tabs[1]}</button>
-        <button className={activeTab === 'timer' ? 'tab active tab-sunny' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('timer'); }}>{t.tabs[2]}</button>
-        <button className={activeTab === 'stats' ? 'tab active tab-indigo' : 'tab'} onClick={() => { playTone('tap', muted); setActiveTab('stats'); }}>{t.tabs[3]}</button>
+        <button className={activeTab === 'game' ? 'tab active tab-pink' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('game'); }}>{t.tabs[0]}</button>
+        <button className={activeTab === 'tasks' ? 'tab active tab-mint' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('tasks'); }}>{t.tabs[1]}</button>
+        <button className={activeTab === 'timer' ? 'tab active tab-sunny' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('timer'); }}>{t.tabs[2]}</button>
+        <button className={activeTab === 'stats' ? 'tab active tab-indigo' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('stats'); }}>{t.tabs[3]}</button>
       </nav>
 
       <main className="game-frame">
@@ -647,13 +647,13 @@ export function App() {
             {autoSwitchNotice && <div className="switch-banner pop-in">{autoSwitchNotice}</div>}
 
             {gameMode === 'medical' && (
-              <MedicalTrainGame lang={lang} muted={muted} onSuccess={() => { recordActivity(); damageBoss(); setStars((s) => s + 1); }} />
+              <MedicalTrainGame lang={lang} muted={effectiveMuted} onSuccess={() => { recordActivity(); damageBoss(); setStars((s) => s + 1); }} />
             )}
 
             {gameMode === 'logic' && (
               <LogicTidyGame
                 lang={lang}
-                muted={muted}
+                muted={effectiveMuted}
                 onSuccess={() => { recordActivity(); damageBoss(); setStars((s) => s + 1); }}
               />
             )}
@@ -822,16 +822,16 @@ export function App() {
         {activeTab === 'tasks' && (
           <section>
             <div className="routine-tabs">
-              <button className={questSubMode === 'routine' ? 'rt-tab active-rt-morning' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('routine'); }}>
+              <button className={questSubMode === 'routine' ? 'rt-tab active-rt-morning' : 'rt-tab'} onClick={() => { playTone('tap', effectiveMuted); setQuestSubMode('routine'); }}>
                 {t.subRoutine}
               </button>
-                            <button className={questSubMode === 'decompose' ? 'rt-tab active-rt-night' : 'rt-tab'} onClick={() => { playTone('tap', muted); setQuestSubMode('decompose'); }}>
+                            <button className={questSubMode === 'decompose' ? 'rt-tab active-rt-night' : 'rt-tab'} onClick={() => { playTone('tap', effectiveMuted); setQuestSubMode('decompose'); }}>
                 {t.subQuest}
               </button>
             </div>
 
             {questSubMode === 'routine' && (
-              <RoutineBoard lang={lang} muted={muted} onRewardStars={(c) => { recordActivity(); setStars((s) => s + c); }} />
+              <RoutineBoard lang={lang} muted={effectiveMuted} onRewardStars={(c) => { recordActivity(); setStars((s) => s + c); }} />
             )}
 
             
@@ -882,15 +882,15 @@ export function App() {
         {activeTab === 'timer' && (
           <section>
             <div className="mode-switch">
-              <button className={timerSubMode === 'visual' ? 'mode-btn active-sunny-sub' : 'mode-btn'} onClick={() => { playTone('tap', muted); setTimerSubMode('visual'); }}>{t.timerVisual}</button>
-              <button className={timerSubMode === 'breathe' ? 'mode-btn active-calm-sub' : 'mode-btn'} onClick={() => { playTone('tap', muted); setTimerSubMode('breathe'); }}>{t.timerBreathe}</button>
+              <button className={timerSubMode === 'visual' ? 'mode-btn active-sunny-sub' : 'mode-btn'} onClick={() => { playTone('tap', effectiveMuted); setTimerSubMode('visual'); }}>{t.timerVisual}</button>
+              <button className={timerSubMode === 'breathe' ? 'mode-btn active-calm-sub' : 'mode-btn'} onClick={() => { playTone('tap', effectiveMuted); setTimerSubMode('breathe'); }}>{t.timerBreathe}</button>
             </div>
 
             {timerSubMode === 'visual' && (
               <div className="center-box">
                 <div className="preset-row">
                   {[1, 3, 5, 15].map((m) => (
-                    <button key={m} className={totalSeconds === m * 60 ? 'preset-btn active-preset' : 'preset-btn'} onClick={() => { playTone('tap', muted); setTimerRunning(false); setTimerFinished(false); setTotalSeconds(m * 60); setRemainingSeconds(m * 60); }}>
+                    <button key={m} className={totalSeconds === m * 60 ? 'preset-btn active-preset' : 'preset-btn'} onClick={() => { playTone('tap', effectiveMuted); setTimerRunning(false); setTimerFinished(false); setTotalSeconds(m * 60); setRemainingSeconds(m * 60); }}>
                       {m}m
                     </button>
                   ))}
@@ -902,10 +902,10 @@ export function App() {
                   </div>
                 </div>
                 <div className="timer-controls">
-                  <button className="bouncy-btn btn-sunny" onClick={() => { playTone('tap', muted); if (remainingSeconds === 0) { setRemainingSeconds(totalSeconds); setTimerFinished(false); } setTimerRunning((p) => !p); }}>
+                  <button className="bouncy-btn btn-sunny" onClick={() => { playTone('tap', effectiveMuted); if (remainingSeconds === 0) { setRemainingSeconds(totalSeconds); setTimerFinished(false); } setTimerRunning((p) => !p); }}>
                     {timerRunning ? t.pauseBtn : t.startBtn}
                   </button>
-                  <button className="bouncy-btn btn-gray small-btn" onClick={() => { playTone('tap', muted); setTimerRunning(false); setTimerFinished(false); setRemainingSeconds(totalSeconds); }}>{t.resetBtn}</button>
+                  <button className="bouncy-btn btn-gray small-btn" onClick={() => { playTone('tap', effectiveMuted); setTimerRunning(false); setTimerFinished(false); setRemainingSeconds(totalSeconds); }}>{t.resetBtn}</button>
                 </div>
               </div>
             )}
@@ -916,14 +916,14 @@ export function App() {
                 <div className="bubble-stage">
                   <div className="breath-bubble" style={{ transform: `scale(${breathInfo.scale})` }}>🫧</div>
                 </div>
-                <button className={breathActive ? 'bouncy-btn btn-gray small-btn' : 'bouncy-btn btn-calm'} onClick={() => { playTone('tap', muted); setBreathTick(0); setBreathActive(!breathActive); }}>
+                <button className={breathActive ? 'bouncy-btn btn-gray small-btn' : 'bouncy-btn btn-calm'} onClick={() => { playTone('tap', effectiveMuted); setBreathTick(0); setBreathActive(!breathActive); }}>
                   {breathActive ? t.pauseBtn : t.startBtn}
                 </button>
 
                 <div className="worry-box">
                   <div className="mood-grid">
                     {MOOD_EMOJIS.map((em, idx) => (
-                      <button key={idx} className="mood-btn" onClick={() => { playTone('whoosh', muted); setFlyingBalloon({ emoji: em, label: t.moods[idx] }); setTimeout(() => setFlyingBalloon(null), 1600); }}>
+                      <button key={idx} className="mood-btn" onClick={() => { playTone('whoosh', effectiveMuted); setFlyingBalloon({ emoji: em, label: t.moods[idx] }); setTimeout(() => setFlyingBalloon(null), 1600); }}>
                         <span className="mood-emoji">{em}</span>
                         <span className="mood-text">{t.moods[idx]}</span>
                       </button>
@@ -949,7 +949,7 @@ export function App() {
             unlockedIds={unlockedBuddies}
             selectedBuddyId={selectedBuddyId}
             selectedHat={selectedHat}
-            muted={muted}
+            muted={effectiveMuted}
             onSpendStars={(cost) => setStars((s) => Math.max(0, s - cost))}
             onUnlockBuddy={(id) => setUnlockedBuddies((prev) => (prev.includes(id) ? prev : [...prev, id]))}
             onSelectBuddy={(id) => setSelectedBuddyId(id)}

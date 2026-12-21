@@ -88,7 +88,7 @@ export function analyzeBehavior(lang: string = 'ja'): AiInsight {
     else parentAdvice = 'Brain rhythm is steady today. Praise one small effort!';
   }
 
-  const doctorSummary = `【AI行動・認知ログ解析（直近${recent.length}試行）】平均反応時間: ${avgReaction}ms / 早押し・連打傾向: ${rapidCount}回 / 誤答数: ${errorCount}回 / 疲労・易刺激性リスク: ${fatigueLevel === 'high' ? '高（休憩推奨）' : fatigueLevel === 'medium' ? '中' : '低（安定）'}`;
+  const doctorSummary = `【AI行動・認知ログ解析（直近${recent.length}試行）】平均反応時間: ${avgReaction}ms / 早押し・連打傾向: ${rapidCount}回 / 誤答数: ${errorCount}回 / 連続取り組み時間・休憩目安: ${fatigueLevel === 'high' ? '連続操作あり（休憩の目安）' : fatigueLevel === 'medium' ? '中' : '低（安定）'}`;
 
   return { fatigueLevel, impulsivityAlert, boredomRisk, parentAdvice, doctorSummary, surpriseReady };
 }

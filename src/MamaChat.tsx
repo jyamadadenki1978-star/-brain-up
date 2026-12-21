@@ -294,18 +294,18 @@ export const MamaChat: React.FC<MamaChatProps> = ({ lang }) => {
     const area = localCity.trim() || REGIONS.find((r) => r.code === region)?.label.en || '';
     if (kind === 'map') {
       const q = encodeURIComponent(`${area} pediatric developmental clinic child support`);
-      return 'https://google.com' + q;
+      return 'https://www.google.com/search?q=' + q;
     }
     if (kind === 'public') {
       const kw = region === 'JP'
         ? `${area} 発達障害者支援センター 児童発達支援 相談窓口`
         : `${area} child development support center autism ADHD public services`;
-      return 'https://google.com' + encodeURIComponent(kw);
+      return 'https://www.google.com/search?q=' + encodeURIComponent(kw);
     }
     const kwGroup = region === 'JP'
       ? `${area} 発達障害 親の会 ペアレントトレーニング`
       : `${area} autism ADHD parent support group community`;
-    return 'https://google.com' + encodeURIComponent(kwGroup);
+    return 'https://www.google.com/search?q=' + encodeURIComponent(kwGroup);
   };
 
   const memoText = `[Child Support Consultation Note / 相談メモ]
@@ -431,7 +431,7 @@ Area / 地域: ${localCity || region}
             </a>
             {region === 'JP' && (
               <a
-                href={['https://google.com', encodeURIComponent('よりそいホットライン 外国語 相談 0120-279-338')].join('')}
+                href={['https://www.google.com/search?q=', encodeURIComponent('よりそいホットライン 外国語 相談 0120-279-338')].join('')}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{

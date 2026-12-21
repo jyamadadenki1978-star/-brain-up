@@ -55,7 +55,7 @@ const LABELS: Record<LangCode, {
     emotions: ['😄 Feliz', '😢 Triste', '😠 Bravo', '😲 Surpreso'],
   },
   vi: {
-    dualTab: '🚀 Chú ý kép (ADHD)',
+    dualTab: '🚀 Chú ý kép (Focus)',
     emotionTab: '😊 Đọc cảm xúc (SST)',
     dualRule: 'Né ☄️ thiên thạch và bắt ⭐ ngôi sao! (20 giây)',
     start: '▶ BẮT ĐẦU',

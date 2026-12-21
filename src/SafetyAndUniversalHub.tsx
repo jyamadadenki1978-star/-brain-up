@@ -57,7 +57,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
     const data: Record<string, string> = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && (k.startsWith('wm_') || k.startsWith('br_') || k.startsWith('hk_'))) {
+      if (k && (k.startsWith('wm_') || k.startsWith('br_') || k.startsWith('hk_') || k.startsWith('hugkids_') || k.startsWith('rt_'))) {
         data[k] = localStorage.getItem(k) || '';
       }
     }

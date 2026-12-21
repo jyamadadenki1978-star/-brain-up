@@ -415,7 +415,7 @@ export const StatsTab: React.FC<StatsTabProps> = ({
               ))}
             </div>
             <button onClick={copyReport} style={{ width: '100%', padding: '8px', borderRadius: '10px', border: 'none', background: '#4f46e5', color: '#fff', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}>
-              🩺 小児科・療育の先生に見せる成長レポートをコピー
+              📋 家庭での取り組みメモ（非医療・相談用サマリー）をコピー
             </button>
           </div>
         );
