@@ -517,6 +517,11 @@ export function App() {
 
   const activeBuddyObj = ALL_BUDDIES.find((b) => b.id === selectedBuddyId) || ALL_BUDDIES[0];
   const currentLevel = gameMode === 'digits' ? digitLevel : panelLevel;
+  const getThemeWelcomeMsg = () => {
+    if (lang !== 'ja' || favTheme === 'auto') return t.welcome;
+    const themeName = activeThemeObj.labels?.[lang] || activeThemeObj.labels?.ja || '';
+    return `${activeThemeObj.emoji} ${themeName}モードに へんしん！いっしょに たのしく チャレンジしよう！`;
+  };
   const currentBest = gameMode === 'digits' ? digitBest : panelBest;
 
   return (
@@ -543,10 +548,10 @@ export function App() {
         <div className="buddy-box">
           <div className="buddy-avatar">
             {selectedHat && <span className="buddy-hat">{selectedHat}</span>}
-            <span>{activeBuddyObj.emoji}</span><span style={{fontSize: 16, marginLeft: 4}}>{activeThemeObj.rewardEmojis[0]}</span>
+            <span>{favTheme === 'auto' ? activeBuddyObj.emoji : activeThemeObj.emoji}</span>
           </div>
-          <div className="buddy-bubble" onClick={() => speakText(t.welcome, muted, lang)}>
-            <span>{t.welcome}</span>
+          <div className="buddy-bubble" onClick={() => speakText(getThemeWelcomeMsg(), effectiveMuted, lang)}>
+            <span>{getThemeWelcomeMsg()}</span>
             <span className="speak-hint">🔊</span>
           </div>
         </div>
@@ -587,7 +592,12 @@ export function App() {
 
       {/* 大好き16テーマ選択バー */}
       <div style={{ padding: '8px 12px 0' }}>
-        <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 6 }}>
+                {lang === 'ja' && (
+          <div style={{ fontSize: 12, fontWeight: 700, color: '#475569', textAlign: 'center', marginTop: 6 }}>
+            🎨 すきな テーマを えらぶと、おうえんキャラと セリフが へんしん するよ！
+          </div>
+        )}
+<div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 6 }}>
           {FAVORITE_THEMES.map((th) => (
             <button
               key={th.id}
