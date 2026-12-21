@@ -211,8 +211,8 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
             ) : (
               <ul style={{ margin: 0, paddingLeft: 18, color: '#7f1d1d', lineHeight: 1.7 }}>
                 <li><strong>211 (US/Canada)</strong>：Essential Community Services, Food, Housing & Child Care</li>
-                <li><strong>suicide and crisis hotline (US/Canada) / 111 (UK)</strong>：24/7 Mental Health & Crisis Lifeline</li>
-                <li><strong>112 (EU/Global) / emergency services (US) / 999 (UK)</strong>：Emergency Police / Ambulance</li>
+                <li><strong>suicide and crisis hotline (US/Canada) / 111 (UK & Vietnam Child Helpline) / 188 (Brazil) / 1366 (Korea)</strong>：24/7 Free Crisis & Family Support</li>
+                <li><strong>112 (EU/Global/Korea) / emergency services (US/Canada) / 999 (UK) / 110 & 119 (Japan/China) / 000 (Australia)</strong>：Emergency Police / Ambulance</li>
                 <li><strong>Child Helpline International</strong>：Local free child & family protection lines</li>
               </ul>
             )}
