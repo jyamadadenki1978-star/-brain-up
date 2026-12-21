@@ -91,7 +91,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
 
   useEffect(() => {
     if (subTab !== 'smash' || smashStep !== 'breathe') return;
-    let tick = 0;
+    let tick = 0; // 1サイクル9秒(吸う3秒+吐く6秒) × 3回 = 27秒
     setBreathePhase('in');
     setBreatheCount(3);
     let timer: ReturnType<typeof setInterval> | null = null;
@@ -99,20 +99,22 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
       if (lang === 'ja') speakText('すってー', muted, lang as LangCode);
       timer = setInterval(() => {
         tick += 1;
-        if (tick >= 12) {
+        if (tick >= 27) {
           if (timer) clearInterval(timer);
           setSmashStep('reflect');
           playTone('win', muted);
           if (lang === 'ja') speakText('おしまい！とっても じょうずに できたね', muted, lang as LangCode);
           return;
         }
-        const phaseIdx = Math.floor(tick / 3);
-        const remain = 3 - (tick % 3);
-        const isIn = phaseIdx % 2 === 0;
+        const secInCycle = tick % 9; // 0..2:吸う(3秒), 3..8:吐く(6秒)
+        const isIn = secInCycle < 3;
+        const remain = isIn ? (3 - secInCycle) : (6 - (secInCycle - 3));
         setBreathePhase(isIn ? 'in' : 'out');
         setBreatheCount(remain);
-        if (tick % 3 === 0 && lang === 'ja') {
-          speakText(isIn ? 'すってー' : 'はいてー', muted, lang as LangCode);
+        if (secInCycle === 0 && lang === 'ja') {
+          speakText('すってー', muted, lang as LangCode);
+        } else if (secInCycle === 3 && lang === 'ja') {
+          speakText('はいてー', muted, lang as LangCode);
         }
       }, 1000);
     }, 2500);
