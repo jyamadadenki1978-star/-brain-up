@@ -14,11 +14,11 @@ import { AngerAndSocialDojo } from './AngerAndSocialDojo';
 import { SafetyAndUniversalHub, type UniversalSettings } from './SafetyAndUniversalHub';
 
 
-type Tab = 'game' | 'tasks' | 'timer' | 'stats';
+type Tab = 'game' | 'tasks' | 'gacha' | 'mama';
 type ExtendedGameMode = GameMode | 'logic' | 'medical' | 'social';
 type SgSignalType = 'go' | 'stop' | 'feint';
 type TimerSubMode = 'visual' | 'breathe';
-type QuestSubMode = 'routine' | 'story' | 'decompose';
+type QuestSubMode = 'routine' | 'quest' | 'decompose' | 'timer';
 type CardRule = 'color' | 'shape';
 
 interface SortCard { color: 'red' | 'blue'; shape: 'star' | 'circle'; }
@@ -645,8 +645,8 @@ export function App() {
       <nav className="tab-bar">
         <button className={activeTab === 'game' ? 'tab active tab-pink' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('game'); }}>{t.tabs[0]}</button>
         <button className={activeTab === 'tasks' ? 'tab active tab-mint' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('tasks'); }}>{t.tabs[1]}</button>
-        <button className={activeTab === 'timer' ? 'tab active tab-sunny' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('timer'); }}>{t.tabs[2]}</button>
-        <button className={activeTab === 'stats' ? 'tab active tab-indigo' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('stats'); }}>{t.tabs[3]}</button>
+        <button className={activeTab === 'gacha' ? 'tab active tab-sunny' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('gacha'); }}>{t.tabs[2]}</button>
+        <button className={activeTab === 'mama' ? 'tab active tab-indigo' : 'tab'} onClick={() => { playTone('tap', effectiveMuted); setActiveTab('mama'); }}>{t.tabs[3]}</button>
       </nav>
 
       <main className="game-frame">
@@ -931,8 +931,8 @@ export function App() {
           </section>
         )}
 
-        {activeTab === 'timer' && (
-          <section>
+        {activeTab === 'tasks' && questSubMode === 'timer' && (
+          <section style={{ marginTop: 10 }}>
             <div className="mode-switch">
               <button className={timerSubMode === 'visual' ? 'mode-btn active-sunny-sub' : 'mode-btn'} onClick={() => { playTone('tap', effectiveMuted); setTimerSubMode('visual'); }}>{t.timerVisual}</button>
               <button className={timerSubMode === 'breathe' ? 'mode-btn active-calm-sub' : 'mode-btn'} onClick={() => { playTone('tap', effectiveMuted); setTimerSubMode('breathe'); }}>{t.timerBreathe}</button>
@@ -988,8 +988,40 @@ export function App() {
           </section>
         )}
 
-        {activeTab === 'stats' && (
+        {activeTab === 'gacha' && (
           <StatsTab
+            forcedView="child"
+            lang={lang}
+            digitBest={digitBest}
+            panelBest={panelBest}
+            sgBestLevel={sgBestLevel}
+            cardBest={cardBest}
+            playDates={playDates}
+            totalPlays={totalPlays}
+            stars={stars}
+            unlockedIds={unlockedBuddies}
+            selectedBuddyId={selectedBuddyId}
+            selectedHat={selectedHat}
+            muted={effectiveMuted}
+            onSpendStars={(cost) => setStars((s) => Math.max(0, s - cost))}
+            onUnlockBuddy={(id) => setUnlockedBuddies((prev) => (prev.includes(id) ? prev : [...prev, id]))}
+            onSelectBuddy={(id) => setSelectedBuddyId(id)}
+            onSelectHat={(hat) => setSelectedHat(hat)}
+            onJumpToGame={(mode) => { switchGameMode(mode); setActiveTab('game'); }}
+          />
+        )}
+        <SafetyAndUniversalHub
+          lang={lang}
+          settings={uSettings}
+          onChangeSettings={(next) => {
+            setUSettings(next);
+            localStorage.setItem('hk_usettings', JSON.stringify(next));
+          }}
+        />
+
+        {activeTab === 'mama' && (
+          <StatsTab
+            forcedView="mama"
             lang={lang}
             digitBest={digitBest}
             panelBest={panelBest}

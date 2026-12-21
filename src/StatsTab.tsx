@@ -9,6 +9,7 @@ import { UI_DICT, type LangCode } from './i18n';
 export type GameMode = 'digits' | 'panels' | 'stopgo' | 'cards';
 
 interface StatsTabProps {
+  forcedView?: 'child' | 'mama';
   lang: LangCode;
   digitBest: number;
   panelBest: number;
@@ -307,7 +308,7 @@ const COACH_TEXT: Record<LangCode, {
   },
 };
 
-export const StatsTab: React.FC<StatsTabProps> = ({
+export const StatsTab: React.FC<StatsTabProps> = ({ forcedView,
   lang,
   digitBest,
   panelBest,
@@ -327,6 +328,7 @@ export const StatsTab: React.FC<StatsTabProps> = ({
   onJumpToGame,
 }) => {
   const [subView, setSubView] = useState<'child' | 'mama'>('child');
+  const activeView = forcedView || subView;
   const ct = COACH_TEXT[lang] || COACH_TEXT.en;
 
   const skillMetrics = [
@@ -421,20 +423,20 @@ export const StatsTab: React.FC<StatsTabProps> = ({
         );
       })()}
         <button
-          className={subView === 'child' ? 'mode-btn active-mode' : 'mode-btn'}
+          className={activeView === 'child' ? 'mode-btn active-mode' : 'mode-btn'}
           onClick={() => setSubView('child')}
         >
           {UI_DICT[lang].gachaTab}
         </button>
         <button
-          className={subView === 'mama' ? 'mode-btn active-mama-sub' : 'mode-btn'}
+          className={activeView === 'mama' ? 'mode-btn active-mama-sub' : 'mode-btn'}
           onClick={() => setSubView('mama')}
         >
           {UI_DICT[lang].mamaTab}
         </button>
       </div>
 
-      {subView === 'mama' ? (
+      {activeView === 'mama' ? (
         <MamaSupport
           lang={lang}
           digitBest={digitBest}
