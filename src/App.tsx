@@ -88,7 +88,7 @@ export function App() {
   const [failStreak, setFailStreak] = useState<number>(0);
   const [autoSwitchNotice, setAutoSwitchNotice] = useState<string | null>(null);
 
-  const [digitLevel, setDigitLevel] = useState<number>(() => Number(localStorage.getItem('wm_level')) || 3);
+  const [digitLevel, setDigitLevel] = useState<number>(() => Number(localStorage.getItem('wm_level')) || 2);
   const [digitBest, setDigitBest] = useState<number>(() => Number(localStorage.getItem('wm_best')) || 0);
   const [panelLevel, setPanelLevel] = useState<number>(() => Number(localStorage.getItem('pm_level')) || 2);
   const [panelBest, setPanelBest] = useState<number>(() => Number(localStorage.getItem('pm_best')) || 0);
@@ -337,8 +337,10 @@ export function App() {
       if (matchCount === sequence.length) {
         playTone('win', effectiveMuted);
         damageBoss();
-        const nextLevel = Math.min(9, currentLevel + 1);
         const nextCombo = combo + 1;
+        const maxCap = gameMode === 'digits' ? 6 : 5;
+        const shouldStepUp = nextCombo % 3 === 0;
+        const nextLevel = shouldStepUp ? Math.min(maxCap, currentLevel + 1) : currentLevel;
         const gainedStars = 1 + (nextCombo >= 3 ? 1 : 0);
         if (gameMode === 'digits') { setDigitLevel(nextLevel); setDigitBest((p) => Math.max(p, digitLevel)); }
         else { setPanelLevel(nextLevel); setPanelBest((p) => Math.max(p, panelLevel)); }
@@ -672,6 +674,29 @@ export function App() {
                   {combo > 0 && <span className="pill combo-pill">🔥 {combo}</span>}
                 </div>
 
+                {phase === 'idle' && gameMode === 'digits' && (
+                  <div className="digit-picker-bar" style={{ display: 'flex', gap: 6, justifyContent: 'center', marginBottom: 10, flexWrap: 'wrap' }}>
+                    {[2, 3, 4, 5].map((lv) => (
+                      <button
+                        key={lv}
+                        type="button"
+                        onClick={() => { setDigitLevel(lv); setCombo(0); }}
+                        style={{
+                          padding: '6px 12px',
+                          borderRadius: 999,
+                          border: digitLevel === lv ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                          background: digitLevel === lv ? '#dbeafe' : '#ffffff',
+                          color: digitLevel === lv ? '#1e40af' : '#475569',
+                          fontWeight: 700,
+                          fontSize: 13,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {lv}けた
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {phase === 'idle' && (
                   <div className="center-box">
                     <div className="kid-guide-badge">👇 {lang === 'ja' ? 'したの ボタンを おして スタート！' : 'Tap START below!'}</div>
