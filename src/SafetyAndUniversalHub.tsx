@@ -251,10 +251,10 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
           {/* 開発者の想い・応援（寄付）案内（規約準拠・おとなロック内） */}
           <div style={{ marginTop: 12, background: '#fdf2f8', border: '2px solid #f9a8d4', borderRadius: 12, padding: 10, textAlign: 'center' }}>
             <div style={{ fontWeight: 900, fontSize: 13, color: '#9d174d', marginBottom: 4 }}>
-              💖 開発者の想い ＆ 次の開発（iPhone/Mac実機購入）を応援する
+              🌱 開発者の想い ＆ 安心の運営方針（完全無料・広告なし・外部送信ゼロ）
             </div>
             <div style={{ fontSize: 12, color: '#831843', marginBottom: 8 }}>
-              困っている親子からは1円もいただかず完全無料で運営しています。応援いただける方は公式ページをご覧ください。
+              当事者経験をもとに、完全無料・広告なし・個人データの外部送信ゼロ（端末内保存のみ）で運営しています。
             </div>
             <a
               href="https://github.io"
@@ -262,7 +262,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
               rel="noopener noreferrer"
               style={{ display: 'inline-block', padding: '8px 16px', borderRadius: 10, background: '#db2777', color: '#fff', fontWeight: 900, fontSize: 12, textDecoration: 'none' }}
             >
-              🌐 公式ページ・応援窓口を開く
+              🌐 公式ページ・運営方針を見る
             </a>
           </div>
 

@@ -379,8 +379,9 @@ export const StatsTab: React.FC<StatsTabProps> = ({
     };
   });
 
-  return (
+    return (
     <section>
+      <div style={{ fontSize: 11, color: "#475569", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: 8, padding: "6px 10px", marginBottom: 8 }}>※本メモは日々の取り組みの事実記録であり、医学的診断や評価を目的としたものではありません。</div>
       <div className="mode-switch">
       {(() => {
         const totalSt = getMasteredCount(VOCAB_250);
