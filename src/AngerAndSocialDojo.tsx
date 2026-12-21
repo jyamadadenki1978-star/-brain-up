@@ -224,8 +224,8 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
               <div style={{ fontSize: 64, marginBottom: 6 }}>{breathePhase === 'in' ? '🌬️' : '😮‍💨'}</div>
               <div style={{ fontWeight: 900, fontSize: 22, color: '#0284c7' }}>
                 {breathePhase === 'in'
-                  ? (lang === 'ja' ? '3びょう すって〜' : 'Breathe IN (3s)')
-                  : (lang === 'ja' ? '3びょう ふぅ〜〜っ' : 'Breathe OUT (3s)')}
+                  ? (lang === 'ja' ? '3びょう すってー……〜' : 'Breathe IN (3s)')
+                  : (lang === 'ja' ? '6びょう はいてー……' : 'Breathe OUT (3s)')}
               </div>
               <div style={{ fontSize: 44, fontWeight: 900, color: '#0369a1', margin: '8px 0' }}>{breatheCount}</div>
             </div>
