@@ -93,18 +93,24 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
     let tick = 0; // 0..11 (各フェーズ3秒 × 4フェーズ = 12秒で完了)
     setBreathePhase('in');
     setBreatheCount(3);
+    if (lang === 'ja') speakText('すってー', muted, lang as LangCode);
     const timer = setInterval(() => {
       tick += 1;
       if (tick >= 12) {
         clearInterval(timer);
         setSmashStep('reflect');
         playTone('win', muted);
+        if (lang === 'ja') speakText('おしまい！とっても じょうずに できたね', muted, lang as LangCode);
         return;
       }
       const phaseIdx = Math.floor(tick / 3); // 0:吸う1, 1:吐く1, 2:吸う2, 3:吐く2
       const remain = 3 - (tick % 3);
-      setBreathePhase(phaseIdx % 2 === 0 ? 'in' : 'out');
+      const isIn = phaseIdx % 2 === 0;
+      setBreathePhase(isIn ? 'in' : 'out');
       setBreatheCount(remain);
+      if (tick % 3 === 0 && lang === 'ja') {
+        speakText(isIn ? 'すってー' : 'はいてー', muted, lang as LangCode);
+      }
     }, 1000);
     return () => clearInterval(timer);
   }, [subTab, smashStep, muted]);
