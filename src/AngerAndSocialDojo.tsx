@@ -150,7 +150,7 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
       setBreathePhase('in');
       setBreatheCount(3);
       setBreatheRounds(0);
-      speakText(lang === 'ja' ? 'いわが われたよ！ふぅーっ、ゆっくり しんこきゅうしようね' : 'All clear! Now breathe slowly', muted, lang as LangCode);
+      speakText(lang === 'ja' ? 'やったね！いわが われたよ！ふぅーっ、ゆっくり しんこきゅう しようね' : 'Great job! Now breathe slowly', muted, lang as LangCode);
     }
   };
 
