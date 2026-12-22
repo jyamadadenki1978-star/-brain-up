@@ -365,8 +365,8 @@ export const MedicalTrainGame: React.FC<MedicalTrainGameProps> = ({ lang, muted,
                 ))}
               </div>
               <div className="sort-btn-row" style={{ marginTop: 10 }}>
-                <button className="sort-btn sort-blue" onClick={() => setLane((l) => Math.max(0, l - 1))}>⬅️</button>
-                <button className="sort-btn sort-blue" onClick={() => setLane((l) => Math.min(2, l + 1))}>➡️</button>
+                <button className="sort-btn sort-blue" onClick={() => { playTone('tap', muted); setLane((l) => Math.max(0, l - 1)); }}>⬅️</button>
+                <button className="sort-btn sort-blue" onClick={() => { playTone('tap', muted); setLane((l) => Math.min(2, l + 1)); }}>➡️</button>
               </div>
               <button
                 type="button"

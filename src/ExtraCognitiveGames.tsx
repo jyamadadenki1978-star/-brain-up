@@ -218,7 +218,7 @@ export const InnerClockGame: React.FC<ExtraGameProps> = ({ muted, onAddStars }) 
           <button
             key={item.n}
             type="button"
-            onClick={() => { setLv(item.n); setRunning(false); setResultMs(null); }}
+            onClick={() => { playTone('tap', muted); setLv(item.n); setRunning(false); setResultMs(null); }}
             style={{
               padding: '5px 9px',
               borderRadius: 999,
@@ -353,7 +353,7 @@ export const LeftRightMirrorGame: React.FC<ExtraGameProps> = ({ muted, onAddStar
           <button
             key={item.n}
             type="button"
-            onClick={() => { setLv(item.n); setFeedback(null); setRound((r) => r + 1); }}
+            onClick={() => { playTone('tap', muted); setLv(item.n); setFeedback(null); setRound((r) => r + 1); }}
             style={{
               padding: '5px 10px',
               borderRadius: 999,
@@ -408,7 +408,7 @@ export const LeftRightMirrorGame: React.FC<ExtraGameProps> = ({ muted, onAddStar
           <div>{feedback.msg}</div>
           <button
             type="button"
-            onClick={() => { setFeedback(null); setRound((r) => r + 1); }}
+            onClick={() => { playTone('tap', muted); setFeedback(null); setRound((r) => r + 1); }}
             style={{ marginTop: 8, padding: '8px 18px', borderRadius: 999, border: 'none', background: '#db2777', color: '#fff', fontWeight: 800, fontSize: 13, cursor: 'pointer' }}
           >
             🔁 つぎの ポーズへ！

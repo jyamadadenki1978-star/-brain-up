@@ -303,7 +303,7 @@ export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuc
         ].map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setMode(tab.id)}
+            onClick={() => { playTone('tap', muted); setMode(tab.id); }}
             style={{
               flex: 1, padding: '9px 6px', borderRadius: '14px', border: 'none',
               fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer',
@@ -327,7 +327,7 @@ export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuc
             {([1, 2, 3, 4, 5, 6] as const).map((lv) => (
               <button
                 key={lv}
-                onClick={() => { setLevel(lv); setSelectedChoice(null); setIsCorrect(null); setStreakUp(0); setStreakDown(0); }}
+                onClick={() => { playTone('tap', muted); setLevel(lv); setSelectedChoice(null); setIsCorrect(null); setStreakUp(0); setStreakDown(0); }}
                 style={{
                   flex: 1, minWidth: '56px', padding: '6px 4px', borderRadius: '10px',
                   border: level === lv ? '2px solid #4f46e5' : '1px solid #cbd5e1',
