@@ -49,9 +49,9 @@ const MAMA_UI: Record<LangCode, {
       'On tough days, take a slow breath and have a warm sip of tea or water.',
       'You are your child’s biggest ally. Never carry everything alone—share here anytime.',
     ],
-    calmTitle: '🌿 30-Second Parent Reset',
+    calmTitle: '🌿 27-Second Parent Reset',
     calmDesc: 'When stress builds up, take a brief pause to steady your own heart first.',
-    calmBtn: 'Start Slow Breathing (4s in / 6s out)',
+    calmBtn: 'Start 27s Reset (3s in / 6s out × 3)',
     calmActive: 'Breathe in slowly through your nose... and exhale gently...',
     sceneHeading: '🗣️ Helpful Phrase Swaps for Tough Moments',
   },
@@ -65,7 +65,7 @@ const MAMA_UI: Record<LangCode, {
       'En los días difíciles, respira profundo y tómate un momento para ti.',
       'No estás sola. Aquí puedes desahogarte sin que nadie te juzgue.',
     ],
-    calmTitle: '🌿 Pausa de 30 Segundos para Mamá/Papá',
+    calmTitle: '🌿 Pausa de 27 Segundos para Mamá/Papá',
     calmDesc: 'Antes de responder, regálate una respiración profunda para recuperar la calma.',
     calmBtn: 'Iniciar Respiración Lenta',
     calmActive: 'Inhala suave por la nariz... y exhala despacio por la boca...',
@@ -81,7 +81,7 @@ const MAMA_UI: Record<LangCode, {
       'Nos dias difíceis, respire fundo e tome um gole de água com calma.',
       'Você não está sozinha. Desabafe aqui sempre que precisar.',
     ],
-    calmTitle: '🌿 Pausa de 30 Segundos para Você',
+    calmTitle: '🌿 Pausa de 27 Segundos para Você',
     calmDesc: 'Quando o cansaço bater, respire fundo primeiro para acalmar seu coração.',
     calmBtn: 'Iniciar Respiração Calma',
     calmActive: 'Inspire devagar pelo nariz... e solte o ar bem devagar...',
@@ -97,7 +97,7 @@ const MAMA_UI: Record<LangCode, {
       'Những ngày mệt mỏi, hãy hít thở sâu và dành cho mình một phút nghỉ ngơi nhé.',
       'Bạn không hề đơn độc. Hãy chia sẻ bất cứ điều gì tại đây bất cứ lúc nào.',
     ],
-    calmTitle: '🌿 30 Giây Thư giãn cho Cha Mẹ',
+    calmTitle: '🌿 27 Giây Thư giãn cho Cha Mẹ',
     calmDesc: 'Khi căng thẳng, hãy hít thở sâu để giữ bình tĩnh cho chính mình trước nhé.',
     calmBtn: 'Bắt đầu Hít thở Chậm',
     calmActive: 'Hít vào thật chậm bằng mũi... và thở ra nhẹ nhàng...',
@@ -113,9 +113,9 @@ const MAMA_UI: Record<LangCode, {
       '觉得累的时候，请先深呼吸，喝一口温水歇一歇。',
       '你不是一个人在战斗，随时都可以在这里倾诉所有的委屈和烦恼。',
     ],
-    calmTitle: '🌿 父母情绪30秒深呼吸重置',
+    calmTitle: '🌿 父母情绪27秒深呼吸重置',
     calmDesc: '感到焦虑或快要发火时，先让自己慢下来深呼吸一次。',
-    calmBtn: '开始慢呼吸（吸气4秒・呼气6秒）',
+    calmBtn: '开始27秒重置（吸气3秒・呼气6秒 × 3次）',
     calmActive: '用鼻子慢慢深吸气……再用嘴巴缓缓吐气……',
     sceneHeading: '🗣️ 困难时刻的“魔法沟通转换”',
   },
@@ -129,9 +129,9 @@ const MAMA_UI: Record<LangCode, {
       '힘든 날에는 깊게 숨을 들이마시고 따뜻한 차 한 잔 드세요.',
       '혼자 껴안지 마세요. 언제든 이곳에서 속마음을 털어놓으세요.',
     ],
-    calmTitle: '🌿 마음이 불안할 때 30초 리셋',
+    calmTitle: '🌿 마음이 불안할 때 27초 리셋',
     calmDesc: '화나거나 답답할 때는 먼저 부모님 자신이 심호흡하며 마음을 가라앉혀 보세요.',
-    calmBtn: '천천히 심호흡 시작 (4초 들이마시고・6초 내쉬기)',
+    calmBtn: '27초 리셋 시작 (3초 들이마시고・6초 내쉬기 × 3회)',
     calmActive: '코로 천천히 숨을 들이마시고… 입으로 길게 후~ 내쉬세요…',
     sceneHeading: '🗣️ 곤란할 때 쓰는 「마법의 말투 변환」',
   },
@@ -145,7 +145,7 @@ const MAMA_UI: Record<LangCode, {
       'Sa mahihirap na araw, huminga nang malalim at magpahinga sandali.',
       'Hindi ka nag-iisa. Magbahagi rito anumang oras.',
     ],
-    calmTitle: '🌿 30-Segundong Pahinga para sa Magulang',
+    calmTitle: '🌿 27-Segundong Pahinga para sa Magulang',
     calmDesc: 'Bago sumagot, huminga muna nang malalim upang pakalmahin ang sarili.',
     calmBtn: 'Simulan ang Mabagal na Paghinga',
     calmActive: 'Huminga nang dahan-dahan sa ilong... at ibuga sa bibig...',
@@ -161,9 +161,9 @@ const MAMA_UI: Record<LangCode, {
       'ในวันที่เหนื่อยล้า ลองหายใจลึกๆ และจิบน้ำอุ่นๆ สักนิดนะคะ',
       'คุณไม่ได้อยู่คนเดียว ระบายความในใจที่นี่ได้ตลอดเวลาเลยค่ะ',
     ],
-    calmTitle: '🌿 รีเซ็ตใจ 30 วินาทีสำหรับคุณพ่อคุณแม่',
+    calmTitle: '🌿 รีเซ็ตใจ 27 วินาทีสำหรับคุณพ่อคุณแม่',
     calmDesc: 'เมื่อรู้สึกเครียดหรือหงุดหงิด ลองหายใจลึกๆ เพื่อพักใจของตัวเองก่อนนะคะ',
-    calmBtn: 'เริ่มหายใจช้าๆ (เข้า 4 วิ / ออก 6 วิ)',
+    calmBtn: 'เริ่มรีเซ็ต 27 วิ (เข้า 3 วิ / ออก 6 วิ × 3 รอบ)',
     calmActive: 'หายใจเข้าทางจมูกช้าๆ… แล้วผ่อนลมหายใจออกทางปากยาวๆ…',
     sceneHeading: '🗣️ เปลี่ยนคำพูดในสถานการณ์ที่รับมือยาก',
   },
@@ -200,10 +200,23 @@ const SCENE_TIPS = [
   },
 ];
 
-function Reset27TimerCard({ title, desc, startLabel, activeLabel }: { title: string; desc: string; startLabel: string; activeLabel: string }) {
+const TIMER_LABELS: Record<LangCode, { badge: string; round: (r: number, rem: number) => string; inhale: string; exhale: string; stop: string; done: string }> = {
+  ja: { badge: '1:2 呼吸法', round: (r, rem) => `${r}かいめ / 3かい（のこり ${rem}びょう）`, inhale: '🌬️ 鼻から すってー……', exhale: '😮‍💨 口から 長く はいてー……', stop: '⏹️ やめる', done: '✨ 27秒リセット完了！少し呼吸が深くなりましたね。' },
+  en: { badge: '1:2 Breathing', round: (r, rem) => `Round ${r} / 3 (${rem}s left)`, inhale: '🌬️ Breathe in gently...', exhale: '😮‍💨 Breathe out slowly...', stop: '⏹️ Stop', done: '✨ 27-Second Reset complete! Take a gentle breath.' },
+  es: { badge: 'Respiración 1:2', round: (r, rem) => `Ronda ${r} / 3 (quedan ${rem}s)`, inhale: '🌬️ Inhala suave...', exhale: '😮‍💨 Exhala despacio...', stop: '⏹️ Detener', done: '✨ ¡Pausa de 27 segundos completada!' },
+  pt: { badge: 'Respiração 1:2', round: (r, rem) => `Ciclo ${r} / 3 (faltam ${rem}s)`, inhale: '🌬️ Inspire devagar...', exhale: '😮‍💨 Solte o ar bem devagar...', stop: '⏹️ Parar', done: '✨ Pausa de 27 segundos concluída!' },
+  vi: { badge: 'Thở 1:2', round: (r, rem) => `Lần ${r} / 3 (còn ${rem} giây)`, inhale: '🌬️ Hít vào nhẹ nhàng...', exhale: '😮‍💨 Thở ra thật chậm...', stop: '⏹️ Dừng lại', done: '✨ Hoàn thành 27 giây thư giãn!' },
+  zh: { badge: '1:2 呼吸法', round: (r, rem) => `第 ${r} / 3 轮（剩余 ${rem} 秒）`, inhale: '🌬️ 鼻子慢慢吸气……', exhale: '😮‍💨 嘴巴缓缓吐气……', stop: '⏹️ 停止', done: '✨ 27秒重置完成！呼吸变深了一些呢。' },
+  ko: { badge: '1:2 호흡법', round: (r, rem) => `${r}회 / 3회 (남은 시간 ${rem}초)`, inhale: '🌬️ 코로 천천히 들이마시고……', exhale: '😮‍💨 입으로 길게 내쉬세요……', stop: '⏹️ 멈추기', done: '✨ 27초 리셋 완료! 호흡이 한결 편안해졌어요.' },
+  tl: { badge: '1:2 Paghinga', round: (r, rem) => `Ikot ${r} / 3 (${rem}s natitira)`, inhale: '🌬️ Huminga nang dahan-dahan...', exhale: '😮‍💨 Ibuga nang mabagal...', stop: '⏹️ Ihinto', done: '✨ Tapos na ang 27-segundong pahinga!' },
+  th: { badge: 'หายใจ 1:2', round: (r, rem) => `รอบที่ ${r} / 3 (เหลือ ${rem} วินาที)`, inhale: '🌬️ หายใจเข้าช้าๆ……', exhale: '😮‍💨 ผ่อนลมหายใจออกยาวๆ……', stop: '⏹️ หยุด', done: '✨ รีเซ็ต 27 วินาทีเสร็จสมบูรณ์!' },
+};
+
+function Reset27TimerCard({ lang, title, desc, startLabel }: { lang: LangCode; title: string; desc: string; startLabel: string }) {
   const [running, setRunning] = React.useState(false);
   const [tick, setTick] = React.useState(0); // 0..26 (9秒×3回=27秒)
   const [done, setDone] = React.useState(false);
+  const tl = TIMER_LABELS[lang] || TIMER_LABELS.en;
 
   React.useEffect(() => {
     if (!running) return;
@@ -237,7 +250,7 @@ function Reset27TimerCard({ title, desc, startLabel, activeLabel }: { title: str
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
         <span style={{ fontWeight: 900, color: '#115e59', fontSize: 15 }}>{title}</span>
         <span style={{ background: '#0d9488', color: '#fff', fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 999 }}>
-          1:2 呼吸法
+          {tl.badge}
         </span>
       </div>
       <p style={{ margin: '0 0 10px', color: '#134e4a', fontSize: 12.5, lineHeight: 1.5, fontWeight: 600 }}>{desc}</p>
@@ -245,10 +258,10 @@ function Reset27TimerCard({ title, desc, startLabel, activeLabel }: { title: str
       {running ? (
         <div style={{ background: '#ffffff', borderRadius: 12, padding: '12px', textAlign: 'center', border: '2px solid #14b8a6' }}>
           <div style={{ fontSize: 12, fontWeight: 800, color: '#0f766e', marginBottom: 2 }}>
-            {round}かいめ / 3かい（のこり {27 - tick}びょう）
+            {tl.round(round, 27 - tick)}
           </div>
           <div style={{ fontSize: 18, fontWeight: 900, color: isIn ? '#0284c7' : '#059669' }}>
-            {isIn ? '🌬️ 鼻から すってー……' : '😮‍💨 口から 長く はいてー……'}
+            {isIn ? tl.inhale : tl.exhale}
           </div>
           <div style={{ fontSize: 34, fontWeight: 900, color: '#0f172a', lineHeight: 1.2, margin: '4px 0' }}>
             {remain}
@@ -258,14 +271,14 @@ function Reset27TimerCard({ title, desc, startLabel, activeLabel }: { title: str
             onClick={() => { setRunning(false); setTick(0); }}
             style={{ marginTop: 4, padding: '6px 16px', borderRadius: 999, border: '1px solid #94a3b8', background: '#f8fafc', color: '#334155', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
           >
-            {activeLabel}
+            {tl.stop}
           </button>
         </div>
       ) : (
         <div>
           {done && (
             <div style={{ background: '#ffffff', color: '#065f46', fontWeight: 800, fontSize: 12.5, padding: '8px 10px', borderRadius: 10, marginBottom: 8, border: '1px solid #5eead4', textAlign: 'center' }}>
-              ✨ 27秒リセット完了！少し呼吸が深くなりましたね。
+              {tl.done}
             </div>
           )}
           <button
@@ -318,10 +331,10 @@ export const MamaSupport: React.FC<MamaSupportProps> = ({ lang }) => {
       </div>
 
       <Reset27TimerCard
+        lang={lang}
         title={t.calmTitle}
         desc={t.calmDesc}
         startLabel={t.calmBtn}
-        activeLabel={t.calmActive}
       />
 
       <div className="mama-sub-tabs">

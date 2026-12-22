@@ -30,54 +30,99 @@ const QUICK_WORRIES: Record<LangCode, { topic: Topic; q: string }[]> = {
     { topic: 'school', q: '園や学校に行き渋る・集団が苦手' },
     { topic: 'friend', q: '友達とのトラブルやコミュニケーションが心配' },
     { topic: 'anger', q: 'つい怒りすぎて自己嫌悪になってしまう' },
+    { topic: 'work_leave', q: '🏢 職場の理解がない・仕事とケアの両立がつらい' },
+    { topic: 'paperwork', q: '📋 受給者証や療育の手続き・見学が大変すぎる' },
+    { topic: 'isolation', q: '👀 外出先での視線や周囲の無理解・孤立がつらい' },
+    { topic: 'sensory_burnout', q: '😴 眠れない・大きな声や音に神経が限界' },
+    { topic: 'diagnosis_shock', q: '🩺 検査や診断の話を聞いてショックを受けている' },
   ],
   en: [
     { topic: 'panic', q: 'How to handle intense meltdowns?' },
     { topic: 'school', q: 'Refusing school or struggling in groups' },
     { topic: 'friend', q: 'Worried about friendships & communication' },
     { topic: 'anger', q: 'I lose my temper and feel guilty afterwards' },
+    { topic: 'work_leave', q: '🏢 Workplace lacks understanding & care balance' },
+    { topic: 'paperwork', q: '📋 Exhausted by paperwork & waiting lists' },
+    { topic: 'isolation', q: '👀 Public stares & feeling isolated alone' },
+    { topic: 'sensory_burnout', q: '😴 Sleep deprivation & sensory overload' },
+    { topic: 'diagnosis_shock', q: '🩺 Feeling shocked after an evaluation' },
   ],
   es: [
     { topic: 'panic', q: '¿Cómo manejar las crisis o rabietas intensas?' },
     { topic: 'school', q: 'No quiere ir a la escuela o le cuesta el grupo' },
     { topic: 'friend', q: 'Preocupación por amigos y comunicación' },
     { topic: 'anger', q: 'Me enojo demasiado y luego me siento culpable' },
+    { topic: 'work_leave', q: '🏢 Falta de comprensión en el trabajo' },
+    { topic: 'paperwork', q: '📋 Agotada por trámites y listas de espera' },
+    { topic: 'isolation', q: '👀 Miradas en la calle y soledad' },
+    { topic: 'sensory_burnout', q: '😴 Falta de sueño y agotamiento sensorial' },
+    { topic: 'diagnosis_shock', q: '🩺 Impactada tras una evaluación o diagnóstico' },
   ],
   pt: [
     { topic: 'panic', q: 'Como lidar com crises e birras intensas?' },
     { topic: 'school', q: 'Recusa escolar ou dificuldade em grupo' },
     { topic: 'friend', q: 'Preocupação com amizades e comunicação' },
     { topic: 'anger', q: 'Acabo gritando e me sinto culpada depois' },
+    { topic: 'work_leave', q: '🏢 Falta de apoio no trabalho e rotina' },
+    { topic: 'paperwork', q: '📋 Cansada da burocracia e filas de espera' },
+    { topic: 'isolation', q: '👀 Olhares na rua e sentimento de solidão' },
+    { topic: 'sensory_burnout', q: '😴 Falta de sono e sobrecarga sensorial' },
+    { topic: 'diagnosis_shock', q: '🩺 Em choque após avaliação ou diagnóstico' },
   ],
   vi: [
     { topic: 'panic', q: 'Làm sao khi con ăn vạ, khủng hoảng cảm xúc?' },
     { topic: 'school', q: 'Con sợ đi học hoặc khó hòa nhập nhóm' },
     { topic: 'friend', q: 'Lo lắng về giao tiếp và bạn bè của con' },
     { topic: 'anger', q: 'Tôi hay nóng giận rồi lại tự trách mình' },
+    { topic: 'work_leave', q: '🏢 Nơi làm việc thiếu thấu hiểu, khó cân bằng' },
+    { topic: 'paperwork', q: '📋 Mệt mỏi vì thủ tục giấy tờ và chờ đợi' },
+    { topic: 'isolation', q: '👀 Ánh nhìn bên ngoài và cảm giác cô độc' },
+    { topic: 'sensory_burnout', q: '😴 Thiếu ngủ và kiệt sức vì tiếng ồn' },
+    { topic: 'diagnosis_shock', q: '🩺 Bàng hoàng sau khi nghe kết quả đánh giá' },
   ],
   zh: [
     { topic: 'panic', q: '孩子情绪崩溃、发脾气时该怎么办？' },
     { topic: 'school', q: '孩子抗拒上学或不适应集体生活' },
     { topic: 'friend', q: '担心孩子的社交和沟通能力' },
     { topic: 'anger', q: '总是忍不住发火，事后又很自责' },
+    { topic: 'work_leave', q: '🏢 单位不理解，工作与照顾孩子难以兼顾' },
+    { topic: 'paperwork', q: '📋 申请补贴、康复手续和排队太消耗精力' },
+    { topic: 'isolation', q: '👀 外出时旁人的目光和孤独感让人窒息' },
+    { topic: 'sensory_burnout', q: '😴 长期缺觉，对哭闹和声音感到神经崩溃' },
+    { topic: 'diagnosis_shock', q: '🩺 听到评估或诊断结果后感到震惊难过' },
   ],
   ko: [
     { topic: 'panic', q: '떼쓰기・패닉이 심할 때는 어떻게 대처하나요?' },
     { topic: 'school', q: '유치원・학교 가기를 힘들어하고 집단생활이 어려워요' },
     { topic: 'friend', q: '친구 관계나 의사소통이 걱정돼요' },
     { topic: 'anger', q: '자꾸 화를 내고 나서 자책하게 돼요' },
+    { topic: 'work_leave', q: '🏢 직장의 이해 부족・일과 돌봄 병행이 힘들어요' },
+    { topic: 'paperwork', q: '📋 바우처・복지 신청 서류와 대기가 너무 지쳐요' },
+    { topic: 'isolation', q: '👀 외출 시 주변 시선과 사회적 고립감이 힘들어요' },
+    { topic: 'sensory_burnout', q: '😴 수면 부족과 큰 소리에 신경이 한계예요' },
+    { topic: 'diagnosis_shock', q: '🩺 검사나 진단 이야기를 듣고 충격을 받았어요' },
   ],
   tl: [
     { topic: 'panic', q: 'Paano pakalmahin ang matinding tantrum o meltdown?' },
     { topic: 'school', q: 'Ayaw pumasok sa eskwela o hirap sa grupo' },
     { topic: 'friend', q: 'Nag-aalala sa pakikipagkaibigan at komunikasyon' },
     { topic: 'anger', q: 'Nagalit ako nang sobra at nakokonsensya ako' },
+    { topic: 'work_leave', q: '🏢 Walang pang-unawa sa trabaho at hirap magbalanse' },
+    { topic: 'paperwork', q: '📋 Nakakapagod ang mga papeles at paghihintay' },
+    { topic: 'isolation', q: '👀 Mapanghusgang tingin sa labas at pag-iisa' },
+    { topic: 'sensory_burnout', q: '😴 Kulang sa tulog at pagod sa ingay' },
+    { topic: 'diagnosis_shock', q: '🩺 Nabigla matapos ang evaluation o diagnosis' },
   ],
   th: [
     { topic: 'panic', q: 'รับมืออย่างไรเมื่อลูกร้องไห้อาละวาดหนัก?' },
     { topic: 'school', q: 'ลูกไม่อยากไปโรงเรียนหรือเข้ากลุ่มเพื่อนยาก' },
     { topic: 'friend', q: 'กังวลเรื่องการสื่อสารและการเข้าสังคมของลูก' },
     { topic: 'anger', q: 'เผลอดุลูกแรงเกินไปแล้วรู้สึกผิดมาก' },
+    { topic: 'work_leave', q: '🏢 ที่ทำงานไม่เข้าใจ ประคองงานกับลูกไม่ไหว' },
+    { topic: 'paperwork', q: '📋 เหนื่อยกับเอกสารสิทธิ์และการรอคิวฝึกพัฒนาการ' },
+    { topic: 'isolation', q: '👀 สายตาคนรอบข้างเวลาพาลูกออกนอกบ้านและความโดดเดี่ยว' },
+    { topic: 'sensory_burnout', q: '😴 นอนไม่พอและประสาทล้าจากเสียงดังต่อเนื่อง' },
+    { topic: 'diagnosis_shock', q: '🩺 รู้สึกตกใจและทำใจไม่ได้หลังฟังผลประเมิน' },
   ],
 };
 
@@ -270,6 +315,11 @@ export const MamaChat: React.FC<MamaChatProps> = ({ lang }) => {
   const [messages, setMessages] = useState<ChatMsg[]>([
     { id: 'init', sender: 'ai', text: WELCOME_MSG[lang] },
   ]);
+  React.useEffect(() => {
+    setMessages((prev) =>
+      prev.map((m) => (m.id === 'init' ? { ...m, text: WELCOME_MSG[lang] } : m))
+    );
+  }, [lang]);
   const [inputText, setInputText] = useState('');
   const lastTopicRef = useRef<Topic>('general');
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
@@ -327,7 +377,9 @@ Area / 地域: ${localCity || region}
     const turnCount = topicTurnRef.current[topic] || 0;
     const baseReply = getOfflineCounselorReply(question.trim(), topic, turnCount, lang, region);
     const cityNote = localCity.trim()
-      ? `\n\n📍 [${localCity.trim()}] の窓口を探す場合は、上の「公的発達相談窓口を検索」ボタンから直接アクセスできます。`
+      ? (lang === 'ja'
+          ? `\n\n📍 [${localCity.trim()}] の窓口を探す場合は、上の「公的発達相談窓口を検索」ボタンから直接アクセスできます。`
+          : `\n\n📍 [${localCity.trim()}] — Tap "${t.publicBtn}" above to search local support centers.`)
       : '';
 
     lastTopicRef.current = topic;

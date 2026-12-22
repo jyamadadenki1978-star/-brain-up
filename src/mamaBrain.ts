@@ -18,18 +18,26 @@ export type Topic =
   | 'economy'
   | 'family_gap'
   | 'diagnosis_shock'
+  | 'paperwork'
+  | 'isolation'
+  | 'sensory_burnout'
+  | 'work_leave'
   | 'panic'
   | 'support'
   | 'general';
 
-export function detectTopic(text: string, lastTopic: Topic): Topic {
+export function detectTopic(text: string, _lastTopic: Topic): Topic {
   const s = text.toLowerCase();
-  if (/暴力|殴|蹴|怖くて逆らえない|DV|虐待|手を上げられ|怒鳴られ続け/.test(s)) return 'dv_safety';
-  if (/消えたい|死にたい|限界|もう無理|生きていけない|育てられない|ネグレクト/.test(s)) return 'parent_limit';
+  if (/心中|消えたい|死にたい|限界|もう無理|生きていけない|育てられない|産んでよかった|後悔|ネグレクト/.test(s)) return 'parent_limit';
+  if (/暴力|殴|蹴|怖くて逆らえない|dv|虐待|手を上げられ|怒鳴られ続け|強く当た/.test(s)) return 'dv_safety';
   if (/将来|この先|一生|大人になったら|先が見えない|どうなるのか|進学|就職/.test(s)) return 'future_anxiety';
   if (/お金|経済|費用|払えない|生活苦|ひとり親|仕事ができない|収入/.test(s)) return 'economy';
   if (/旦那|夫|妻|義母|義父|祖父母|両親|理解してくれない|甘やかし|家族と合わない/.test(s)) return 'family_gap';
   if (/診断|告知|受け入れられない|障害と言われた|ショック|グレーゾーン|検査/.test(s)) return 'diagnosis_shock';
+  if (/手続き|申請|受給者証|書類|見学|待機|役所|制度がわから/.test(s)) return 'paperwork';
+  if (/視線|冷たい目|外出|スーパー|買い物|世間体|孤立|孤独|誰にも言えない|理解され/.test(s)) return 'isolation';
+  if (/眠れない|睡眠不足|夜泣き|夜驚|うるさい|叫び声|耳が痛い|音がつらい|頭が割れ|バーンアウト/.test(s)) return 'sensory_burnout';
+  if (/退職|辞め|仕事と両立|働けない|遅刻|早退|呼び出し|欠勤|職場|上司|会社.*理解|理解.*会社|理解.*職場/.test(s)) return 'work_leave';
   if (/時間がない|じかんがない|しつけ|余裕がない|よゆうがない|忙しい|いそがしい|ワンオペ|手一杯|仕事|家事|無理|no time|busy|overwhelmed/.test(s)) return 'no_time';
   if (/叩|たた|手が出|噛|かむ|押す|トラブル|相手の親|謝|肩身|けんか|喧嘩|hit|bite|push|hurt/.test(s)) return 'hitting';
   if (/支援|相談|窓口|病院|療育|センター|support|center|clinic|ayuda|apoyo|hỗ trợ|支持|지원|tulong|ช่วยเหลือ/.test(s)) return 'support';
@@ -42,7 +50,7 @@ export function detectTopic(text: string, lastTopic: Topic): Topic {
   if (/宿題|勉強|集中|homework|study|tarea|lição|bài tập|作业|숙제|takdang|การบ้าน/.test(s)) return 'homework';
   if (/寝|睡眠|夜|sleep|bed|dormir|ngủ|睡觉|잠|tulog|นอน/.test(s)) return 'sleep';
   if (/食べ|食事|偏食|eat|food|meal|comer|ăn|吃饭|밥|kain|กิน/.test(s)) return 'eat';
-  return lastTopic || 'general';
+  return 'general';
 }
 
 const REGION_SUPPORT_INFO: Record<RegionCode, string> = {
@@ -81,7 +89,7 @@ const REGION_SUPPORT_INFO: Record<RegionCode, string> = {
 
 const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
   dv_safety: {
-    ja: ['怖くて逆らえないお気持ちは当然のことです。あなたのせいでは決してありません🌷\\n\\n【今一番大切なこと】\\n1. 今すぐ大きな決断をしようとしなくて大丈夫です。まずは今日、あなたとお子さんが少しでも安全に息をつける場所と時間だけを守ってください。\\n2. 恐怖が強いときは、無理に相手を説得したり逆らったりせず、安全を最優先にしてください。\\n3. もし誰かに話を聞いてほしくなったり、安全な場所を知りたくなったりした時は、上の地域ボタンからいつでもご自身のペースで見ることができます。主導権はいつでもあなたにあります。'],
+    ja: ['怖くて逆らえないお気持ちは当然のことです。あなたのせいでは決してありません🌷\n\n【今一番大切なこと】\n1. 今すぐ大きな決断をしようとしなくて大丈夫です。まずは今日、あなたとお子さんが少しでも安全に息をつける場所と時間だけを守ってください。\n2. 恐怖が強いときは、無理に相手を説得したり逆らったりせず、安全を最優先にしてください。\n3. もし誰かに話を聞いてほしくなったり、安全な場所を知りたくなったりした時は、上の地域ボタンからいつでもご自身のペースで見ることができます。主導権はいつでもあなたにあります。'],
     en: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
     es: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
     pt: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
@@ -92,7 +100,7 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     th: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
   },
   parent_limit: {
-    ja: ['限界まで一人で抱えて、ここまで本当によく耐えてこられましたね🌷\\n\\n【今日は何もしなくて大丈夫です】\\n1. 心が限界のときは、しつけも家事も全部お休み（0点でも合格）にして、まずあなた自身の体を横にして休ませてください。\\n2. お子さんが安全な部屋にいられれば、今日はテレビや動画に頼り切ってもまったく問題ありません。\\n3. 少しだけ息がつけるようになったら、上の『相談する』の隣にある地域ボタンから、一時預かりや無料相談の選択肢を眺めるだけでも大丈夫です。'],
+    ja: ['限界まで一人で抱えて、ここまで本当によく耐えてこられましたね🌷\n\n【今日は何もしなくて大丈夫です】\n1. 心が限界のときは、しつけも家事も全部お休み（0点でも合格）にして、まずあなた自身の体を横にして休ませてください。\n2. お子さんが安全な部屋にいられれば、今日はテレビや動画に頼り切ってもまったく問題ありません。\n3. 少しだけ息がつけるようになったら、上の『相談する』の隣にある地域ボタンから、一時預かりや無料相談の選択肢を眺めるだけでも大丈夫です。'],
     en: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
     es: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
     pt: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
@@ -103,7 +111,7 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     th: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
   },
   future_anxiety: {
-    ja: ['「この先どうなるんだろう」「このまま一生続くの？」と底なしの不安になりますよね🌱 でも、今の困りごとがそのまま一生続くわけではありません。\\n\\n【3つの時間軸の見通し】\\n1. 今（0〜数ヶ月）：今は『脳の土台を作っている最中』です。できないことではなく、昨日より1つボタンを押せた・少し落ち着けたという小さな変化だけで十分です。\\n2. 少し先（1〜3年後）：視覚支援やタイマーなど『自分に合う道具と環境』が整うと、驚くほど落ち着く時期が必ず来ます。今の練習はその道具を使う練習です。\\n3. もっと先（大人に向けて）：大人になるほど『苦手な環境を避けて、得意な場所を選ぶ自由』が広がります。未来の選択肢は今の想像よりずっと広いですよ。'],
+    ja: ['「この先どうなるんだろう」「このまま一生続くの？」と底なしの不安になりますよね🌱 でも、今の困りごとがそのまま一生続くわけではありません。\n\n【3つの時間軸の見通し】\n1. 今（0〜数ヶ月）：今は『脳の土台を作っている最中』です。できないことではなく、昨日より1つボタンを押せた・少し落ち着けたという小さな変化だけで十分です。\n2. 少し先（1〜3年後）：視覚支援やタイマーなど『自分に合う道具と環境』が整うと、驚くほど落ち着く時期が必ず来ます。今の練習はその道具を使う練習です。\n3. もっと先（大人に向けて）：大人になるほど『苦手な環境を避けて、得意な場所を選ぶ自由』が広がります。未来の選択肢は今の想像よりずっと広いですよ。'],
     en: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
     es: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
     pt: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
@@ -114,7 +122,7 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     th: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
   },
   economy: {
-    ja: ['お金や生活の不安が重なると、先のことを考える余裕まで奪われてしまいますよね🌷\\n\\n【無理なく使える選択肢】\\n1. 発達相談や保健センターの窓口は、診断がなくても『無料』で利用できます。\\n2. 児童発達支援などの公的サービスも、自治体ごとに幼児期の無償化や所得に応じた上限額の軽減制度があります。\\n3. 焦って高額な教材や民間の教室を探す必要はありません。まずは上の地域ボタンから、お住まいの自治体の無料窓口を自分のペースで覗いてみてください。'],
+    ja: ['お金や生活の不安が重なると、先のことを考える余裕まで奪われてしまいますよね🌷\n\n【無理なく使える選択肢】\n1. 発達相談や保健センターの窓口は、診断がなくても『無料』で利用できます。\n2. 児童発達支援などの公的サービスも、自治体ごとに幼児期の無償化や所得に応じた上限額の軽減制度があります。\n3. 焦って高額な教材や民間の教室を探す必要はありません。まずは上の地域ボタンから、お住まいの自治体の無料窓口を自分のペースで覗いてみてください。'],
     en: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
     es: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
     pt: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
@@ -125,7 +133,7 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     th: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
   },
   family_gap: {
-    ja: ['一番身近なご家族に理解されず、「甘やかしすぎ」と責められるのは本当に孤独でつらいですよね🌷\\n\\n【一人で戦わないための工夫】\\n1. ご家族を自分の言葉だけで無理に説得しようとしなくて大丈夫です（身近な人ほど感情的になりやすいためです）。\\n2. 先生や保健師・医師など『第三者の言葉』を借りて、「専門の先生から、今はこういう声かけが脳の発達に良いと言われたの」と伝えると受け入れられやすくなります。\\n3. まずはあなた一人でもお子さんの一番の味方でいられれば、それだけでお子さんの心はしっかり守られています。'],
+    ja: ['一番身近なご家族に理解されず、「甘やかしすぎ」と責められるのは本当に孤独でつらいですよね🌷\n\n【一人で戦わないための工夫】\n1. ご家族を自分の言葉だけで無理に説得しようとしなくて大丈夫です（身近な人ほど感情的になりやすいためです）。\n2. 先生や保健師・医師など『第三者の言葉』を借りて、「専門の先生から、今はこういう声かけが脳の発達に良いと言われたの」と伝えると受け入れられやすくなります。\n3. まずはあなた一人でもお子さんの一番の味方でいられれば、それだけでお子さんの心はしっかり守られています。'],
     en: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
     es: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
     pt: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
@@ -135,16 +143,60 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     tl: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
     th: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
   },
+  paperwork: {
+    ja: ['受給者証の申請や療育の見学、複雑な書類手続きを親御さん一人で抱え込むと、それだけで心がすり減ってしまいますよね🌷\n\n【手続き疲れを減らす3つの工夫】\n1. 全部自分で調べなくて大丈夫：自治体の障害福祉課や保健センターで「相談支援専門員（ケアマネジャー）につないでほしい」と伝えると、計画書づくりや事業所探しを一緒に代行してもらえます。\n2. 今日は1つだけ：書類は一度に全部埋めようとせず、「今日は名前だけ書く」「今日は電話を1本かけるだけ」で合格にしましょう。\n3. 窓口では上の『相談メモ』を見せるだけで、一から説明するエネルギーを節約できます。'],
+    en: ['Complex paperwork and waiting lists can exhaust any parent. You do not have to navigate them alone—ask your local municipal office for a care coordinator / case manager to help arrange services step by step.'],
+    es: ['Los trámites y listas de espera agotan a cualquiera. No tienes que hacerlo solo: pide un trabajador social o coordinador de apoyo en tu municipio.'],
+    pt: ['Burocracia e filas de espera esgotam qualquer pai ou mãe. Peça apoio a um assistente social ou coordenador no centro de saúde local.'],
+    vi: ['Thủ tục giấy tờ phức tạp rất dễ làm cha mẹ kiệt sức. Bạn không cần tự làm một mình—hãy nhờ nhân viên công tác xã hội tại địa phương hỗ trợ từng bước nhé.'],
+    zh: ['繁琐的申请手续和排队等待非常消耗精力。你不需要独自承担——可以向当地社区或残联申请“个案管理师/支持专员”协助代办和规划。'],
+    ko: ['복잡한 서류 신청과 대기는 누구든 지치게 만듭니다. 혼자 다 하려 하지 마시고 주민센터나 복지관의 사례관리 담당자에게 도움을 요청해 보세요.'],
+    tl: ['Nakakapagod ang mga papeles at paghihintay. Hindi mo kailangang gawin ito nang mag-isa—humingi ng tulong sa social worker o local support center.'],
+    th: ['เอกสารและขั้นตอนที่ซับซ้อนทำให้คุณพ่อคุณแม่เหนื่อยล้าได้ง่าย ไม่ต้องทำคนเดียวทั้งหมดนะคะ ลองขอคำแนะนำจากนักสังคมสงเคราะห์หรือศูนย์ใกล้บ้านดูค่ะ'],
+  },
+  isolation: {
+    ja: ['外出先での冷たい視線や、「しつけが甘い」という無理解な言葉にさらされると、外に出ることさえ怖くなり、一人で孤立してしまいますよね🌷\n\n【孤立と周囲の視線から心を守る3つの視点】\n1. ネットや宅配を堂々と頼る：スーパーでの買い物がしんどい時期は、ネットスーパーや生協などの宅配に切り替えて、親子のエネルギーを守って大丈夫です。\n2. 「分からない人には説明しなくていい」：特性を知らない人の視線をすべて受け止める必要はありません。目の前のあなたとお子さんの安心が一番です。\n3. 同じ経験をした仲間とつながる：地域の「親の会」やペアレントメンターは、説明しなくても「わかるよ」と笑い合える安心の場所になります。'],
+    en: ['Facing judgmental stares in public can make you feel deeply isolated. Use delivery services to reduce stressful errands, protect your peace, and connect with local parent support groups who truly understand.'],
+    es: ['Las miradas de juicio en la calle aislan mucho. Usa entregas a domicilio para reducir el estrés y conéctate con grupos de familias que realmente te comprendan.'],
+    pt: ['Olhares de julgamento na rua isolam muito. Use entregas em casa para poupar energia e conecte-se com grupos de pais que entendem sua realidade.'],
+    vi: ['Ánh nhìn phán xét nơi công cộng dễ khiến bạn cảm thấy cô độc. Hãy tận dụng giao hàng tận nhà để giảm áp lực và kết nối với hội phụ huynh cùng cảnh ngộ nhé.'],
+    zh: ['外出时旁人不理解的目光很容易让人陷入孤独。买菜购物疲惫时，请放心使用网购配送来节省精力，也可以联系当地的家长互助会寻找理解你的同伴。'],
+    ko: ['외출할 때 주변의 따가운 시선을 받으면 혼자 고립되는 느낌이 들죠. 장보기가 힘들 땐 배달 서비스를 적극 활용하시고, 같은 경험이 있는 부모 모임과 연결되어 보세요.'],
+    tl: ['Nakakalungkot ang mapanghusgang tingin sa labas. Gumamit ng delivery para mabawasan ang stress at makipag-ugnayan sa mga parent support group.'],
+    th: ['สายตาที่ไม่เข้าใจจากคนรอบข้างอาจทำให้คุณรู้สึกโดดเดี่ยว ลองใช้บริการส่งของถึงบ้านเพื่อลดความเหนื่อย และพูดคุยกับกลุ่มผู้ปกครองที่เข้าใจหัวอกเดียวกันนะคะ'],
+  },
+  sensory_burnout: {
+    ja: ['毎日の睡眠不足や、お子さんの大きな声・予測できない動きが続くと、親御さん自身の神経が限界（バーンアウト）になってしまうのは当然のことです🌷\n\n【親自身の神経と眠りを守る3つの対策】\n1. 耳栓やノイズキャンセリングを使う：親が耳栓やイヤホンで音量を少し下げても愛情不足にはなりません。自分自身の聴覚と神経を守る立派な工夫です。\n2. 「限界になる前」にレスパイト（一時休息）を使う：日中一時支援やファミリーサポートを「親が一人で寝る・休むため」に定期予約して大丈夫です。\n3. 今すぐ27秒リセットを：上の「3秒吸って・6秒吐く」タイマーで、まずあなたの交感神経に「今は安全だよ」と教えてあげてください。'],
+    en: ['Chronic sleep loss and constant loud sounds can push any parent into sensory burnout. Using earplugs to lower volume is self-care—not lack of love—and scheduling regular respite care helps prevent exhaustion.'],
+    es: ['La falta de sueño y los ruidos constantes agotan el sistema nervioso. Usar tapones para bajar el volumen es autocuidado, y pedir respiro familiar evita el agotamiento.'],
+    pt: ['A falta de sono e barulhos constantes esgotam qualquer pai ou mãe. Usar protetores auriculares é autocuidado, e buscar apoio temporário evita a exaustão.'],
+    vi: ['Thiếu ngủ kéo dài và tiếng ồn liên tục dễ khiến cha mẹ kiệt sức thần kinh. Dùng nút bịt tai để giảm âm lượng là cách tự bảo vệ mình, và hãy nhờ người trông giúp định kỳ để nghỉ ngơi nhé.'],
+    zh: ['长期睡眠不足和持续的哭闹声会让父母的神经陷入极度透支。戴上耳塞降低音量并不是不爱孩子，而是保护自己；请提前预约临时托育或家人轮换，给自己留出睡眠时间。'],
+    ko: ['만성적인 수면 부족과 큰 소리가 계속되면 부모님의 신경도 한계에 다다릅니다. 귀마개로 소리를 조금 줄이는 것은 사랑 부족이 아니라 나를 지키는 지혜이며, 일시돌봄 서비스를 꼭 활용해 보세요.'],
+    tl: ['Ang kulang sa tulog at malalakas na tunog ay nakakapagod sa isip. Ang paggamit ng earplugs ay pag-aalaga sa sarili, at mahalagang magkaroon ng regular na pahinga (respite).'],
+    th: ['การนอนไม่พอและเสียงดังต่อเนื่องทำให้ระบบประสาทของคุณพ่อคุณแม่ล้าได้ง่าย การใส่ที่อุดหูเพื่อลดเสียงไม่ใช่การไม่รักลูก แต่คือการดูแลตัวเอง และควรหาคนช่วยดูแลเป็นระยะเพื่อให้คุณได้พักผ่อนค่ะ'],
+  },
+  work_leave: {
+    ja: ['職場の理解が得られず、呼び出しや通院のたびに頭を下げ続けて「もう辞めるしかない…」と追い詰められてしまう親御さんは本当に多いです🌷\n\n【上司個人の「理解」に頼らず自分を守る3つの現実策】\n1. 感情ではなく「書面」で事務的に伝える：口頭でつらさを訴えると「甘え」と誤解されやすいため、医師の意見書・診断書や受給者証のコピーなど第三者の根拠を添え、「向こう3ヶ月・月2回の半休」のように期間と時間を区切って相談しましょう。\n2. 直属の上司と戦わず「人事部・労務・産業医」へ直接相談する：現場の上司が理解を示さない場合は、法律違反を避けるために事務的に動いてくれる人事・労務窓口へ直接「両立支援制度を使いたい」と伝えるのが鉄則です。\n3. 法律で守られた制度をフル活用する：いきなり退職せず、通算93日まで分割取得できる「介護休業（給付金制度あり）」や1時間単位で取れる「介護休暇（年5日〜）」、放課後等デイサービスの送迎支援を組み合わせて、あなたのキャリアと収入を守りましょう。'],
+    en: ['Juggling work calls, clinic visits, and school struggles is exhausting. Before resigning immediately, check family care leave, flexible hours, and after-school support programs to protect your income and connection.'],
+    es: ['Equilibrar el trabajo y las citas del niño es agotador. Antes de renunciar, consulta permisos familiares, horarios flexibles y centros de apoyo vespertino.'],
+    pt: ['Conciliar trabalho e consultas do filho é exaustivo. Antes de pedir demissão, verifique licenças familiares, horários flexíveis e apoio no contraturno.'],
+    vi: ['Vừa đi làm vừa lo đưa đón, khám bệnh cho con rất áp lực. Trước khi quyết định nghỉ việc, hãy tìm hiểu chế độ nghỉ chăm sóc gia đình, làm việc linh hoạt và dịch vụ hỗ trợ sau giờ học nhé.'],
+    zh: ['兼顾工作与孩子的就医、学校突发状况非常煎熬。在决定辞职前，不妨先了解家庭照护假、弹性工时以及课后托管支持，尽量保住经济来源与社会连接。'],
+    ko: ['직장 일과 아이의 병원・학교 호출을 병행하는 건 정말 힘듭니다. 바로 퇴사를 결정하기 전에 가족돌봄휴가・단축근무 제도와 방과후 돌봄 지원을 먼저 확인해 보세요.'],
+    tl: ['Mahirap pagsabayin ang trabaho at pag-aalaga sa anak. Bago mag-resign agad, alamin ang family care leave, flexible hours, at after-school support.'],
+    th: ['การต้องทำงานควบคู่ไปกับการดูแลลูกและไปโรงพยาบาลเป็นเรื่องที่หนักมาก ก่อนตัดสินใจลาออก ลองตรวจสอบสิทธิ์ลางานดูแลครอบครัว เวลาทำงานยืดหยุ่น และบริการดูแลหลังเลิกเรียนดูก่อนนะคะ'],
+  },
   diagnosis_shock: {
-    ja: ['検査や診断の話を聞いてショックを受けたり、戸惑ったりするのは親としてとても自然なことです🌷\\n\\n【今すぐ答えを出さなくて大丈夫です】\\n1. 診断名は『お子さんにレッテルを貼るもの』ではなく、『お子さんが生きやすくなるための取扱説明書や支援を受けやすくするパスポート』にすぎません。\\n2. 今すぐすべてを受け入れようと頑張らなくて大丈夫です。気持ちの整理には時間がかかって当たり前です。\\n3. 落ち着いたら、今日できる小さな遊びや声かけを1つだけ試してみるだけで十分ですよ。'],
-    en: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
-    es: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
-    pt: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
-    vi: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
-    zh: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
-    ko: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
-    tl: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
-    th: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+    ja: ['検査や診断の話を聞いてショックを受けたり、涙が出たりするのは親としてとても自然なことです🌷 あなたの愛情不足や育て方のせいでは決してありません。\n\n【心が追いつかない時の3つの現実策】\n1. 今すぐ「受け入れよう」と頑張らなくて大丈夫：最初はショックを受けて当たり前です。1ヶ月は将来の結論を出さず、泣きたい日は泣いて心を休ませてください。\n2. 気持ちと「サポートの権利」を切り離す：心がまだ整理できていなくても、受給者証や療育・医療費助成などの手続きだけは『親が一人で抱え込まずプロの助けを安く借りるためのチケット』として事務的に先に受け取っておくと、あとで圧倒的に楽になります。\n3. 周囲への打ち明けは「味方だけ」に絞る：無理に親戚やママ友に話して傷つく必要はありません。園や学校には診断名ではなく『大きな音が苦手なのでイヤーマフを使わせてください』のように具体的な配慮だけ伝えれば十分協力してもらえます。'],
+    en: ['Feeling shocked or grief after an evaluation is completely natural—it is never your fault. You do not have to accept everything today; separate your emotions from practical support and claim services early while sharing only with trusted allies.'],
+    es: ['Sentir impacto o tristeza tras una evaluación es completamente natural y nunca es tu culpa. No tienes que aceptarlo todo hoy: tramita los apoyos prácticos por separado y comparte solo con personas de confianza.'],
+    pt: ['Sentir choque ou tristeza após uma avaliação é totalmente natural e nunca é culpa sua. Não precisa aceitar tudo hoje: garanta os direitos de apoio prático e compartilhe apenas com pessoas de confiança.'],
+    vi: ['Cảm thấy sốc hay buồn bã sau buổi đánh giá là điều hoàn toàn tự nhiên và không phải lỗi của bạn. Hãy tách cảm xúc khỏi quyền lợi hỗ trợ thực tế để nhận trợ giúp sớm và chỉ chia sẻ với người thực sự tin cậy.'],
+    zh: ['听到评估或诊断结果后感到震惊和难过是非常自然的反应，绝不是你的错。不必强迫自己今天就完全接受，先把情绪与实际的康复补贴、托育支持分开办理，只向真正信任的人倾诉即可。'],
+    ko: ['검사나 진단 이야기를 듣고 충격을 받거나 눈물이 나는 건 부모로서 너무나 자연스러운 반응이며 절대 부모님 탓이 아닙니다. 지금 당장 다 받아들이려 애쓰지 마시고, 마음의 정리와 별개로 바우처·지원 제도는 먼저 챙겨두세요.'],
+    tl: ['Natural lang na mabigla o malungkot pagkatapos ng evaluation—hindi mo ito kasalanan. Hindi mo kailangang tanggapin ang lahat ngayon; kunin muna ang mga praktikal na suporta at magbahagi lang sa mga pinagkakatiwalaan.'],
+    th: ['การรู้สึกตกใจหรือเสียใจหลังฟังผลประเมินเป็นเรื่องธรรมชาติมากและไม่ใช่ความผิดของคุณ ไม่ต้องฝืนยอมรับทั้งหมดในวันนี้ แยกความรู้สึกออกจากสิทธิ์การช่วยเหลือที่ควรได้รับไว้ก่อน และเล่าให้เฉพาะคนที่ไว้ใจฟังก็พอค่ะ'],
   },
   no_time: {
     ja: [
@@ -341,9 +393,9 @@ export function getOfflineCounselorReply(
   }
   const list = REPLIES[topic]?.[lang] || REPLIES.general[lang] || REPLIES.general.en;
   const main = list[turnCount % list.length];
-  const stories = MAMA_STORIES[topic]?.[lang] || MAMA_STORIES[topic]?.ja || MAMA_STORIES.general?.[lang] || MAMA_STORIES.general?.ja || [];
+  const stories = MAMA_STORIES[topic]?.[lang] || (lang === "ja" ? MAMA_STORIES.general?.ja : MAMA_STORIES.general?.[lang]) || [];
   const story = stories.length > 0 ? '\n\n' + stories[turnCount % stories.length] : '';
-  if (topic === 'support' || topic === 'hitting' || turnCount === 1) {
+  if (topic === 'support' || topic === 'hitting' || topic === 'parent_limit' || topic === 'dv_safety' || topic === 'paperwork' || topic === 'work_leave' || turnCount === 1) {
     return `${main}${story}\n\n${REGION_SUPPORT_INFO[region]}`;
   }
   return `${main}${story}`;
