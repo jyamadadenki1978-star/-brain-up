@@ -24,7 +24,7 @@ const MAMA_UI: Record<LangCode, {
   sceneHeading: string;
 }> = {
   ja: {
-    tabChat: '💬 親身なAI相談・地域ナビ',
+    tabChat: '💬 お悩み相談・地域ナビ',
     tabAdvice: '🗣️ 魔法の声かけ変換',
     cheerTitle: '🌸 今日のママ・パパへの言葉',
     cheers: [
@@ -33,9 +33,9 @@ const MAMA_UI: Record<LangCode, {
       'うまくいかない日は、深呼吸して温かい飲み物を一口飲んでくださいね。',
       'お子さんの一番の味方はあなたです。一人で抱え込まず、ここでいつでも吐き出してください。',
     ],
-    calmTitle: '🌿 心がザワザワする時の30秒リセット',
+    calmTitle: '🌿 心がザワザワする時の27秒リセット',
     calmDesc: 'イライラや不安で苦しい時は、まず親御さん自身が深呼吸して心を落ち着けましょう。',
-    calmBtn: '4秒吸って・6秒吐く（ガイド開始）',
+    calmBtn: '3秒吸って・6秒吐く（×3回）（ガイド開始）',
     calmActive: 'ゆっくり鼻から吸って… 口からふぅ〜っと長く吐きましょう…',
     sceneHeading: '🗣️ 困った時の「魔法の声かけ変換」',
   },
