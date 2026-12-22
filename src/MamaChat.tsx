@@ -339,7 +339,7 @@ Area / 地域: ${localCity || region}
       { id: `a-${Date.now() + 1}`, sender: 'ai', text: baseReply + cityNote },
     ]);
     setInputText('');
-    setTimeout(() => { if (chatScrollRef.current) { chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight; chatScrollRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 80);
+    setTimeout(() => { if (chatScrollRef.current) { chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight; const last = chatScrollRef.current.lastElementChild; if (last) last.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 120);
   };
 
   const toggleEmpathy = (id: string) => {
@@ -512,7 +512,7 @@ Area / 地域: ${localCity || region}
         </div>
       </div>
 
-      <div className="chat-window">
+      <div ref={chatScrollRef} className="chat-window">
         {messages.map((m) => (
           <div key={m.id} className={m.sender === 'mama' ? 'chat-bubble mama-bubble' : 'chat-bubble ai-bubble'}>
             <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div>

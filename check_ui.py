@@ -12,6 +12,11 @@ for path in glob.glob('src/*.tsx') + glob.glob('src/*.ts'):
     if '>🔧 Edit<' in txt or '📅 Daily Stamps' in txt:
         errors.append(f'ERROR: Untranslated English label found in {path}')
 
+
+mc_txt = open('src/MamaChat.tsx', encoding='utf-8').read()
+if 'ref={chatScrollRef} className="chat-window"' not in mc_txt:
+    errors.append('ERROR: chat-window is missing chatScrollRef in MamaChat.tsx!')
+
 if errors:
     for e in errors:
         print(e)
