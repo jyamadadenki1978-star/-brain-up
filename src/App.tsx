@@ -312,6 +312,34 @@ export function App() {
     }
   };
 
+  const replayMemorySequence = () => {
+    if (sequence.length === 0) return;
+    playTone('tap', effectiveMuted);
+    setUserInput([]);
+    setPhase('showing');
+    if (gameMode === 'digits') {
+      const showMs = Math.max(1400, sequence.length * 750);
+      setTimeout(() => setPhase('input'), showMs);
+    } else {
+      let step = 0;
+      const playStep = () => {
+        if (step >= sequence.length) {
+          setLitCell(null);
+          setPhase('input');
+          return;
+        }
+        setLitCell(sequence[step]);
+        playTone('tap', effectiveMuted);
+        setTimeout(() => {
+          setLitCell(null);
+          step++;
+          setTimeout(playStep, 260);
+        }, 550);
+      };
+      setTimeout(playStep, 300);
+    }
+  };
+
   const handleMemoryBackspace = () => {
     if (phase !== 'input' || userInput.length === 0) return;
     playTone('tap', effectiveMuted);
@@ -737,7 +765,7 @@ export function App() {
                   <div className="center-box">
                     <div className="kid-guide-badge watch">👀 {lang === 'ja' ? 'すうじを おぼえてね！' : 'Remember the numbers!'}</div>
                     <div className="flash-board pop-in">
-                      {sequence.map((num, idx) => <span key={idx} className={`flash-ball ${NUM_COLORS[(num - 1) % 9]}`}>{num}</span>)}
+                      {sequence.map((num, idx) => <span key={idx} className={`flash-ball ${digitLevel >= 3 ? 'c-blue' : NUM_COLORS[(num - 1) % 9]}`}>{num}</span>)}
                     </div>
                   </div>
                 )}
@@ -760,17 +788,26 @@ export function App() {
                       {Array.from({ length: sequence.length }).map((_, i) => <span key={i} className={userInput[i] ? 'slot filled pop-in' : 'slot'}>{userInput[i] ?? '？'}</span>)}
                     </div>
                     <div className="numpad">
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, idx) => <button key={n} className={`candy-btn ${NUM_COLORS[idx]}`} onClick={() => handleMemorySelect(n)}>{n}</button>)}
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, idx) => <button key={n} className={`candy-btn ${digitLevel >= 3 ? 'c-blue' : NUM_COLORS[idx]}`} onClick={() => handleMemorySelect(n)}>{n}</button>)}
                     </div>
-                    {userInput.length > 0 && (
+                    <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginTop: 10 }}>
                       <button
                         type="button"
-                        onClick={handleMemoryBackspace}
-                        style={{ marginTop: 10, padding: '8px 18px', borderRadius: 999, border: '2px solid #94a3b8', background: '#f8fafc', color: '#334155', fontWeight: 700, fontSize: 15, cursor: 'pointer' }}
+                        onClick={replayMemorySequence}
+                        style={{ padding: '8px 16px', borderRadius: 999, border: '2px solid #38bdf8', background: '#e0f2fe', color: '#0369a1', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}
                       >
-                        ⌫ {lang === 'ja' ? '1つ けす（なおす）' : 'Backspace'}
+                        🔁 {lang === 'ja' ? 'もう1かい みる' : 'Watch Again'}
                       </button>
-                    )}
+                      {userInput.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleMemoryBackspace}
+                          style={{ padding: '8px 16px', borderRadius: 999, border: '2px solid #94a3b8', background: '#f8fafc', color: '#334155', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}
+                        >
+                          ⌫ {lang === 'ja' ? '1つ けす' : 'Backspace'}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
 
