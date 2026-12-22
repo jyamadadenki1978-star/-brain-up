@@ -1022,14 +1022,6 @@ export function App() {
             onJumpToGame={(mode) => { switchGameMode(mode); setActiveTab('game'); }}
           />
         )}
-        <SafetyAndUniversalHub
-          lang={lang}
-          settings={uSettings}
-          onChangeSettings={(next) => {
-            setUSettings(next);
-            localStorage.setItem('hk_usettings', JSON.stringify(next));
-          }}
-        />
 
         {activeTab === 'mama' && (
           <StatsTab
