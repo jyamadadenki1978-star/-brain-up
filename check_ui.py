@@ -17,6 +17,10 @@ mc_txt = open('src/MamaChat.tsx', encoding='utf-8').read()
 if 'ref={chatScrollRef} className="chat-window"' not in mc_txt:
     errors.append('ERROR: chat-window is missing chatScrollRef in MamaChat.tsx!')
 
+
+if app.count('<AngerAndSocialDojo') != 2:
+    errors.append(f'ERROR: Expected 2 AngerAndSocialDojo instances in App.tsx, found {app.count("<AngerAndSocialDojo")}')
+
 if errors:
     for e in errors:
         print(e)

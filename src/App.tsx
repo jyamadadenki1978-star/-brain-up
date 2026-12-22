@@ -677,6 +677,16 @@ export function App() {
               <MedicalTrainGame lang={lang} muted={effectiveMuted} onSuccess={() => { recordActivity(); damageBoss(); setStars((s) => s + 1); }} />
             )}
 
+            {gameMode === 'social' && (
+              <AngerAndSocialDojo
+                initialTab="social"
+                lang={lang}
+                muted={effectiveMuted}
+                noTextMode={uSettings.noTextMode}
+                onAddStars={(n) => { recordActivity(); damageBoss(); setStars((s) => s + n); }}
+              />
+            )}
+
             {gameMode === 'logic' && (
               <LogicTidyGame
                 lang={lang}

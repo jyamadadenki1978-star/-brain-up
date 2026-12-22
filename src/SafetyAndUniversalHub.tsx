@@ -130,7 +130,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
         </div>
         <button
           onClick={() => {
-            const url = 'https://jyamadadenki1978-star.github.io/-brain-up/';
+            const url = (typeof window !== 'undefined' ? window.location.href : '');
             const text = '【完全無料・広告なし・9言語対応】子どものイライラ爆発クールダウン＆ことば・子育て支援アプリ「HugKids（ハグキッズ）」すごく助かるよ！';
             if (navigator.share) {
               navigator.share({ title: 'HugKids', text, url }).catch(() => {});
@@ -257,7 +257,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
               当事者経験をもとに、完全無料・広告なし・個人データの外部送信ゼロ（端末内保存のみ）で運営しています。
             </div>
             <a
-              href="https://jyamadadenki1978-star.github.io/-brain-up/"
+              href={typeof window !== 'undefined' ? window.location.href : ''}
               target="_blank"
               rel="noopener noreferrer"
               style={{ display: 'inline-block', padding: '8px 16px', borderRadius: 10, background: '#db2777', color: '#fff', fontWeight: 900, fontSize: 12, textDecoration: 'none' }}
