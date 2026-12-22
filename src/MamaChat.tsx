@@ -35,6 +35,7 @@ const QUICK_WORRIES: Record<LangCode, { topic: Topic; q: string }[]> = {
     { topic: 'isolation', q: '👀 外出先での視線や周囲の無理解・孤立がつらい' },
     { topic: 'sensory_burnout', q: '😴 眠れない・大きな声や音に神経が限界' },
     { topic: 'diagnosis_shock', q: '🩺 検査や診断の話を聞いてショックを受けている' },
+    { topic: 'gifted_2e', q: '🌟 知的好奇心が高いのに学校や友達と合わない（ギフテッド・2E）' },
   ],
   en: [
     { topic: 'panic', q: 'How to handle intense meltdowns?' },
@@ -46,6 +47,7 @@ const QUICK_WORRIES: Record<LangCode, { topic: Topic; q: string }[]> = {
     { topic: 'isolation', q: '👀 Public stares & feeling isolated alone' },
     { topic: 'sensory_burnout', q: '😴 Sleep deprivation & sensory overload' },
     { topic: 'diagnosis_shock', q: '🩺 Feeling shocked after an evaluation' },
+    { topic: 'gifted_2e', q: '🌟 High curiosity but struggling in school (Gifted / 2E)' },
   ],
   es: [
     { topic: 'panic', q: '¿Cómo manejar las crisis o rabietas intensas?' },
@@ -311,6 +313,7 @@ export const MamaChat: React.FC<MamaChatProps> = ({ lang }) => {
   const [localCity, setLocalCity] = useState<string>(() => localStorage.getItem('br_local_city') || '');
   const [showCard, setShowCard] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [aiPromptCopied, setAiPromptCopied] = useState(false);
 
   const [messages, setMessages] = useState<ChatMsg[]>([
     { id: 'init', sender: 'ai', text: WELCOME_MSG[lang] },
@@ -369,6 +372,18 @@ Area / 地域: ${localCity || region}
     navigator.clipboard?.writeText(memoText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const copyAiPrompt = () => {
+    const lastUserMsg = [...messages].reverse().find((m) => m.sender === 'mama')?.text || '';
+    const worry = inputText.trim() || lastUserMsg || (lang === 'ja' ? '子どもの発達特性や日々の関わり方について悩んでいます' : 'I need practical parenting support for my neurodivergent child');
+    const area = localCity.trim() || region;
+    const promptText = lang === 'ja'
+      ? `あなたは発達特性（ASD/ADHD/DCD等）のある子どもと保護者に寄り添う経験豊富な児童精神科医・相談支援専門員です。親御さんを絶対に責めず、温かい言葉で以下の相談に答えてください。\n\n【居住地域】${area}\n【今の悩み】${worry}\n\n以下の4点を分かりやすく教えてください：\n1. まず親御さんの気持ちへの共感と安心メッセージ\n2. 脳や発達の仕組みから見た理由（なぜ起きるのか）\n3. 明日から無理なく試せる3つの現実的な解決策・公的制度の活用法\n4. 園・学校・職場・家族にそのまま送れる丁寧な連絡文テンプレート`
+      : `You are a compassionate developmental pediatrician and family care specialist supporting parents of neurodivergent children (ASD/ADHD/DCD). Never blame the parent. Respond warmly to:\n\n[Area] ${area}\n[Worry] ${worry}\n\nPlease provide:\n1. Warm validation and reassurance\n2. Brain/developmental explanation\n3. 3 practical steps & local public support ideas\n4. A polite message template to share with school, workplace, or family.`;
+    navigator.clipboard?.writeText(promptText);
+    setAiPromptCopied(true);
+    setTimeout(() => setAiPromptCopied(false), 3500);
   };
 
   const sendMessage = (question: string, presetTopic?: Topic) => {
@@ -620,23 +635,42 @@ Area / 地域: ${localCity || region}
             background: '#ffffff',
           }}
         />
-        <button
-          type="submit"
-          style={{
-            alignSelf: 'flex-end',
-            padding: '10px 22px',
-            borderRadius: 999,
-            border: 'none',
-            background: '#ec4899',
-            color: '#ffffff',
-            fontWeight: 800,
-            fontSize: 15,
-            cursor: 'pointer',
-            boxShadow: '0 3px 8px rgba(236, 72, 153, 0.25)',
-          }}
-        >
-          💬 {t.sendLabel}
-        </button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8, alignItems: 'center' }}>
+          <button
+            type="button"
+            onClick={copyAiPrompt}
+            style={{
+              padding: '9px 14px',
+              borderRadius: 999,
+              border: '1.5px solid #8b5cf6',
+              background: '#f5f3ff',
+              color: '#5b21b6',
+              fontWeight: 800,
+              fontSize: 13,
+              cursor: 'pointer',
+            }}
+          >
+            {aiPromptCopied
+              ? (lang === 'ja' ? '✅ コピー完了！Gemini等のAIに貼って使えます' : '✅ Copied! Paste into Gemini/AI')
+              : (lang === 'ja' ? '✨ 無料AIに詳しく聞く用メモをコピー' : '✨ Copy Prompt for Free AI')}
+          </button>
+          <button
+            type="submit"
+            style={{
+              padding: '10px 22px',
+              borderRadius: 999,
+              border: 'none',
+              background: '#ec4899',
+              color: '#ffffff',
+              fontWeight: 800,
+              fontSize: 15,
+              cursor: 'pointer',
+              boxShadow: '0 3px 8px rgba(236, 72, 153, 0.25)',
+            }}
+          >
+            💬 {t.sendLabel}
+          </button>
+        </div>
       </form>
 
       <div className="empathy-board">

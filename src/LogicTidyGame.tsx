@@ -47,12 +47,13 @@ const TIDY_ITEMS: {
   { emoji: '☂️', name: { ja: 'かさ', en: 'Umbrella', es: 'Paraguas', pt: 'Guarda-chuva', vi: 'Ô dù', zh: '雨伞', ko: '우산', tl: 'Payong', th: 'ร่ม' }, box: 'daily' },
 ];
 
-const LEVEL_LABELS: Record<1 | 2 | 3 | 4 | 5, Record<LangCode, string>> = {
+const LEVEL_LABELS: Record<1 | 2 | 3 | 4 | 5 | 6, Record<LangCode, string>> = {
   1: { ja: 'Lv.1 生活・体', en: 'Lv.1 Basics', es: 'Nv.1 Básico', pt: 'Nv.1 Básico', vi: 'Cấp 1 Cơ bản', zh: 'Lv.1 生活基础', ko: 'Lv.1 생활기초', tl: 'Lv.1 Batayan', th: 'Lv.1 พื้นฐาน' },
   2: { ja: 'Lv.2 毎日の動き', en: 'Lv.2 Actions', es: 'Nv.2 Acciones', pt: 'Nv.2 Ações', vi: 'Cấp 2 Hành động', zh: 'Lv.2 每日动作', ko: 'Lv.2 매일동작', tl: 'Lv.2 Kilos', th: 'Lv.2 การกระทำ' },
   3: { ja: 'Lv.3 気持ち・SOS', en: 'Lv.3 Feelings', es: 'Nv.3 Emociones', pt: 'Nv.3 Emoções', vi: 'Cấp 3 Cảm xúc', zh: 'Lv.3 心情表达', ko: 'Lv.3 감정표현', tl: 'Lv.3 Damdamin', th: 'Lv.3 ความรู้สึก' },
   4: { ja: 'Lv.4 社会・時間', en: 'Lv.4 Social/Time', es: 'Nv.4 Social', pt: 'Nv.4 Social', vi: 'Cấp 4 Giao tiếp', zh: 'Lv.4 社交时间', ko: 'Lv.4 사회시간', tl: 'Lv.4 Pakikipagkapwa', th: 'Lv.4 สังคมเวลา' },
   5: { ja: 'Lv.5 意味の推理', en: 'Lv.5 Thinking', es: 'Nv.5 Lógica', pt: 'Nv.5 Lógica', vi: 'Cấp 5 Tư duy', zh: 'Lv.5 逻辑推理', ko: 'Lv.5 의미추리', tl: 'Lv.5 Pag-iisip', th: 'Lv.5 การคิดวิเคราะห์' },
+  6: { ja: '👑Lv.6 探究博士', en: '👑Lv.6 Explorer', es: '👑Nv.6 Explorador', pt: '👑Nv.6 Explorador', vi: '👑Cấp 6 Khám phá', zh: '👑Lv.6 探究博士', ko: '👑Lv.6 탐구박사', tl: '👑Lv.6 Eksperto', th: '👑Lv.6 นักสำรวจ' },
 };
 
 
@@ -147,7 +148,7 @@ const SHIRITORI_CHAINS: Record<LangCode, { prevEmoji: string; prevWord: string; 
 
 export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuccess }) => {
   const [mode, setMode] = useState<'vocab' | 'shiritori' | 'tidy' | 'care'>('vocab');
-  const [level, setLevel] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [level, setLevel] = useState<1 | 2 | 3 | 4 | 5 | 6>(1);
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [streakUp, setStreakUp] = useState(0);
   const [streakDown, setStreakDown] = useState(0);
@@ -215,8 +216,8 @@ export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuc
       onSuccess();
       const nextUp = streakUp + 1;
       setStreakDown(0);
-      if (nextUp >= 3 && level < 5) {
-        const nextLv = (level + 1) as 1 | 2 | 3 | 4 | 5;
+      if (nextUp >= 3 && level < 6) {
+        const nextLv = (level + 1) as 1 | 2 | 3 | 4 | 5 | 6;
         setStreakUp(0);
         setLevelNotice(lang === 'ja' ? `🎉 3れんぞく せいかい！ Lv.${nextLv} へ ステップアップ！` : `🎉 3 in a row! Level up to Lv.${nextLv}!`);
         setTimeout(() => { setLevel(nextLv); setLevelNotice(null); }, 1800);
@@ -228,7 +229,7 @@ export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuc
       setStreakUp(0);
       const nextDown = streakDown + 1;
       if (nextDown >= 2 && level > 1) {
-        const prevLv = (level - 1) as 1 | 2 | 3 | 4 | 5;
+        const prevLv = (level - 1) as 1 | 2 | 3 | 4 | 5 | 6;
         setStreakDown(0);
         setLevelNotice(lang === 'ja' ? `🌱 ゆっくり いこう！ Lv.${prevLv} で れんしゅうしよう` : `🌱 Let's practice at Lv.${prevLv}!`);
         setTimeout(() => { setLevel(prevLv); setLevelNotice(null); }, 1800);
@@ -323,7 +324,7 @@ export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuc
           </div>
 
           <div style={{ display: 'flex', gap: '4px', marginBottom: '10px', overflowX: 'auto' }}>
-            {([1, 2, 3, 4, 5] as const).map((lv) => (
+            {([1, 2, 3, 4, 5, 6] as const).map((lv) => (
               <button
                 key={lv}
                 onClick={() => { setLevel(lv); setSelectedChoice(null); setIsCorrect(null); setStreakUp(0); setStreakDown(0); }}

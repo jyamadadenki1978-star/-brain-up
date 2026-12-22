@@ -22,6 +22,7 @@ export type Topic =
   | 'isolation'
   | 'sensory_burnout'
   | 'work_leave'
+  | 'gifted_2e'
   | 'panic'
   | 'support'
   | 'general';
@@ -38,6 +39,7 @@ export function detectTopic(text: string, _lastTopic: Topic): Topic {
   if (/視線|冷たい目|外出|スーパー|買い物|世間体|孤立|孤独|誰にも言えない|理解され/.test(s)) return 'isolation';
   if (/眠れない|睡眠不足|夜泣き|夜驚|うるさい|叫び声|耳が痛い|音がつらい|頭が割れ|バーンアウト/.test(s)) return 'sensory_burnout';
   if (/退職|辞め|仕事と両立|働けない|遅刻|早退|呼び出し|欠勤|職場|上司|会社.*理解|理解.*会社|理解.*職場/.test(s)) return 'work_leave';
+  if (/ギフテッド|2e|浮きこぼれ|退屈|知的好奇心|過度激動|oe|大人び|頭が良|賢すぎ|レベルが合わない|物足り/.test(s)) return 'gifted_2e';
   if (/時間がない|じかんがない|しつけ|余裕がない|よゆうがない|忙しい|いそがしい|ワンオペ|手一杯|仕事|家事|無理|no time|busy|overwhelmed/.test(s)) return 'no_time';
   if (/叩|たた|手が出|噛|かむ|押す|トラブル|相手の親|謝|肩身|けんか|喧嘩|hit|bite|push|hurt/.test(s)) return 'hitting';
   if (/支援|相談|窓口|病院|療育|センター|support|center|clinic|ayuda|apoyo|hỗ trợ|支持|지원|tulong|ช่วยเหลือ/.test(s)) return 'support';
@@ -133,7 +135,7 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     th: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
   },
   family_gap: {
-    ja: ['一番身近なご家族に理解されず、「甘やかしすぎ」と責められるのは本当に孤独でつらいですよね🌷\n\n【一人で戦わないための工夫】\n1. ご家族を自分の言葉だけで無理に説得しようとしなくて大丈夫です（身近な人ほど感情的になりやすいためです）。\n2. 先生や保健師・医師など『第三者の言葉』を借りて、「専門の先生から、今はこういう声かけが脳の発達に良いと言われたの」と伝えると受け入れられやすくなります。\n3. まずはあなた一人でもお子さんの一番の味方でいられれば、それだけでお子さんの心はしっかり守られています。'],
+    ja: ['一番身近なご家族に理解されず、「甘やかしすぎ」と責められるのは本当に孤独でつらいですよね🌷\n\n【一人で戦わないための工夫】\n1. ご家族を自分の言葉だけで無理に説得しようとしなくて大丈夫です（身近な人ほど感情的になりやすいためです）。\n2. 先生や保健師・医師など『第三者の言葉』を借りて、「専門の先生から、今はこういう声かけが脳の発達に良いと言われたの」と伝えると受け入れられやすくなります。\n3. まずはあなた一人でもお子さんの一番の味方でいられれば、それだけでお子さんの心はしっかり守られています。\n\n📝【そのまま送れる家族への共有メモ例】\n「今日、専門の先生（保健師さん）から『この子の脳は刺激を受け取りやすくて疲れやすいから、今は強く叱るより短い言葉で褒める方が伸びる時期』とアドバイスをもらったよ。いつも見守ってくれてありがとう。家でもこのやり方を試してみるね！」'],
     en: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
     es: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
     pt: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
@@ -225,6 +227,17 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     tl: ['Nangyayari ang pananakit kapag mas mabilis ang bugso ng damdamin kaysa sa salita. Humingi ng gabay sa guro sa oras ng transition.'],
     th: ['การเผลอตีเกิดจากแรงกระตุ้นทางอารมณ์ที่เร็วกว่าคำพูด ลองขอให้คุณครูช่วยดูแลใกล้ชิดช่วงเปลี่ยนกิจกรรมนะคะ'],
   },
+  gifted_2e: {
+    ja: ['知的好奇心や理解力がとても高い一方で、集団のペースや感情のコントロールにギャップがあり、「どこに相談しても贅沢な悩みと言われそうで孤独…」と感じておられるのですね🌷 それは『ギフテッド／2E（高い知性と発達特性の併存）』のお子さんによく見られる大切なサインです。\n\n【脳の仕組みと3つの現実的なサポート策】\n1. 「過度激動（OE）」を知っておく：知性が高いお子さんは、感情・想像力・感覚のアンテナも人一倍敏感で、退屈や不公平さに対して強いストレス反応が出やすい特徴があります。\n2. 家では「好きな探究」の天井を外す：学校の枠に合わせ続けると心が枯れてしまうため、家では宇宙・科学・プログラミング・図鑑など、お子さんが夢中になれる深いテーマを思いきり探究させてあげてください（アプリの『ことば博士 Lv.6』もぜひ活用してください）。\n3. 先生には「できる子」ではなく「退屈と感覚の配慮」を伝える：授業が退屈で荒れてしまう時は、先生に発展課題や読書・自由帳などの逃げ道を作ってもらうと落ち着きやすくなります。\n\n📝【そのまま使える先生への相談文例】\n「いつもありがとうございます。家庭では宇宙や科学などの深い調べ学習に強い関心を示す一方で、待ち時間や反復練習になると集中が切れやすい様子があります。もし課題を早く終えた際、静かに図鑑を読んだり自由帳に考えをまとめたりする時間を認めていただけると、本人も安心して授業に参加できそうです。ご相談させてください。」'],
+    en: ['High curiosity paired with emotional intensity or school boredom is common in gifted / 2E children. Give them deep intellectual challenges at home and ask teachers for enrichment or quiet reading options when work finishes early.'],
+    es: ['Una gran curiosidad junto con intensidad emocional o aburrimiento escolar es común en niños superdotados / 2E. Ofrécele retos profundos en casa y pide actividades de ampliación en la escuela.'],
+    pt: ['Alta curiosidade junto com intensidade emocional ou tédio escolar é comum em crianças superdotadas / 2E. Ofereça desafios profundos em casa e peça atividades extras na escola.'],
+    vi: ['Trí tò mò cao đi kèm nhạy cảm cảm xúc hoặc chán nản ở trường rất thường gặp ở trẻ năng khiếu / 2E. Hãy cho con khám phá chủ đề sâu ở nhà và trao đổi với giáo viên về bài tập mở rộng nhé.'],
+    zh: ['高求知欲伴随情绪敏感或课堂无聊是资优/双重特殊（2E）孩子的常见特征。在家中为孩子提供深度探索的素材，并与老师沟通在提前完成作业时允许阅读或拓展思考。'],
+    ko: ['높은 지적 호기심과 함께 정서적 예민함이나 수업 지루함을 겪는 것은 영재/2E 아이들에게 흔한 모습입니다. 집에서는 깊은 탐구 주제를 열어주고, 학교에는 심화 활동이나 독서 시간을 요청해 보세요.'],
+    tl: ['Ang mataas na kuryosidad na may kasamang matinding emosyon o pagkabagot sa klase ay karaniwan sa gifted / 2E na bata. Bigyan siya ng malalim na paksa sa bahay at humingi ng enrichment sa guro.'],
+    th: ['ความอยากรู้อยากเห็นสูงควบคู่กับความอ่อนไหวทางอารมณ์หรือความเบื่อหน่ายในห้องเรียนพบได้บ่อยในเด็กกลุ่ม Gifted / 2E ลองเปิดโอกาสให้ลูกค้นคว้าเรื่องที่สนใจอย่างลึกซึ้งที่บ้าน และขอครูให้มีกิจกรรมเสริมเวลาทำงานเสร็จเร็วค่ะ'],
+  },
   panic: {
     ja: [
       'かんしゃくやパニックの嵐の中、本当によく耐えておられますね🌊\n\n【① なぜパニックが起きるのか（脳の仕組み）】\nパニック中の脳は、警報装置（扁桃体）が暴走して「火事だ！逃げろ！」と叫んでいる状態です。この状態では耳や言葉を理解する回路が一時的にシャットダウンしているため、どんな正論も届きません。\n\n【② 嵐を鎮める具体的な3つの一手】\n1. まず「安全確保」と「刺激カット」：危険な物を遠ざけ、テレビを消し、部屋の照明を少し落として感覚の刺激を減らします。\n2. 声かけは「短く・低く・1フレーズだけ」：「大丈夫、そばにいるよ」とだけ伝え、あとは静かに見守ります（アドレナリンのピークが下がるまで約20〜40秒〜数分かかります）。\n3. 落ち着いたあとのクールダウン：泣き止んだら、このアプリの「💥 イライラ爆発＆クールダウン（25回連打＋3秒吸って6秒吐く呼吸）」を一緒にやって自律神経を整えましょう。\n\n【③ 逆効果になりやすいNG対応】\n・泣き叫んでいる最中に「いい加減にしなさい！」「理由を言いなさい！」と大きな声で問い詰めること（火に油を注ぎ、パニック時間が倍増します）。',
@@ -241,7 +254,7 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
   },
   school: {
     ja: [
-      '園や学校への行き渋り、毎朝本当に胃が痛くなりますよね🌱\n\n【① なぜ集団や登園がしんどいのか（脳の仕組み）】\n集団生活は、話し声・チャイム・照明・予定変更など情報量が膨大です。感覚や共感性が高いお子さんにとっては「毎日フルマラソンを走っている」のと同じくらい脳が疲労し、朝の腹痛や固まりとしてSOSが出ます。\n\n【② 今日からできる具体的な3つの一手】\n1. 前の晩に「見通し」を共有する：朝バタバタする前（前夜）に、明日の時間割・持ち物・誰が迎えに行くかを一緒に確認して不安を減らします。\n2. スモールゴール（0時間授業作戦）：先生と事前に相談し、「門まで行って先生にタッチしたら帰ってOK」「保健室や別室で10分過ごせたら花丸」とハードルを極限まで下げます。\n3. 帰宅後30分の「質問禁止タイム」：帰ってきたら「今日どうだった？」「何したの？」と聞くのを30分お休みし、好きな遊びやゴロゴロする時間で脳を回復させます。\n\n【③ 逆効果になりやすいNG対応】\n・「みんな行ってるよ」「休むとクセになるよ」と正論で追い詰めること（安心の安全基地がなくなり、かえって長期化しやすくなります）。',
+      '園や学校への行き渋り、毎朝本当に胃が痛くなりますよね🌱\n\n【① なぜ集団や登園がしんどいのか（脳の仕組み）】\n集団生活は、話し声・チャイム・照明・予定変更など情報量が膨大です。感覚や共感性が高いお子さんにとっては「毎日フルマラソンを走っている」のと同じくらい脳が疲労し、朝の腹痛や固まりとしてSOSが出ます。\n\n【② 今日からできる具体的な3つの一手】\n1. 前の晩に「見通し」を共有する：朝バタバタする前（前夜）に、明日の時間割・持ち物・誰が迎えに行くかを一緒に確認して不安を減らします。\n2. スモールゴール（0時間授業作戦）：先生と事前に相談し、「門まで行って先生にタッチしたら帰ってOK」「保健室や別室で10分過ごせたら花丸」とハードルを極限まで下げます。\n3. 帰宅後30分の「質問禁止タイム」：帰ってきたら「今日どうだった？」「何したの？」と聞くのを30分お休みし、好きな遊びやゴロゴロする時間で脳を回復させます。\n\n【③ 逆効果になりやすいNG対応】\n・「みんな行ってるよ」「休むとクセになるよ」と正論で追い詰めること（安心の安全基地がなくなり、かえって長期化しやすくなります）。\n\n📝【そのまま使える連絡帳・先生への相談文例】\n「いつも温かく見守っていただきありがとうございます。最近、朝の登園（登校）前に緊張が強くなる様子があり、まずは『門まで行って先生にご挨拶できたら花丸』という小さな目標から始めたいと考えております。もし難しそうな時は無理せず一度連れ帰るか、別室で少し落ち着く時間をいただけると大変助かります。ご相談させてください。」',
       '行き渋りがあるときは「行かせること」よりも「親子の信頼関係（安心基地）を守ること」が一番の近道です🌷 まずは「門まで行けたら大成功」の小さな階段から一緒に登ってみましょう。',
     ],
     en: ['Group settings overwhelm sensitive brains with noise and sudden changes. Preview tomorrow schedule the night before, agree on tiny goals with teachers (like touching the gate), and avoid questioning right after school.'],
