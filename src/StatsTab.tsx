@@ -404,7 +404,7 @@ export const StatsTab: React.FC<StatsTabProps> = ({ forcedView,
         };
         return (
           <div style={{ background: '#ffffff', borderRadius: '18px', padding: '14px', marginBottom: '12px', border: '2px solid #818cf8', boxShadow: '0 3px 10px rgba(0,0,0,0.06)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <strong style={{ fontSize: '0.95rem', color: '#312e81' }}>🏆 忘却曲線 250語マスター進捗</strong>
               <span style={{ fontWeight: 900, color: '#4f46e5', fontSize: '0.95rem' }}>{totalSt.mastered} / 250語</span>
             </div>
