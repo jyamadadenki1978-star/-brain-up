@@ -16,7 +16,7 @@ import { SafetyAndUniversalHub, type UniversalSettings } from './SafetyAndUniver
 
 type Tab = 'game' | 'tasks' | 'gacha' | 'mama';
 type ExtendedGameMode = GameMode | 'logic' | 'medical' | 'social';
-type SgSignalType = 'go' | 'stop' | 'feint';
+type SgSignalType = 'go' | 'stop' | 'stop';
 type TimerSubMode = 'visual' | 'breathe';
 type QuestSubMode = 'routine' | 'quest' | 'decompose' | 'timer';
 type CardRule = 'color' | 'shape';
@@ -380,7 +380,7 @@ export function App() {
     playTone('tap', effectiveMuted);
     setAutoSwitchNotice(null);
     const lv = sgLevelRef.current;
-    const deck: SgSignalType[] = lv >= 5 ? ['go', 'go', 'go', 'stop', 'feint'] : ['go', 'go', 'go', 'stop', 'stop'];
+    const deck: SgSignalType[] = lv >= 5 ? ['go', 'go', 'go', 'stop', 'stop'] : ['go', 'go', 'go', 'stop', 'stop'];
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -404,10 +404,10 @@ export function App() {
       setSgSignal(sig);
       setSgPhase('signal');
       signalStartRef.current = Date.now();
-      playTone('flash', muted, sig === 'go' ? 5 : sig === 'feint' ? 2 : 0);
+      playTone('flash', muted, sig === 'go' ? 5 : sig === 'stop' ? 2 : 0);
       const limitMs = Math.max(750, 1750 - lv * 100);
       sgTimerRef.current = window.setTimeout(() => {
-        if (sig === 'stop' || sig === 'feint') handleSgSuccess(roundNum, null);
+        if (sig === 'stop') handleSgSuccess(roundNum, null);
         else handleSgMiss(roundNum, '⏰ !');
       }, limitMs);
     }, waitMs);
@@ -808,7 +808,7 @@ export function App() {
                     <div className="sg-rules">
                       <div className="rule-badge go-rule">🔵 GO = Tap!</div>
                       <div className="rule-badge stop-rule">🛑 {lang === 'ja' ? 'あか（STOP）＝ おさないで がまん！' : 'STOP = Hold!'}</div>
-                      {sgLevel >= 5 && <div className="rule-badge feint-rule">🟡 {lang === 'ja' ? 'きいろ（フェイント）＝ ひっかけ！おさないで がまん！' : 'FEINT = Hold!'}</div>}
+                      {sgLevel >= 5 && <div className="rule-badge feint-rule">🔴 {lang === 'ja' ? 'あか（STOP）＝ おさないで がまん！' : 'STOP = Hold!'}</div>}
                     </div>
                     <button className="bouncy-btn btn-pink" onClick={startStopGoGame}>{t.startBtn}</button>
                   </>
@@ -818,10 +818,10 @@ export function App() {
                   <>
                     <p className="sg-feedback">{sgFeedback}</p>
                     <button
-                      className={sgPhase === 'waiting' ? 'sg-pad sg-wait' : sgSignal === 'go' ? 'sg-pad sg-go pop-in' : sgSignal === 'feint' ? 'sg-pad sg-feint pop-in' : 'sg-pad sg-stop pop-in'}
+                      className={sgPhase === 'waiting' ? 'sg-pad sg-wait' : sgSignal === 'go' ? 'sg-pad sg-go pop-in' : sgSignal === 'stop' ? 'sg-pad sg-feint pop-in' : 'sg-pad sg-stop pop-in'}
                       onClick={handleSgTap}
                     >
-                      {sgPhase === 'waiting' ? <span>⏳ ...</span> : sgSignal === 'go' ? <span>🔵 GO!</span> : sgSignal === 'feint' ? <span>🟡 !</span> : <span>🛑 STOP!</span>}
+                      {sgPhase === 'waiting' ? <span>⏳ ...</span> : sgSignal === 'go' ? <span>🔵 GO!</span> : sgSignal === 'stop' ? <span>🟡 !</span> : <span>🛑 STOP!</span>}
                     </button>
                   </>
                 )}
