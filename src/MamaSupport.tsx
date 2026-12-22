@@ -200,11 +200,102 @@ const SCENE_TIPS = [
   },
 ];
 
+function Reset27TimerCard({ title, desc, startLabel, activeLabel }: { title: string; desc: string; startLabel: string; activeLabel: string }) {
+  const [running, setRunning] = React.useState(false);
+  const [tick, setTick] = React.useState(0); // 0..26 (9秒×3回=27秒)
+  const [done, setDone] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => {
+      setTick((prev) => {
+        if (prev + 1 >= 27) {
+          setRunning(false);
+          setDone(true);
+          return 0;
+        }
+        return prev + 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  const secInCycle = tick % 9; // 0..2:吸う(3秒), 3..8:吐く(6秒)
+  const isIn = secInCycle < 3;
+  const remain = isIn ? (3 - secInCycle) : (6 - (secInCycle - 3));
+  const round = Math.floor(tick / 9) + 1;
+
+  return (
+    <div style={{
+      padding: '14px 14px',
+      borderRadius: 16,
+      background: 'linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%)',
+      border: '3px solid #0d9488',
+      boxShadow: '0 4px 12px rgba(13, 148, 136, 0.18)',
+      marginBottom: 14,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+        <span style={{ fontWeight: 900, color: '#115e59', fontSize: 15 }}>{title}</span>
+        <span style={{ background: '#0d9488', color: '#fff', fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 999 }}>
+          1:2 呼吸法
+        </span>
+      </div>
+      <p style={{ margin: '0 0 10px', color: '#134e4a', fontSize: 12.5, lineHeight: 1.5, fontWeight: 600 }}>{desc}</p>
+
+      {running ? (
+        <div style={{ background: '#ffffff', borderRadius: 12, padding: '12px', textAlign: 'center', border: '2px solid #14b8a6' }}>
+          <div style={{ fontSize: 12, fontWeight: 800, color: '#0f766e', marginBottom: 2 }}>
+            {round}かいめ / 3かい（のこり {27 - tick}びょう）
+          </div>
+          <div style={{ fontSize: 18, fontWeight: 900, color: isIn ? '#0284c7' : '#059669' }}>
+            {isIn ? '🌬️ 鼻から すってー……' : '😮‍💨 口から 長く はいてー……'}
+          </div>
+          <div style={{ fontSize: 34, fontWeight: 900, color: '#0f172a', lineHeight: 1.2, margin: '4px 0' }}>
+            {remain}
+          </div>
+          <button
+            type="button"
+            onClick={() => { setRunning(false); setTick(0); }}
+            style={{ marginTop: 4, padding: '6px 16px', borderRadius: 999, border: '1px solid #94a3b8', background: '#f8fafc', color: '#334155', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+          >
+            {activeLabel}
+          </button>
+        </div>
+      ) : (
+        <div>
+          {done && (
+            <div style={{ background: '#ffffff', color: '#065f46', fontWeight: 800, fontSize: 12.5, padding: '8px 10px', borderRadius: 10, marginBottom: 8, border: '1px solid #5eead4', textAlign: 'center' }}>
+              ✨ 27秒リセット完了！少し呼吸が深くなりましたね。
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => { setDone(false); setTick(0); setRunning(true); }}
+            style={{
+              width: '100%',
+              padding: '11px 16px',
+              borderRadius: 999,
+              border: 'none',
+              background: 'linear-gradient(90deg, #0d9488 0%, #0f766e 100%)',
+              color: '#ffffff',
+              fontWeight: 900,
+              fontSize: 14,
+              cursor: 'pointer',
+              boxShadow: '0 3px 8px rgba(13, 148, 136, 0.3)',
+            }}
+          >
+            🫁 {startLabel}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export const MamaSupport: React.FC<MamaSupportProps> = ({ lang }) => {
   const [mamaTab, setMamaTab] = useState<'chat' | 'advice'>('chat');
   const [selectedScene, setSelectedScene] = useState<string>('morning');
   const [cheerIdx, setCheerIdx] = useState<number>(0);
-  const [breathing, setBreathing] = useState<boolean>(false);
 
   const t = MAMA_UI[lang] || MAMA_UI.en;
   const currentScene = SCENE_TIPS.find((s) => s.id === selectedScene) || SCENE_TIPS[0];
@@ -226,33 +317,12 @@ export const MamaSupport: React.FC<MamaSupportProps> = ({ lang }) => {
         <p className="mama-cheer-text">{t.cheers[cheerIdx % t.cheers.length]}</p>
       </div>
 
-      <div style={{
-        padding: '10px 12px',
-        borderRadius: 12,
-        background: '#ecfdf5',
-        border: '1px solid #a7f3d0',
-        marginBottom: 12,
-        fontSize: 13,
-      }}>
-        <div style={{ fontWeight: 700, color: '#065f46', marginBottom: 4 }}>{t.calmTitle}</div>
-        <p style={{ margin: '0 0 8px', color: '#047857', fontSize: 12 }}>{t.calmDesc}</p>
-        <button
-          type="button"
-          onClick={() => setBreathing((b) => !b)}
-          style={{
-            padding: '6px 12px',
-            borderRadius: 999,
-            border: 'none',
-            background: breathing ? '#059669' : '#10b981',
-            color: '#fff',
-            fontWeight: 700,
-            fontSize: 12,
-            cursor: 'pointer',
-          }}
-        >
-          {breathing ? t.calmActive : t.calmBtn}
-        </button>
-      </div>
+      <Reset27TimerCard
+        title={t.calmTitle}
+        desc={t.calmDesc}
+        startLabel={t.calmBtn}
+        activeLabel={t.calmActive}
+      />
 
       <div className="mama-sub-tabs">
         <button
