@@ -46,12 +46,12 @@ export const UI_DICT: Record<LangCode, {
   mamaTab: string;
 }> = {
   ja: {
-    tabs: ['🎮 脳トレ', '🧸 おかたづけ', '⏳ みえるタイマー', '🎁 ガチャ'],
+    tabs: ['🎮 脳トレ', '📋 やること', '🎁 ガチャ', '💝 おとな相談'],
     welcome: 'いっしょに楽しく脳トレしよう！',
     modes: ['🔢 数字きおく', '🟦 場所きおく', '🚦 ストップ＆ゴー', '🃏 カード仕分け', '🧩 推理・おかたづけ', '🚀 注意・きもち'],
-    subRoutine: '📋 やることリスト',
+    subRoutine: '🌅 まいにちの じゅんび',
     storyTab: '📚 読み聞かせ',
-    subQuest: '⏱️ 2ふんチャレンジ',
+    subQuest: '🧸 おかたづけ・2ふん',
     rtTabs: ['🌅 あさ', '🎒 もちもの', '🌙 ねるまえ'],
     rtItems: {
       m1: 'トイレ', m2: 'かお・てあらい', m3: 'おきがえ', m4: 'あさごはん', m5: 'はみがき',
@@ -72,7 +72,7 @@ export const UI_DICT: Record<LangCode, {
     mamaTab: '💝 おとなのSOS・お悩み相談',
   },
   en: {
-    tabs: ['🎮 Games', '🌅 Routine', '⏳ Timer', '💐 Gacha & Mom'],
+    tabs: ['🎮 Games', '📋 Tasks', '🎁 Gacha', '💝 Parent Help'],
     welcome: 'Let’s train our brain and have fun!',
     modes: ['🔢 Digits', '🟦 Grid Memory', '🚦 Stop & Go', '🃏 Card Sort', '🧩 Logic & Tidy', '🚀 Focus & Emotion'],
     subRoutine: '🌅 Cards',
@@ -98,7 +98,7 @@ export const UI_DICT: Record<LangCode, {
     mamaTab: '💐 Mom AI Support',
   },
   es: {
-    tabs: ['🎮 Juegos', '🌅 Rutina', '⏳ Timer', '💐 Premios y Mamá'],
+    tabs: ['🎮 Juegos', '📋 Tareas', '🎁 Premios', '💝 Ayuda Padres'],
     welcome: '¡Entrenemos nuestro cerebro jugando!',
     modes: ['🔢 Números', '🟦 Memoria Visual', '🚦 Para y Sigue', '🃏 Clasificar', '🧩 Lógica y Orden', '🚀 Atención y Emoción'],
     subRoutine: '🌅 Tarjetas',
@@ -124,7 +124,7 @@ export const UI_DICT: Record<LangCode, {
     mamaTab: '💐 Apoyo AI Mamá',
   },
   pt: {
-    tabs: ['🎮 Jogos', '🌅 Rotina', '⏳ Timer', '💐 Prêmios e Mãe'],
+    tabs: ['🎮 Jogos', '📋 Tarefas', '🎁 Prêmios', '💝 Apoio Pais'],
     welcome: 'Vamos treinar o cérebro brincando!',
     modes: ['🔢 Números', '🟦 Memória Visual', '🚦 Pare e Siga', '🃏 Cartas', '🧩 Lógica e Arrumar', '🚀 Atenção e Emoção'],
     subRoutine: '🌅 Cartões',
@@ -150,7 +150,7 @@ export const UI_DICT: Record<LangCode, {
     mamaTab: '💐 Apoio AI Mamãe',
   },
   vi: {
-    tabs: ['🎮 Luyện não', '🌅 Thói quen', '⏳ Đồng hồ', '💐 Quà & Mẹ'],
+    tabs: ['🎮 Luyện não', '📋 Việc cần làm', '🎁 Quà tặng', '💝 Hỗ trợ Cha Mẹ'],
     welcome: 'Cùng nhau luyện não thật vui nhé!',
     modes: ['🔢 Nhớ số', '🟦 Nhớ vị trí', '🚦 Dừng & Đi', '🃏 Chia thẻ', '🧩 Suy luận & Dọn', '🚀 Chú ý & Cảm xúc'],
     subRoutine: '🌅 Thẻ hình',
@@ -176,7 +176,7 @@ export const UI_DICT: Record<LangCode, {
     mamaTab: '💐 Tư vấn AI Mẹ',
   },
   zh: {
-    tabs: ['🎮 脑力训练', '🌅 每日习惯', '⏳ 计时器', '💐 扭蛋与妈妈'],
+    tabs: ['🎮 脑力训练', '📋 任务清单', '🎁 扭蛋奖励', '💝 家长支持'],
     welcome: '一起开心地做脑力训练吧！',
     modes: ['🔢 记数字', '🟦 记位置', '🚦 红绿灯', '🃏 卡片分类', '🧩 推理与整理', '🚀 注意力与情绪'],
     subRoutine: '🌅 图卡习惯',
@@ -202,7 +202,7 @@ export const UI_DICT: Record<LangCode, {
     mamaTab: '💐 妈妈AI支持',
   },
   ko: {
-    tabs: ['🎮 두뇌게임', '🌅 일과표', '⏳ 타이머', '💐 가챠・부모AI'],
+    tabs: ['🎮 두뇌게임', '📋 할 일 목록', '🎁 뽑기 보상', '💝 부모 상담'],
     welcome: '함께 즐겁게 두뇌 트레이닝해요!',
     modes: ['🔢 숫자 기억', '🟦 위치 기억', '🚦 스톱＆고', '🃏 카드 분류', '🧩 추리・정리', '🚀 집중・감정'],
     subRoutine: '🌅 그림카드',
@@ -228,7 +228,7 @@ export const UI_DICT: Record<LangCode, {
     mamaTab: '💐 부모AI・상담',
   },
   tl: {
-    tabs: ['🎮 Laro', '🌅 Iskedyul', '⏳ Timer', '💐 Gacha at Magulang'],
+    tabs: ['🎮 Laro', '📋 Gagawin', '🎁 Gacha', '💝 Tulong sa Magulang'],
     welcome: 'Magsanay at magsaya tayo sa laro!',
     modes: ['🔢 Numero', '🟦 Memorya ng Lugar', '🚦 Tigil at Takbo', '🃏 Pagbukod', '🧩 Lohika at Linis', '🚀 Pokus at Damdamin'],
     subRoutine: '🌅 Larawan',
@@ -254,7 +254,7 @@ export const UI_DICT: Record<LangCode, {
     mamaTab: '💐 Suporta sa Magulang',
   },
   th: {
-    tabs: ['🎮 เกมฝึกสมอง', '🌅 กิจวัตร', '⏳ จับเวลา', '💐 กาชาและคุณแม่'],
+    tabs: ['🎮 เกมฝึกสมอง', '📋 สิ่งที่ต้องทำ', '🎁 กาชา', '💝 ปรึกษาผู้ปกครอง'],
     welcome: 'มาฝึกสมองอย่างสนุกสนานกันเถอะ!',
     modes: ['🔢 จำตัวเลข', '🟦 จำตำแหน่ง', '🚦 หยุดและไป', '🃏 แยกการ์ด', '🧩 ฝึกคิดและเก็บของ', '🚀 สมาธิและอารมณ์'],
     subRoutine: '🌅 บัตรภาพ',
