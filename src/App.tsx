@@ -896,19 +896,24 @@ export function App() {
             
             {questSubMode === 'decompose' && (
               <>
+                {lang === 'ja' && (
+                  <div style={{ background: '#f0fdf4', border: '1px solid #86efac', borderRadius: 12, padding: '8px 10px', marginBottom: 8, fontSize: 12, color: '#166534', fontWeight: 700, lineHeight: 1.5 }}>
+                    💡 使い方：下の「おかたづけ・しゅくだい・おきがえ」を押すか、声・文字でやることを入れて「GO」を押すと、お子さま用のやることリストが自動でできます！
+                  </div>
+                )}
                 <button className="voice-mic-btn" onClick={handleVoiceQuest} disabled={listeningVoice}>
-                  {listeningVoice ? '🎤 ...' : '🎤 Voice'}
+                  {listeningVoice ? '🎤 ...' : '🎤 こえで やることを ついかする'}
                 </button>
                 {voiceHeardText && <p className="voice-status">{voiceHeardText}</p>}
 
                 <div className="quick-quest-row">
-                  <button className="quick-quest-btn" onClick={() => startQuest('おかたづけ')}>🧸</button>
-                  <button className="quick-quest-btn" onClick={() => startQuest('しゅくだい')}>✏️</button>
-                  <button className="quick-quest-btn" onClick={() => startQuest('おきがえ')}>👕</button>
+                  <button className="quick-quest-btn" onClick={() => startQuest('おかたづけ')}>🧸 おかたづけ</button>
+                  <button className="quick-quest-btn" onClick={() => startQuest('しゅくだい')}>✏️ しゅくだい</button>
+                  <button className="quick-quest-btn" onClick={() => startQuest('おきがえ')}>👕 おきがえ</button>
                 </div>
 
                 <div className="input-row">
-                  <input type="text" value={taskInput} onChange={(e) => setTaskInput(e.target.value)} placeholder="..." onKeyDown={(e) => e.key === 'Enter' && startQuest(taskInput)} />
+                  <input type="text" value={taskInput} onChange={(e) => setTaskInput(e.target.value)} placeholder="例：はみがき を書いて GO を押す" onKeyDown={(e) => e.key === 'Enter' && startQuest(taskInput)} />
                   <button className="bouncy-btn btn-mint small-btn" onClick={() => startQuest(taskInput)}>GO</button>
                 </div>
 
