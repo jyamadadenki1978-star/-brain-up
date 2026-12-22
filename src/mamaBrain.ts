@@ -12,12 +12,24 @@ export type Topic =
   | 'friend'
   | 'hitting'
   | 'no_time'
+  | 'dv_safety'
+  | 'parent_limit'
+  | 'future_anxiety'
+  | 'economy'
+  | 'family_gap'
+  | 'diagnosis_shock'
   | 'panic'
   | 'support'
   | 'general';
 
 export function detectTopic(text: string, lastTopic: Topic): Topic {
   const s = text.toLowerCase();
+  if (/暴力|殴|蹴|怖くて逆らえない|DV|虐待|手を上げられ|怒鳴られ続け/.test(s)) return 'dv_safety';
+  if (/消えたい|死にたい|限界|もう無理|生きていけない|育てられない|ネグレクト/.test(s)) return 'parent_limit';
+  if (/将来|この先|一生|大人になったら|先が見えない|どうなるのか|進学|就職/.test(s)) return 'future_anxiety';
+  if (/お金|経済|費用|払えない|生活苦|ひとり親|仕事ができない|収入/.test(s)) return 'economy';
+  if (/旦那|夫|妻|義母|義父|祖父母|両親|理解してくれない|甘やかし|家族と合わない/.test(s)) return 'family_gap';
+  if (/診断|告知|受け入れられない|障害と言われた|ショック|グレーゾーン|検査/.test(s)) return 'diagnosis_shock';
   if (/時間がない|じかんがない|しつけ|余裕がない|よゆうがない|忙しい|いそがしい|ワンオペ|手一杯|仕事|家事|無理|no time|busy|overwhelmed/.test(s)) return 'no_time';
   if (/叩|たた|手が出|噛|かむ|押す|トラブル|相手の親|謝|肩身|けんか|喧嘩|hit|bite|push|hurt/.test(s)) return 'hitting';
   if (/支援|相談|窓口|病院|療育|センター|support|center|clinic|ayuda|apoyo|hỗ trợ|支持|지원|tulong|ช่วยเหลือ/.test(s)) return 'support';
@@ -68,6 +80,72 @@ const REGION_SUPPORT_INFO: Record<RegionCode, string> = {
 };
 
 const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
+  dv_safety: {
+    ja: ['怖くて逆らえないお気持ちは当然のことです。あなたのせいでは決してありません🌷\\n\\n【今一番大切なこと】\\n1. 今すぐ大きな決断をしようとしなくて大丈夫です。まずは今日、あなたとお子さんが少しでも安全に息をつける場所と時間だけを守ってください。\\n2. 恐怖が強いときは、無理に相手を説得したり逆らったりせず、安全を最優先にしてください。\\n3. もし誰かに話を聞いてほしくなったり、安全な場所を知りたくなったりした時は、上の地域ボタンからいつでもご自身のペースで見ることができます。主導権はいつでもあなたにあります。'],
+    en: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
+    es: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
+    pt: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
+    vi: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
+    zh: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
+    ko: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
+    tl: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
+    th: ['Feeling afraid and unable to push back is completely understandable. It is not your fault. Focus only on keeping yourself and your child safe today—you do not have to make big decisions right now.'],
+  },
+  parent_limit: {
+    ja: ['限界まで一人で抱えて、ここまで本当によく耐えてこられましたね🌷\\n\\n【今日は何もしなくて大丈夫です】\\n1. 心が限界のときは、しつけも家事も全部お休み（0点でも合格）にして、まずあなた自身の体を横にして休ませてください。\\n2. お子さんが安全な部屋にいられれば、今日はテレビや動画に頼り切ってもまったく問題ありません。\\n3. 少しだけ息がつけるようになったら、上の『相談する』の隣にある地域ボタンから、一時預かりや無料相談の選択肢を眺めるだけでも大丈夫です。'],
+    en: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
+    es: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
+    pt: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
+    vi: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
+    zh: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
+    ko: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
+    tl: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
+    th: ['You have carried too much alone. Rest today—skip chores and routines, keep your child in a safe space, and take care of yourself first.'],
+  },
+  future_anxiety: {
+    ja: ['「この先どうなるんだろう」「このまま一生続くの？」と底なしの不安になりますよね🌱 でも、今の困りごとがそのまま一生続くわけではありません。\\n\\n【3つの時間軸の見通し】\\n1. 今（0〜数ヶ月）：今は『脳の土台を作っている最中』です。できないことではなく、昨日より1つボタンを押せた・少し落ち着けたという小さな変化だけで十分です。\\n2. 少し先（1〜3年後）：視覚支援やタイマーなど『自分に合う道具と環境』が整うと、驚くほど落ち着く時期が必ず来ます。今の練習はその道具を使う練習です。\\n3. もっと先（大人に向けて）：大人になるほど『苦手な環境を避けて、得意な場所を選ぶ自由』が広がります。未来の選択肢は今の想像よりずっと広いですよ。'],
+    en: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
+    es: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
+    pt: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
+    vi: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
+    zh: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
+    ko: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
+    tl: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
+    th: ['Current struggles will not last forever. Now is for building small foundations; in 1-3 years, tools and supportive environments bring stability; in adulthood, freedom to choose strengths grows.'],
+  },
+  economy: {
+    ja: ['お金や生活の不安が重なると、先のことを考える余裕まで奪われてしまいますよね🌷\\n\\n【無理なく使える選択肢】\\n1. 発達相談や保健センターの窓口は、診断がなくても『無料』で利用できます。\\n2. 児童発達支援などの公的サービスも、自治体ごとに幼児期の無償化や所得に応じた上限額の軽減制度があります。\\n3. 焦って高額な教材や民間の教室を探す必要はありません。まずは上の地域ボタンから、お住まいの自治体の無料窓口を自分のペースで覗いてみてください。'],
+    en: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
+    es: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
+    pt: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
+    vi: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
+    zh: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
+    ko: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
+    tl: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
+    th: ['Financial stress makes everything harder. Public health centers offer free consultations without a diagnosis, and many regions provide subsidized child support services.'],
+  },
+  family_gap: {
+    ja: ['一番身近なご家族に理解されず、「甘やかしすぎ」と責められるのは本当に孤独でつらいですよね🌷\\n\\n【一人で戦わないための工夫】\\n1. ご家族を自分の言葉だけで無理に説得しようとしなくて大丈夫です（身近な人ほど感情的になりやすいためです）。\\n2. 先生や保健師・医師など『第三者の言葉』を借りて、「専門の先生から、今はこういう声かけが脳の発達に良いと言われたの」と伝えると受け入れられやすくなります。\\n3. まずはあなた一人でもお子さんの一番の味方でいられれば、それだけでお子さんの心はしっかり守られています。'],
+    en: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
+    es: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
+    pt: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
+    vi: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
+    zh: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
+    ko: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
+    tl: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
+    th: ['Not being understood by close family feels very lonely. You do not have to convince them alone—borrowing words from a teacher or specialist often helps.'],
+  },
+  diagnosis_shock: {
+    ja: ['検査や診断の話を聞いてショックを受けたり、戸惑ったりするのは親としてとても自然なことです🌷\\n\\n【今すぐ答えを出さなくて大丈夫です】\\n1. 診断名は『お子さんにレッテルを貼るもの』ではなく、『お子さんが生きやすくなるための取扱説明書や支援を受けやすくするパスポート』にすぎません。\\n2. 今すぐすべてを受け入れようと頑張らなくて大丈夫です。気持ちの整理には時間がかかって当たり前です。\\n3. 落ち着いたら、今日できる小さな遊びや声かけを1つだけ試してみるだけで十分ですよ。'],
+    en: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+    es: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+    pt: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+    vi: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+    zh: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+    ko: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+    tl: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+    th: ['Feeling shocked or uncertain after an evaluation is completely natural. A label is just a tool to unlock helpful support—take all the time you need.'],
+  },
   no_time: {
     ja: [
       '毎日のお仕事や家事で分刻みのスケジュールの中、「ちゃんとしつけなきゃ」と追い詰められてしまうのですね…時間がなくて当たり前です🌷\n\n【① なぜ「しつける時間」が取れなくて大丈夫なのか】\n発達特性のあるお子さんには、忙しい時に30分かけて説教するよりも、「毎日の生活の中でたった10秒だけ視覚やタイマーに任せる」方が、脳の実行機能に10倍定着しやすいことがわかっています。\n\n【② 忙しい親御さんのための「時短・自動化」3つの一手】\n1. 親の口（説教）を「アプリのタイマーと絵カード」に外注する：親が何度も言い聞かせる代わりに、このアプリの「⏳ タイマー（2分）」や「📋 やることリスト」を子どもに渡して、機械に合図を出させます（親のエネルギー消費ゼロ）。\n2. しつけの優先順位を「命と安全の2つだけ」に絞る：「道路に飛び出さない」「人を叩かない」の2つ以外は、今は目をつぶって後回し（30点合格）にして大丈夫です。\n3. 1日1回「寝る前の30秒ハグ」だけ残す：日中まったくしつけや関わりができなくても、布団に入ってから30秒だけ背中をトントンして「大好きだよ」と伝えるだけで、子どもの心の栄養は満タンになります。\n\n【③ 逆効果になりやすいNG対応】\n・時間がない焦りから「早くしなさい！なんでできないの！」とイライラしながら叱ること（親も子も消耗し、結局さらに時間がかかります）。',
@@ -259,7 +337,7 @@ export function getOfflineCounselorReply(
 ): string {
   if (topic === 'general' && lang === 'ja' && question.trim().length > 0) {
     const qShort = question.trim().slice(0, 60) + (question.trim().length > 60 ? '…' : '');
-    return `「${qShort}」についてお悩みなのですね。毎日お子さんと向き合う中で、答えが見つからずモヤモヤしてしまいますよね🌷\n\n【どんな悩みにも使える現実的な3つの整理法】\n1. 「いつ・どんな場面で起きるか」を1行メモする：『疲れている夕方』『予定が変わった時』など条件が1つわかるだけで、対策が立てやすくなります。\n2. 今日のハードルを「30%（できたこと1つ）」まで下げる：すべてを完璧に直そうとせず、今日1つでも安全に過ごせたら花丸にします。\n3. 専門家の知恵を借りる：上の黄色いボタン『📋 窓口で見せる「相談メモ」』や、近くの保健センター・小児発達相談で「今一番困っているこの1点」をそのまま伝えてみてください。\n\n${REGION_SUPPORT_INFO[region]}`;
+    return `「${qShort}」についてお悩みなのですね。答えがすぐに見つからないと、この先どうなるのか不安になりますよね🌷\n\n【気持ちと状況を整理する3つの視点】\n1. 今の受け止め：すべてを今日すぐ解決しようとしなくて大丈夫です。まずは「いつ・どんな場面で困りやすいか」を1行メモするだけでも十分前進です。\n2. 少し先の見通し：お子さんの脳の発達や、周りの環境・道具（タイマーや視覚支援）が整うことで、今の困りごとは少しずつ形を変えて軽くなっていきます。\n3. 頼れる選択肢：もし誰かの知恵を借りたくなったら、上の『窓口で見せる相談メモ』や地域ボタンから、いつでもご自身のペースで相談先を探せます。`;
   }
   const list = REPLIES[topic]?.[lang] || REPLIES.general[lang] || REPLIES.general.en;
   const main = list[turnCount % list.length];
