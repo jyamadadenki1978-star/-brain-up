@@ -422,18 +422,22 @@ export const StatsTab: React.FC<StatsTabProps> = ({ forcedView,
           </div>
         );
       })()}
-        <button
-          className={activeView === 'child' ? 'mode-btn active-mode' : 'mode-btn'}
-          onClick={() => setSubView('child')}
-        >
-          {UI_DICT[lang].gachaTab}
-        </button>
-        <button
-          className={activeView === 'mama' ? 'mode-btn active-mama-sub' : 'mode-btn'}
-          onClick={() => setSubView('mama')}
-        >
-          {UI_DICT[lang].mamaTab}
-        </button>
+        {!forcedView && (
+          <>
+            <button
+              className={activeView === 'child' ? 'mode-btn active-mode' : 'mode-btn'}
+              onClick={() => setSubView('child')}
+            >
+              {UI_DICT[lang].gachaTab}
+            </button>
+            <button
+              className={activeView === 'mama' ? 'mode-btn active-mama-sub' : 'mode-btn'}
+              onClick={() => setSubView('mama')}
+            >
+              {UI_DICT[lang].mamaTab}
+            </button>
+          </>
+        )}
       </div>
 
       {activeView === 'mama' ? (

@@ -272,6 +272,7 @@ export const MamaChat: React.FC<MamaChatProps> = ({ lang }) => {
   ]);
   const [inputText, setInputText] = useState('');
   const lastTopicRef = useRef<Topic>('general');
+  const chatScrollRef = useRef<HTMLDivElement | null>(null);
   const topicTurnRef = useRef<Record<string, number>>({});
 
   const [likedIds, setLikedIds] = useState<string[]>(() => {
@@ -338,6 +339,7 @@ Area / 地域: ${localCity || region}
       { id: `a-${Date.now() + 1}`, sender: 'ai', text: baseReply + cityNote },
     ]);
     setInputText('');
+    setTimeout(() => { if (chatScrollRef.current) { chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight; chatScrollRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 80);
   };
 
   const toggleEmpathy = (id: string) => {
