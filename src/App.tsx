@@ -797,8 +797,8 @@ export function App() {
                   <>
                     <div className="sg-rules">
                       <div className="rule-badge go-rule">🔵 GO = Tap!</div>
-                      <div className="rule-badge stop-rule">🛑 STOP = Hold!</div>
-                      {sgLevel >= 5 && <div className="rule-badge feint-rule">🟡 FEINT = Hold!</div>}
+                      <div className="rule-badge stop-rule">🛑 {lang === 'ja' ? 'あか（STOP）＝ おさないで がまん！' : 'STOP = Hold!'}</div>
+                      {sgLevel >= 5 && <div className="rule-badge feint-rule">🟡 {lang === 'ja' ? 'きいろ（フェイント）＝ ひっかけ！おさないで がまん！' : 'FEINT = Hold!'}</div>}
                     </div>
                     <button className="bouncy-btn btn-pink" onClick={startStopGoGame}>{t.startBtn}</button>
                   </>

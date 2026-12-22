@@ -474,7 +474,7 @@ export const StatsTab: React.FC<StatsTabProps> = ({ forcedView,
             </div>
           </div>
 
-          <h3 className="section-heading">📈 Brain Balance</h3>
+          <h3 className="section-heading">📈 {lang === 'ja' ? 'のうの バランス（とくいな あそび）' : 'Brain Balance'}</h3>
           <div className="skill-list">
             {skillMetrics.map((sk) => (
               <div key={sk.id} className="skill-row">
