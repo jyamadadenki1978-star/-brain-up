@@ -11,12 +11,14 @@ export type Topic =
   | 'eat'
   | 'friend'
   | 'hitting'
+  | 'no_time'
   | 'panic'
   | 'support'
   | 'general';
 
 export function detectTopic(text: string, lastTopic: Topic): Topic {
   const s = text.toLowerCase();
+  if (/時間がない|じかんがない|しつけ|余裕がない|よゆうがない|忙しい|いそがしい|ワンオペ|手一杯|仕事|家事|無理|no time|busy|overwhelmed/.test(s)) return 'no_time';
   if (/叩|たた|手が出|噛|かむ|押す|トラブル|相手の親|謝|肩身|けんか|喧嘩|hit|bite|push|hurt/.test(s)) return 'hitting';
   if (/支援|相談|窓口|病院|療育|センター|support|center|clinic|ayuda|apoyo|hỗ trợ|支持|지원|tulong|ช่วยเหลือ/.test(s)) return 'support';
   if (/パニック|かんしゃく|泣|叫|暴|tantrum|meltdown|cry|crisis|rabia|birra|khủng hoảng|崩溃|떼쓰|패닉|iyak|อาละวาด|ร้องไห้/.test(s)) return 'panic';
@@ -66,6 +68,19 @@ const REGION_SUPPORT_INFO: Record<RegionCode, string> = {
 };
 
 const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
+  no_time: {
+    ja: [
+      '毎日のお仕事や家事で分刻みのスケジュールの中、「ちゃんとしつけなきゃ」と追い詰められてしまうのですね…時間がなくて当たり前です🌷\n\n【① なぜ「しつける時間」が取れなくて大丈夫なのか】\n発達特性のあるお子さんには、忙しい時に30分かけて説教するよりも、「毎日の生活の中でたった10秒だけ視覚やタイマーに任せる」方が、脳の実行機能に10倍定着しやすいことがわかっています。\n\n【② 忙しい親御さんのための「時短・自動化」3つの一手】\n1. 親の口（説教）を「アプリのタイマーと絵カード」に外注する：親が何度も言い聞かせる代わりに、このアプリの「⏳ タイマー（2分）」や「📋 やることリスト」を子どもに渡して、機械に合図を出させます（親のエネルギー消費ゼロ）。\n2. しつけの優先順位を「命と安全の2つだけ」に絞る：「道路に飛び出さない」「人を叩かない」の2つ以外は、今は目をつぶって後回し（30点合格）にして大丈夫です。\n3. 1日1回「寝る前の30秒ハグ」だけ残す：日中まったくしつけや関わりができなくても、布団に入ってから30秒だけ背中をトントンして「大好きだよ」と伝えるだけで、子どもの心の栄養は満タンになります。\n\n【③ 逆効果になりやすいNG対応】\n・時間がない焦りから「早くしなさい！なんでできないの！」とイライラしながら叱ること（親も子も消耗し、結局さらに時間がかかります）。',
+    ],
+    en: ['When you have zero time, outsource reminders to visual timers and routine cards, narrow rules down to safety only, and keep just 30 seconds of warm connection at bedtime.'],
+    es: ['Cuando no tienes tiempo, delega los recordatorios al temporizador visual, limita las reglas solo a la seguridad y guarda 30 segundos de abrazo al dormir.'],
+    pt: ['Quando não há tempo, delegue os lembretes ao timer visual, limite as regras à segurança e reserve 30 segundos de carinho ao dormir.'],
+    vi: ['Khi không có thời gian, hãy để đồng hồ đếm ngược nhắc nhở thay bạn, chỉ giữ quy tắc an toàn và dành 30 giây ôm con trước khi ngủ.'],
+    zh: ['没时间管教时，把提醒交给可视化计时器，规则只保留“安全底线”，睡前只需30秒温暖拥抱即可。'],
+    ko: ['시간이 없을 땐 시각 타이머에 알림을 맡기고, 규칙은 안전 2가지만 남긴 뒤 잠들기 전 30초 포옹만 챙겨주세요.'],
+    tl: ['Kapag walang oras, ipaubaya ang paalala sa visual timer, itira lang ang safety rules, at maglaan ng 30 segundong yakap bago matulog.'],
+    th: ['เมื่อไม่มีเวลา ให้ตัวจับเวลาช่วยเตือนแทนคุณ เน้นแค่กฎความปลอดภัย และกอดลูก 30 วินาทีก่อนนอนก็เพียงพอแล้วค่ะ'],
+  },
   hitting: {
     ja: [
       'お友達に手が出てしまい、相手の親御さんにも謝って肩身が狭い思いをしておられるのですね…毎日本当に神経をすり減らして頑張っておられますね🌷\n\n【① なぜ手が出てしまうのか（脳の仕組み）】\n幼児〜低学年は、言葉で気持ちを整理する力やブレーキ役（前頭前野）がまだ発達途中です。「嫌だ！」「貸して！」という言葉が口から出るより0.5秒早く手が動いてしまう反射であり、性格や育て方のせいではありません。\n\n【② 現実的な3つの解決ステップ】\n1. 園の先生に「事前配置」をお願いする：連絡帳や面談で「おもちゃの取り合いや切り替えの場面だけ、先生の目線を1人分近くに置いてもらえませんか」と具体的に相談するのが最も効果的です。\n2. 相手の親御さんとは「先生を間に挟む」：親同士だけで直接やり取りすると消耗します。まず担任の先生に事実確認と謝罪の橋渡しをお願いし、園と連携している姿勢を伝えてもらいましょう。\n3. 落ち着いている時の代替行動練習：このアプリの「🎮 脳トレ → 🛡️ おともだち練習」や「💥 イライラ爆発道場」で、『手が出る前にその場を離れる・先生を呼ぶ』パターンをクイズ感覚で練習しましょう。\n\n【③ 逆効果になりやすいNG対応】\n・「なんで叩いたの！謝りなさい！」と興奮している最中に長々と説教すること（脳がパニック状態で言葉が入らず、かえって他害が増えます）。',
