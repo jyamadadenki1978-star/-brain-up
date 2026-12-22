@@ -544,18 +544,47 @@ Area / 地域: ${localCity || region}
 
       <form
         className="chat-input-row"
+        style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}
         onSubmit={(e) => {
           e.preventDefault();
           sendMessage(inputText);
         }}
       >
-        <input
-          type="text"
+        <textarea
+          rows={3}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder={t.inputPlaceholder}
+          style={{
+            width: '100%',
+            padding: '10px 12px',
+            borderRadius: 14,
+            border: '2px solid #f472b6',
+            fontSize: 15,
+            lineHeight: 1.5,
+            fontFamily: 'inherit',
+            resize: 'vertical',
+            boxSizing: 'border-box',
+            background: '#ffffff',
+          }}
         />
-        <button type="submit">{t.sendLabel}</button>
+        <button
+          type="submit"
+          style={{
+            alignSelf: 'flex-end',
+            padding: '10px 22px',
+            borderRadius: 999,
+            border: 'none',
+            background: '#ec4899',
+            color: '#ffffff',
+            fontWeight: 800,
+            fontSize: 15,
+            cursor: 'pointer',
+            boxShadow: '0 3px 8px rgba(236, 72, 153, 0.25)',
+          }}
+        >
+          💬 {t.sendLabel}
+        </button>
       </form>
 
       <div className="empathy-board">
