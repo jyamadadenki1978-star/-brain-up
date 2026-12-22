@@ -251,12 +251,16 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
 };
 
 export function getOfflineCounselorReply(
-  _question: string,
+  question: string,
   topic: Topic,
   turnCount: number,
   lang: LangCode = 'ja',
   region: RegionCode = 'JP'
 ): string {
+  if (topic === 'general' && lang === 'ja' && question.trim().length > 0) {
+    const qShort = question.trim().slice(0, 60) + (question.trim().length > 60 ? '…' : '');
+    return `「${qShort}」についてお悩みなのですね。毎日お子さんと向き合う中で、答えが見つからずモヤモヤしてしまいますよね🌷\n\n【どんな悩みにも使える現実的な3つの整理法】\n1. 「いつ・どんな場面で起きるか」を1行メモする：『疲れている夕方』『予定が変わった時』など条件が1つわかるだけで、対策が立てやすくなります。\n2. 今日のハードルを「30%（できたこと1つ）」まで下げる：すべてを完璧に直そうとせず、今日1つでも安全に過ごせたら花丸にします。\n3. 専門家の知恵を借りる：上の黄色いボタン『📋 窓口で見せる「相談メモ」』や、近くの保健センター・小児発達相談で「今一番困っているこの1点」をそのまま伝えてみてください。\n\n${REGION_SUPPORT_INFO[region]}`;
+  }
   const list = REPLIES[topic]?.[lang] || REPLIES.general[lang] || REPLIES.general.en;
   const main = list[turnCount % list.length];
   const stories = MAMA_STORIES[topic]?.[lang] || MAMA_STORIES[topic]?.ja || MAMA_STORIES.general?.[lang] || MAMA_STORIES.general?.ja || [];
