@@ -339,7 +339,16 @@ Area / 地域: ${localCity || region}
       { id: `a-${Date.now() + 1}`, sender: 'ai', text: baseReply + cityNote },
     ]);
     setInputText('');
-    setTimeout(() => { if (chatScrollRef.current) { chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight; const last = chatScrollRef.current.lastElementChild; if (last) last.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 120);
+    setTimeout(() => {
+      const box = chatScrollRef.current;
+      if (!box) return;
+      const children = box.children;
+      // 後ろから2番目（新しく追加された質問の題名吹き出し）を先頭に合わせてスクロール
+      const questionEl = (children.length >= 2 ? children[children.length - 2] : box.lastElementChild) as HTMLElement | null;
+      if (questionEl) {
+        box.scrollTo({ top: Math.max(0, questionEl.offsetTop - box.offsetTop - 8), behavior: 'smooth' });
+      }
+    }, 120);
   };
 
   const toggleEmpathy = (id: string) => {
