@@ -10,12 +10,14 @@ export type Topic =
   | 'sleep'
   | 'eat'
   | 'friend'
+  | 'hitting'
   | 'panic'
   | 'support'
   | 'general';
 
 export function detectTopic(text: string, lastTopic: Topic): Topic {
   const s = text.toLowerCase();
+  if (/叩|たた|手が出|噛|かむ|押す|トラブル|相手の親|謝|肩身|けんか|喧嘩|hit|bite|push|hurt/.test(s)) return 'hitting';
   if (/支援|相談|窓口|病院|療育|センター|support|center|clinic|ayuda|apoyo|hỗ trợ|支持|지원|tulong|ช่วยเหลือ/.test(s)) return 'support';
   if (/パニック|かんしゃく|泣|叫|暴|tantrum|meltdown|cry|crisis|rabia|birra|khủng hoảng|崩溃|떼쓰|패닉|iyak|อาละวาด|ร้องไห้/.test(s)) return 'panic';
   if (/学校|園|登校|集団|先生|school|class|teacher|escuela|escola|trường|学校|학교|eskwela|โรงเรียน/.test(s)) return 'school';
@@ -283,6 +285,22 @@ const REPLIES: Record<Topic, Record<LangCode, string[]>> = {
     tl: ['Ang pagiging pihikan sa pagkain ay madalas dahil sa sensory sensitivity. Kahit pag-amoy o pagtingin sa bagong pagkain ay magandang simula na 🍽️'],
     th: ['การเลือกกินมักเกิดจากประสาทสัมผัสที่ไวต่อสิ่งเร้า อย่าบังคับนะคะ แค่ลูกยอมมองหรือดมอาหารใหม่ๆ ก็เก่งมากแล้วค่ะ 🍽️'],
   },
+  hitting: {
+    ja: [
+      'お友達に手が出てしまい、相手の親御さんにも謝って肩身が狭い思いをしておられるのですね…毎日本当に神経をすり減らして頑張っておられますね🌷\n\n【現実的な4つの解決ステップ】\n① 園の先生に「事前配置」をお願いする：手が出るのは『言葉で伝えられないSOS』です。連絡帳や面談で「おもちゃの取り合いや集団の切り替えの場面だけ、先生の目線を1人分近くに置いてもらえませんか」と具体的に相談するのが最も効果的です。\n② 相手の親御さんとは「先生を間に挟む」：親同士だけで直接やり取りすると消耗してしまいます。まず担任の先生に事実確認と謝罪の橋渡しをお願いし、園と連携して見守っている姿勢を伝えてもらいましょう。\n③ おうちでの練習：叱り続けるよりも、機嫌が良い時にこのアプリの「🎮 脳トレ → 🛡️ おともだち練習」や「💥 イライラ爆発道場」で『手が出る前に離れる・先生を呼ぶ』行動をクイズ形式で練習してみてください。\n④ 地域の療育・発達相談の活用：専門の作業療法士や心理士に「園での環境調整のコツ」を聞くだけでも、先生への伝え方がグッと楽になりますよ。',
+      '手が出てしまう時期は「まだ言葉や我慢のブレーキ（前頭前野）が発達途中なだけ」で、親御さんの育て方のせいでは決してありません🌱 まずは先生に「どんな場面（順番待ち・音・疲れ）で手が出やすいか」を一緒に観察してもらい、環境を少し変えるだけでトラブルは大きく減らせます。',
+    ],
+    en: [
+      'It is exhausting and heartbreaking when your child hits others and you have to apologize to angry parents 🌷 Hitting is usually a sign of overwhelm when words are not fast enough yet. Ask the teacher to stay close during transitions, let the school mediate with the other parents, and practice calm alternatives using the Social Quiz when your child is relaxed.',
+    ],
+    es: ['Es agotador cuando tu hijo golpea y debes disculparte con otros padres 🌷 Pide a la maestra apoyo cercano en momentos de cambio y deja que la escuela medie con las familias.'],
+    pt: ['É exaustivo quando seu filho bate e você precisa pedir desculpas aos outros pais 🌷 Peça à professora apoio próximo nas transições e deixe a escola mediar com as famílias.'],
+    vi: ['Thật mệt mỏi khi con đánh bạn và cha mẹ phải xin lỗi phụ huynh khác 🌷 Hãy nhờ giáo viên quan sát gần hơn lúc chuyển hoạt động và để nhà trường làm cầu nối trao đổi.'],
+    zh: ['孩子动手打人、家长还要向对方父母道歉，真的让人身心俱疲🌷 请请老师在活动切换时多加留意，并请园方出面与对方家长沟通协调。'],
+    ko: ['아이가 친구를 때려 상대 부모님께 사과해야 하는 상황은 정말 지치고 마음이 무겁죠 🌷 선생님께 전환 시간의 밀착 지도를 부탁드리고, 원에서 중재해 주도록 요청해 보세요.'],
+    tl: ['Nakakapagod kapag nananakit ang anak at kailangang humingi ng paumanhin sa ibang magulang 🌷 Hilingin sa guro na bantayan nang malapitan sa oras ng transition at hayaang ang paaralan ang mamagitan.'],
+    th: ['เหนื่อยใจมากนะคะเวลาลูกเผลอตีเพื่อนแล้วต้องคอยขอโทษผู้ปกครองอีกฝ่าย 🌷 ลองขอให้คุณครูช่วยดูแลใกล้ชิดช่วงเปลี่ยนกิจกรรม และให้ทางโรงเรียนช่วยเป็นตัวกลางสื่อสารนะคะ'],
+  },
   general: {
     ja: [
       'お話ししてくださってありがとうございます🌷 毎日お子さんのことを一番に考えているあなたは本当に素敵です。まずはご自身の心と体を休めてくださいね。',
@@ -333,7 +351,7 @@ export function getOfflineCounselorReply(
   const main = list[turnCount % list.length];
   const stories = MAMA_STORIES[topic]?.[lang] || MAMA_STORIES[topic]?.ja || MAMA_STORIES.general?.[lang] || MAMA_STORIES.general?.ja || [];
   const story = stories.length > 0 ? '\n\n' + stories[turnCount % stories.length] : '';
-  if (topic === 'support' || turnCount === 1) {
+  if (topic === 'support' || topic === 'hitting' || turnCount === 1) {
     return `${main}${story}\n\n${REGION_SUPPORT_INFO[region]}`;
   }
   return `${main}${story}`;
