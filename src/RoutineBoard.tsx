@@ -20,8 +20,8 @@ const DEFAULT_ROUTINES: Record<RoutineType, RoutineItem[]> = {
     { id: 'm5', emoji: '🪥' },
   ],
   bag: [
-    { id: 'b1', emoji: '💧' },
-    { id: 'b2', emoji: '🤧' },
+    { id: 'b1', emoji: '🥤' },
+    { id: 'b2', emoji: '🧣' },
     { id: 'b3', emoji: '📓' },
     { id: 'b4', emoji: '✏️' },
   ],
@@ -171,7 +171,7 @@ export const RoutineBoard: React.FC<RoutineBoardProps> = ({ lang, muted, onRewar
           className={editMode ? 'edit-toggle-btn editing' : 'edit-toggle-btn'}
           onClick={() => { playTone('tap', muted); setEditMode(!editMode); }}
         >
-          {editMode ? '✔ OK' : '🔧 Edit'}
+          {editMode ? '✔ OK' : '✏️ へんしゅう'}
         </button>
       </div>
 
