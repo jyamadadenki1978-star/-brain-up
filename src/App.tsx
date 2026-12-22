@@ -11,11 +11,13 @@ import { LANGUAGES, UI_DICT, type LangCode } from './i18n';
 import { speakText, listenChildVoice } from './voice';
 import { FAVORITE_THEMES, analyzeBehavior } from './aiObserver';
 import { AngerAndSocialDojo } from './AngerAndSocialDojo';
+import { ButterflyTraceGame, AuditoryMemoryGame, DeskTidyGame } from './NewTherapyGames';
+import { VisualSearchGame, InnerClockGame, LeftRightMirrorGame } from './ExtraCognitiveGames';
 import { SafetyAndUniversalHub, type UniversalSettings } from './SafetyAndUniversalHub';
 
 
 type Tab = 'game' | 'tasks' | 'gacha' | 'mama';
-type ExtendedGameMode = GameMode | 'logic' | 'medical' | 'social';
+type ExtendedGameMode = GameMode | 'logic' | 'medical' | 'social' | 'butterfly' | 'auditory' | 'desktidy' | 'visualsearch' | 'innerclock' | 'mirror';
 type SgSignalType = 'go' | 'stop' | 'stop';
 type TimerSubMode = 'visual' | 'breathe';
 type QuestSubMode = 'routine' | 'quest' | 'decompose' | 'timer';
@@ -696,7 +698,13 @@ export function App() {
               <button className={gameMode === 'cards' ? 'mode-btn active-card-mode' : 'mode-btn'} onClick={() => switchGameMode('cards')}>{t.modes[3]}</button>
               <button className={gameMode === 'logic' ? 'mode-btn active-logic-mode full-span' : 'mode-btn '} onClick={() => switchGameMode('logic')}>{t.modes[4]}</button>
               <button className={gameMode === 'medical' ? 'mode-btn active-sg' : 'mode-btn'} onClick={() => switchGameMode('medical')}>{t.modes[5]}</button>
-              <button className={gameMode === 'social' ? 'mode-btn active-sg full-span' : 'mode-btn full-span'} onClick={() => switchGameMode('social')}>{lang === 'ja' ? '🛡️ おともだち練習' : '🛡️ Social Quiz'}</button>
+              <button className={gameMode === 'social' ? 'mode-btn active-sg' : 'mode-btn'} onClick={() => switchGameMode('social')}>{lang === 'ja' ? '🛡️ おともだち練習' : '🛡️ Social Quiz'}</button>
+              <button className={gameMode === 'butterfly' ? 'mode-btn active-mode' : 'mode-btn'} onClick={() => switchGameMode('butterfly')}>{lang === 'ja' ? '🐛 ちょうちょ線なぞり' : '🐛 Trace Path'}</button>
+              <button className={gameMode === 'auditory' ? 'mode-btn active-mode' : 'mode-btn'} onClick={() => switchGameMode('auditory')}>{lang === 'ja' ? '👂 みみできく記憶' : '👂 Listen Memory'}</button>
+              <button className={gameMode === 'desktidy' ? 'mode-btn active-mode' : 'mode-btn'} onClick={() => switchGameMode('desktidy')}>{lang === 'ja' ? '✏️ つくえおかたづけ' : '✏️ Desk Tidy'}</button>
+              <button className={gameMode === 'visualsearch' ? 'mode-btn active-mode' : 'mode-btn'} onClick={() => switchGameMode('visualsearch')}>{lang === 'ja' ? '👀 どれがちがうかな' : '👀 Odd One Out'}</button>
+              <button className={gameMode === 'innerclock' ? 'mode-btn active-mode' : 'mode-btn'} onClick={() => switchGameMode('innerclock')}>{lang === 'ja' ? '⏱️ こころのとけい' : '⏱️ Inner Clock'}</button>
+              <button className={gameMode === 'mirror' ? 'mode-btn active-mode full-span' : 'mode-btn full-span'} onClick={() => switchGameMode('mirror')}>{lang === 'ja' ? '🪞 どっちのて？(たいそう左右)' : '🪞 Left or Right?'}</button>
             </div>
 
             {autoSwitchNotice && <div className="switch-banner pop-in">{autoSwitchNotice}</div>}
@@ -721,6 +729,30 @@ export function App() {
                 muted={effectiveMuted}
                 onSuccess={() => { recordActivity(); damageBoss(); setStars((s) => s + 1); }}
               />
+            )}
+
+            {gameMode === 'butterfly' && (
+              <ButterflyTraceGame lang={lang} muted={effectiveMuted} onAddStars={(n) => { recordActivity(); damageBoss(); setStars((s) => s + n); }} />
+            )}
+
+            {gameMode === 'auditory' && (
+              <AuditoryMemoryGame lang={lang} muted={effectiveMuted} onAddStars={(n) => { recordActivity(); damageBoss(); setStars((s) => s + n); }} />
+            )}
+
+            {gameMode === 'desktidy' && (
+              <DeskTidyGame lang={lang} muted={effectiveMuted} onAddStars={(n) => { recordActivity(); damageBoss(); setStars((s) => s + n); }} />
+            )}
+
+            {gameMode === 'visualsearch' && (
+              <VisualSearchGame lang={lang} muted={effectiveMuted} onAddStars={(n) => { recordActivity(); damageBoss(); setStars((s) => s + n); }} />
+            )}
+
+            {gameMode === 'innerclock' && (
+              <InnerClockGame lang={lang} muted={effectiveMuted} onAddStars={(n) => { recordActivity(); damageBoss(); setStars((s) => s + n); }} />
+            )}
+
+            {gameMode === 'mirror' && (
+              <LeftRightMirrorGame lang={lang} muted={effectiveMuted} onAddStars={(n) => { recordActivity(); damageBoss(); setStars((s) => s + n); }} />
             )}
 
             {(gameMode === 'digits' || gameMode === 'panels') && (
