@@ -115,6 +115,17 @@ const EMOTION_SCENES = [
       tl: 'Nahulog ang sorbetes sa lupa!',
       th: 'ไอศกรีมหล่นลงพื้นเสียแล้ว!',
     },
+    why: {
+      ja: 'だいすきな おやつが おちて たべられなくなると 「かなしい」 きもちに なるね。',
+      en: 'Losing a yummy treat makes people feel sad.',
+      es: 'Perder algo rico que querías comer da tristeza.',
+      pt: 'Perder um doce gostoso deixa a gente triste.',
+      vi: 'Làm rơi món ngon mình thích sẽ thấy buồn.',
+      zh: '心爱的冰淇淋掉了吃不到，心里会觉得很难过。',
+      ko: '맛있는 간식을 떨어뜨려 못 먹게 되면 슬픈 마음이 들어요.',
+      tl: 'Nakakalungkot kapag nahulog ang paboritong pagkain.',
+      th: 'เมื่อของอร่อยที่ชอบหล่นพื้นจนกินไม่ได้ คนเราก็จะรู้สึกเสียใจ',
+    },
     answerIdx: 1,
   },
   {
@@ -129,6 +140,17 @@ const EMOTION_SCENES = [
       ko: '생일에 정말 갖고 싶었던 선물을 받았어요!',
       tl: 'Nakatanggap ng regalong matagal nang gusto sa kaarawan!',
       th: 'ได้รับของขวัญวันเกิดที่อยากได้มากที่สุด!',
+    },
+    why: {
+      ja: 'ほしかった ものを もらえると こころが ぽかぽかして 「うれしい」 きもちに なるね！',
+      en: 'Getting a special gift makes people feel happy!',
+      es: 'Recibir un regalo deseado pone el corazón muy feliz.',
+      pt: 'Ganhar um presente querido deixa a gente muito feliz.',
+      vi: 'Nhận được món quà mơ ước sẽ thấy rất vui.',
+      zh: '收到一直想要的礼物，心里会觉得非常开心！',
+      ko: '갖고 싶던 선물을 받으면 마음이 따뜻해지고 기뻐요.',
+      tl: 'Masaya ang pakiramdam kapag nakatanggap ng regalong gusto.',
+      th: 'เมื่อได้รับของขวัญที่อยากได้ ใจก็จะพองโตและรู้สึกดีใจ',
     },
     answerIdx: 0,
   },
@@ -145,6 +167,17 @@ const EMOTION_SCENES = [
       tl: 'May sumira sa mga bloke na pinaghirapang itayo!',
       th: 'ตัวต่อที่ตั้งใจต่อไว้ถูกคนอื่นทำพังลงมา!',
     },
+    why: {
+      ja: 'がんばって 作った ものを こわされると 「いやだ！おこりたい！」 きもちに なるね。',
+      en: 'Having hard work ruined makes people feel angry.',
+      es: 'Cuando rompen lo que hiciste con esfuerzo, da enojo.',
+      pt: 'Quando quebram o que você montou com esforço, dá raiva.',
+      vi: 'Công sức xây dựng bị làm đổ sẽ khiến mình tức giận.',
+      zh: '辛苦搭好的作品被破坏，心里会觉得很生气。',
+      ko: '열심히 만든 것을 누가 망가뜨리면 화가 나는 마음이 들어요.',
+      tl: 'Nakakagalit kapag sinira ang pinaghirapang gawin.',
+      th: 'เมื่อสิ่งที่ตั้งใจทำถูกทำลาย ก็จะรู้สึกโกรธและไม่พอใจ',
+    },
     answerIdx: 2,
   },
   {
@@ -160,6 +193,17 @@ const EMOTION_SCENES = [
       tl: 'Biglang pumutok nang malakas ang lobo!',
       th: 'ลูกโป่งจู่ๆ ก็แตกดัง "ปัง!" ขึ้นมา!',
     },
+    why: {
+      ja: 'きゅうに おおきな おとが すると 心臓が ドキッとして 「びっくり」 するね！',
+      en: 'A sudden loud sound startles our body and makes us surprised!',
+      es: 'Un ruido fuerte de repente nos asusta y sorprende.',
+      pt: 'Um barulho alto de repente dá um susto e surpresa.',
+      vi: 'Tiếng nổ lớn bất ngờ làm tim giật mình và ngạc nhiên.',
+      zh: '突然听到巨大的响声，身体会吓一跳、感到吃惊！',
+      ko: '갑자기 큰 소리가 나면 심장이 쿵 하고 놀라게 돼요.',
+      tl: 'Nakakagulat ang biglaang malakas na tunog.',
+      th: 'เสียงดังที่เกิดขึ้นกะทันหันทำให้ตกใจสะดุ้งทันที',
+    },
     answerIdx: 3,
   },
 ];
@@ -173,18 +217,23 @@ interface FallingObj {
 
 export const MedicalTrainGame: React.FC<MedicalTrainGameProps> = ({ lang, muted, onSuccess }) => {
   const [subMode, setSubMode] = useState<'dual' | 'emotion'>('dual');
-  const t = LABELS[lang];
+  const t = LABELS[lang] || LABELS.ja;
 
   // デュアルタスク状態（3レーン・5段落下）
   const [playing, setPlaying] = useState(false);
   const [lane, setLane] = useState<number>(1);
   const [objs, setObjs] = useState<FallingObj[]>([]);
   const [score, setScore] = useState<number>(0);
+  const scoreRef = React.useRef<number>(0);
   const [timeLeft, setTimeLeft] = useState<number>(20);
 
   // 表情読み取りSST状態
   const [sceneIdx, setSceneIdx] = useState<number>(0);
-  const [sstFeedback, setSstFeedback] = useState<string | null>(null);
+  const [sstFeedback, setSstFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    scoreRef.current = score;
+  }, [score]);
 
   useEffect(() => {
     if (!playing) return;
@@ -192,7 +241,7 @@ export const MedicalTrainGame: React.FC<MedicalTrainGameProps> = ({ lang, muted,
       setTimeLeft((prev) => {
         if (prev <= 1) {
           setPlaying(false);
-          if (score >= 3) {
+          if (scoreRef.current >= 3) {
             playTone('win', muted);
             onSuccess();
           }
@@ -202,7 +251,7 @@ export const MedicalTrainGame: React.FC<MedicalTrainGameProps> = ({ lang, muted,
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [playing, score, muted, onSuccess]);
+  }, [playing, muted, onSuccess]);
 
   useEffect(() => {
     if (!playing) return;
@@ -250,19 +299,22 @@ export const MedicalTrainGame: React.FC<MedicalTrainGameProps> = ({ lang, muted,
   const currentScene = EMOTION_SCENES[sceneIdx % EMOTION_SCENES.length];
 
   const handleEmotionPick = (idx: number) => {
+    const whyText = currentScene.why[lang] || currentScene.why.ja;
+    const correctLabel = t.emotions[currentScene.answerIdx];
     if (idx === currentScene.answerIdx) {
       playTone('win', muted);
       onSuccess();
-      setSstFeedback(`⭕ ${t.emotions[idx]} ! ⭐+1`);
-      speakText(t.emotions[idx], muted, lang);
+      setSstFeedback({ ok: true, text: `⭕ ${correctLabel} ! ⭐+1\n💡 ${whyText}` });
+      speakText(`${correctLabel}。${whyText}`, muted, lang);
       setTimeout(() => {
         setSstFeedback(null);
         setSceneIdx((p) => p + 1);
-      }, 1100);
+      }, 2200);
     } else {
       playTone('lose', muted);
-      setSstFeedback('🤔 !');
-      setTimeout(() => setSstFeedback(null), 800);
+      const ansPrefix = lang === 'ja' ? '💡 こたえは' : '💡 Answer:';
+      setSstFeedback({ ok: false, text: `${ansPrefix}【${correctLabel}】\n${whyText}` });
+      speakText(whyText, muted, lang);
     }
   };
 
@@ -316,16 +368,42 @@ export const MedicalTrainGame: React.FC<MedicalTrainGameProps> = ({ lang, muted,
                 <button className="sort-btn sort-blue" onClick={() => setLane((l) => Math.max(0, l - 1))}>⬅️</button>
                 <button className="sort-btn sort-blue" onClick={() => setLane((l) => Math.min(2, l + 1))}>➡️</button>
               </div>
+              <button
+                type="button"
+                onClick={startDual}
+                style={{ marginTop: 8, padding: '6px 14px', borderRadius: 999, border: '1px solid #cbd5e1', background: '#f8fafc', color: '#475569', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+              >
+                🔄 {lang === 'ja' ? 'やりなおす' : 'Reset'}
+              </button>
             </>
           )}
         </div>
       ) : (
         <div className="logic-card">
-          {sstFeedback && <div className="clear-banner pop-in">{sstFeedback}</div>}
+          {sstFeedback && (
+            <div
+              className="clear-banner pop-in"
+              style={{
+                whiteSpace: 'pre-wrap',
+                background: sstFeedback.ok ? '#dcfce7' : '#fef3c7',
+                color: sstFeedback.ok ? '#166534' : '#92400e',
+                border: sstFeedback.ok ? '2px solid #22c55e' : '2px solid #f59e0b',
+              }}
+            >
+              {sstFeedback.text}
+            </div>
+          )}
           <div className="logic-emoji">{currentScene.sceneEmoji}</div>
-          <p className="logic-hint" onClick={() => speakText(currentScene.text[lang], muted, lang)}>
-            {currentScene.text[lang]} 🔊
+          <p className="logic-hint" onClick={() => speakText(currentScene.text[lang] || currentScene.text.ja, muted, lang)}>
+            {currentScene.text[lang] || currentScene.text.ja}
           </p>
+          <button
+            type="button"
+            onClick={() => speakText(currentScene.text[lang] || currentScene.text.ja, muted, lang)}
+            style={{ marginBottom: 8, padding: '6px 14px', borderRadius: 999, border: '1.5px solid #38bdf8', background: '#f0f9ff', color: '#0369a1', fontWeight: 800, fontSize: 12.5, cursor: 'pointer' }}
+          >
+            🔊 {lang === 'ja' ? 'もう1かいきく' : 'Listen Again'}
+          </button>
           <p style={{ fontSize: '0.82rem', fontWeight: 800, color: '#475569', margin: '0 0 10px' }}>
             {t.emotionPrompt}
           </p>
