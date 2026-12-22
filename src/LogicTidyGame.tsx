@@ -297,8 +297,8 @@ export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuc
         {[
           { id: 'vocab' as const, label: lang === 'ja' ? '🧠 ことば250' : '🧠 250 Words', activeBg: 'linear-gradient(135deg, #4f46e5, #7c3aed)' },
           { id: 'shiritori' as const, label: lang === 'ja' ? '🔗 しりとり' : '🔗 Word Chain', activeBg: 'linear-gradient(135deg, #ea580c, #f59e0b)' },
-          { id: 'tidy' as const, label: lang === 'ja' ? '🧺 おかたづけ' : '🧺 Tidy Sort', activeBg: 'linear-gradient(135deg, #059669, #10b981)' },
-          { id: 'care' as const, label: lang === 'ja' ? '🆘 SOS・タイマー' : '🆘 SOS/Timer', activeBg: 'linear-gradient(135deg, #e11d48, #f43f5e)' },
+          { id: 'tidy' as const, label: lang === 'ja' ? '🧺 なかまわけ' : '🧺 Tidy Sort', activeBg: 'linear-gradient(135deg, #059669, #10b981)' },
+          { id: 'care' as const, label: lang === 'ja' ? '🆘 きんきゅう' : '🆘 SOS/Timer', activeBg: 'linear-gradient(135deg, #e11d48, #f43f5e)' },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -444,7 +444,7 @@ export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuc
       {mode === 'tidy' && (
         <div style={{ background: '#ffffff', borderRadius: '20px', padding: '14px', boxShadow: '0 4px 14px rgba(0,0,0,0.08)', textAlign: 'center' }}>
           <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#475569', marginBottom: '6px' }}>
-            {lang === 'ja' ? 'どこの おへやに おかたづけ する？' : 'Which box does this belong in?'}
+            {lang === 'ja' ? 'これは どの なかま かな？' : 'Which box does this belong in?'}
           </div>
           <div onClick={speakCurrent} style={{ background: '#fefce8', border: '2px solid #facc15', borderRadius: '18px', padding: '14px', marginBottom: '12px', cursor: 'pointer' }}>
             <div style={{ fontSize: '3.2rem', lineHeight: 1.1 }}>{currentTidy.emoji}</div>
@@ -455,7 +455,7 @@ export const LogicTidyGame: React.FC<LogicTidyGameProps> = ({ lang, muted, onSuc
 
           {tidyFeedback === 'ok' && (
             <div style={{ color: '#16a34a', fontWeight: 900, fontSize: '1.05rem', marginBottom: '8px' }}>
-              ✨ {lang === 'ja' ? 'ばっちり おかたづけ できたね！' : 'Awesome job tidying up!'}
+              ✨ {lang === 'ja' ? 'ばっちり なかまわけ できたね！' : 'Awesome job tidying up!'}
             </div>
           )}
           {tidyFeedback === 'ng' && (
