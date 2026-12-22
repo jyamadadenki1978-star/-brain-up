@@ -351,7 +351,7 @@ export function App() {
         setPhase('result');
       } else {
         playTone('lose', effectiveMuted);
-        const prevLevel = Math.max(2, currentLevel - 1);
+        const prevLevel = Math.max(1, currentLevel - 1);
         if (gameMode === 'digits') setDigitLevel(prevLevel);
         else setPanelLevel(prevLevel);
         setCombo(0);
@@ -363,7 +363,14 @@ export function App() {
           switchGameMode(nextGame, true);
           return;
         }
-        setLastResult({ ok: false, msg: `(${matchCount}/${sequence.length})` });
+        const ansText = gameMode === 'digits' ? sequence.join(' → ') : sequence.map((n) => `${n + 1}ばん`).join(' → ');
+        const myText = gameMode === 'digits' ? next.join(' → ') : next.map((n: number) => `${n + 1}ばん`).join(' → ');
+        setLastResult({
+          ok: false,
+          msg: lang === 'ja'
+            ? `ざんねん！ せいかい：【 ${ansText} 】 ／ あなた：【 ${myText} 】`
+            : `Answer: [ ${ansText} ] / Yours: [ ${myText} ]`
+        });
         setPhase('result');
       }
     }
