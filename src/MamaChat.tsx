@@ -1,3 +1,4 @@
+import { safeCopy } from './safeCopy';
 import React, { useState, useRef } from 'react';
 import { detectTopic, getOfflineCounselorReply, type Topic } from './mamaBrain';
 import { REGIONS, type LangCode, type RegionCode } from './i18n';
@@ -369,7 +370,7 @@ Area / 地域: ${localCity || region}
 - Please speak slowly or use simple words/written notes if possible.`;
 
   const copyMemo = () => {
-    navigator.clipboard?.writeText(memoText);
+    void safeCopy(memoText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -381,7 +382,7 @@ Area / 地域: ${localCity || region}
     const promptText = lang === 'ja'
       ? `あなたは発達特性（ASD/ADHD/DCD等）のある子どもと保護者に寄り添う経験豊富な児童精神科医・相談支援専門員です。親御さんを絶対に責めず、温かい言葉で以下の相談に答えてください。\n\n【居住地域】${area}\n【今の悩み】${worry}\n\n以下の4点を分かりやすく教えてください：\n1. まず親御さんの気持ちへの共感と安心メッセージ\n2. 脳や発達の仕組みから見た理由（なぜ起きるのか）\n3. 明日から無理なく試せる3つの現実的な解決策・公的制度の活用法\n4. 園・学校・職場・家族にそのまま送れる丁寧な連絡文テンプレート`
       : `You are a compassionate developmental pediatrician and family care specialist supporting parents of neurodivergent children (ASD/ADHD/DCD). Never blame the parent. Respond warmly to:\n\n[Area] ${area}\n[Worry] ${worry}\n\nPlease provide:\n1. Warm validation and reassurance\n2. Brain/developmental explanation\n3. 3 practical steps & local public support ideas\n4. A polite message template to share with school, workplace, or family.`;
-    navigator.clipboard?.writeText(promptText);
+    void safeCopy(promptText);
     setAiPromptCopied(true);
     setTimeout(() => setAiPromptCopied(false), 3500);
   };

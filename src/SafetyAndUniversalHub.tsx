@@ -1,3 +1,4 @@
+import { safeCopy } from './safeCopy';
 import { useState } from 'react';
 import { playTone } from './sound';
 import { speakText } from './voice';
@@ -135,7 +136,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
             if (navigator.share) {
               navigator.share({ title: 'HugKids', text, url }).catch(() => {});
             } else {
-              navigator.clipboard?.writeText(text + '\n' + url);
+              void safeCopy(text + '\n' + url);
               alert('紹介文とURLをコピーしました！LINEやSNSにそのまま貼り付けられます。');
             }
           }}

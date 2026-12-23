@@ -1,3 +1,4 @@
+import { safeCopy } from './safeCopy';
 import React, { useState } from 'react';
 import type { LangCode } from './i18n';
 
@@ -273,7 +274,7 @@ export const PublicSosGuide: React.FC<PublicSosGuideProps> = ({ lang }) => {
   const t = GLOBAL_SOS[lang] || GLOBAL_SOS.ja;
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(t.memoBody);
+    void safeCopy(t.memoBody);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };

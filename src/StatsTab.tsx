@@ -1,3 +1,4 @@
+import { safeCopy } from './safeCopy';
 import { analyzeBehavior } from './aiObserver';
 import { VOCAB_250 } from './vocabData';
 import { getMasteredCount } from './forgettingCurve';
@@ -399,7 +400,7 @@ export const StatsTab: React.FC<StatsTabProps> = ({ forcedView,
             '・累計トレーニング回数: ' + totalPlays + '回',
           ];
           const aiReport = analyzeBehavior(lang).doctorSummary;
-          navigator.clipboard?.writeText([...lines, '', aiReport].join('\n'));
+          void safeCopy([...lines, '', aiReport].join('\n'));
           alert('先生に見せる成長レポートをコピーしました！');
         };
         return (
