@@ -1,3 +1,4 @@
+import { showToast } from './toast';
 import { safeCopy } from './safeCopy';
 import { analyzeBehavior } from './aiObserver';
 import { VOCAB_250 } from './vocabData';
@@ -401,7 +402,7 @@ export const StatsTab: React.FC<StatsTabProps> = ({ forcedView,
           ];
           const aiReport = analyzeBehavior(lang).doctorSummary;
           void safeCopy([...lines, '', aiReport].join('\n'));
-          alert('先生に見せる成長レポートをコピーしました！');
+          showToast('先生に見せる成長レポートをコピーしました！');
         };
         return (
           <div style={{ background: '#ffffff', borderRadius: '18px', padding: '14px', marginBottom: '12px', border: '2px solid #818cf8', boxShadow: '0 3px 10px rgba(0,0,0,0.06)' }}>

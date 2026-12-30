@@ -1,3 +1,4 @@
+import { showToast } from './toast';
 import { safeCopy } from './safeCopy';
 import { useState } from 'react';
 import { playTone } from './sound';
@@ -73,10 +74,10 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
         if (typeof v === 'string') localStorage.setItem(k, v);
       });
       playTone('win', settings.sfxOff);
-      alert('データを復元しました！画面を再読み込みします。');
+      showToast('データを復元しました！画面を再読み込みします。');
       window.location.reload();
     } catch {
-      alert('バックアップ文字列が正しくありません。');
+      showToast('バックアップ文字列が正しくありません。');
     }
   };
 
@@ -137,7 +138,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
               navigator.share({ title: 'HugKids', text, url }).catch(() => {});
             } else {
               void safeCopy(text + '\n' + url);
-              alert('紹介文とURLをコピーしました！LINEやSNSにそのまま貼り付けられます。');
+              showToast('紹介文とURLをコピーしました！LINEやSNSにそのまま貼り付けられます。');
             }
           }}
           style={{ padding: '10px 18px', borderRadius: 12, border: 'none', background: '#2563eb', color: '#fff', fontWeight: 900, fontSize: 13, cursor: 'pointer' }}
@@ -166,7 +167,7 @@ export function SafetyAndUniversalHub({ lang, settings, onChangeSettings }: Prop
             <button
               onClick={() => {
                 if (gateInput.trim() === '7') setUnlocked(true);
-                else alert('「3 + 4」の答え（7）を入れてください');
+                else showToast('「3 + 4」の答え（7）を入れてください');
               }}
               style={{ padding: '8px 16px', borderRadius: 10, border: 'none', background: '#e11d48', color: '#fff', fontWeight: 800, cursor: 'pointer' }}
             >
