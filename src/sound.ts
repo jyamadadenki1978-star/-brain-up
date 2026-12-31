@@ -1,10 +1,17 @@
 export type ToneType = 'tap' | 'flash' | 'win' | 'lose' | 'step' | 'switch' | 'chime' | 'whoosh';
 
+let sharedCtx: AudioContext | null = null;
+let lastPlay = 0;
 export function playTone(type: ToneType, muted: boolean, pitchIndex = 0) {
   if (muted) return;
+  const t = performance.now();
+  if (type === 'tap' && t - lastPlay < 55) return;
+  lastPlay = t;
   try {
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new AudioCtx();
+    if (!sharedCtx || sharedCtx.state === 'closed') sharedCtx = new AudioCtx();
+    if (sharedCtx.state === 'suspended') sharedCtx.resume();
+    const ctx = sharedCtx;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
@@ -85,3 +92,4 @@ export function playTone(type: ToneType, muted: boolean, pitchIndex = 0) {
     // 音声非対応環境は無視
   }
 }
+if(typeof window!=="undefined"){window.addEventListener("pointerdown",()=>{try{const A=window.AudioContext||(window as unknown as {webkitAudioContext:typeof AudioContext}).webkitAudioContext;if(!sharedCtx)sharedCtx=new A();if(sharedCtx.state==="suspended")sharedCtx.resume();}catch{}},{once:true,passive:true});}
