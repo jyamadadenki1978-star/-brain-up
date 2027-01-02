@@ -1,32 +1,18 @@
 import { useState, useEffect } from 'react';
 import { playTone } from './sound';
 import { speakText } from './voice';
-import type { LangCode } from './i18n';
+import { type LangCode } from './i18n';
 import { recordBehavior } from './aiObserver';
 
-interface Props {
-  lang: string;
-  muted: boolean;
-  noTextMode?: boolean;
-  onAddStars: (n: number) => void;
-  onClose?: () => void;
-  initialTab?: 'smash' | 'social';
-}
+interface Choice { emoji: string; labelJa: string; labelEn: string; isSafe: boolean; resultJa: string; resultEn: string; }
+interface SocialScenario { id?: string; emoji: string; situationJa: string; situationEn: string; choices: Choice[]; }
+interface Props { lang: string; muted: boolean; noTextMode?: boolean; onAddStars: (n: number) => void; onClose?: () => void; initialTab?: 'smash' | 'social'; }
 
-interface SocialScenario {
-  id: string;
-  emoji: string;
-  situationJa: string;
-  situationEn: string;
-  choices: {
-    emoji: string;
-    labelJa: string;
-    labelEn: string;
-    isSafe: boolean;
-    resultJa: string;
-    resultEn: string;
-  }[];
-}
+const FEELINGS = [
+  { id: 'volcano', emoji: '🌋', ja: 'カッカ・いかり', en: 'Hot Anger', color: '#f97316' },
+  { id: 'storm', emoji: '⛈️', ja: 'イライラ・もやもや', en: 'Stormy', color: '#eab308' },
+  { id: 'cloud', emoji: '☁️', ja: 'しょんぼり・ふあん', en: 'Cloudy Sad', color: '#38bdf8' },
+];
 
 const SOCIAL_SCENARIOS: SocialScenario[] = [
   {
@@ -72,193 +58,75 @@ const SOCIAL_SCENARIOS: SocialScenario[] = [
 ];
 
 export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars, onClose, initialTab }: Props) {
-  const [subTab, setSubTab] = useState<'smash' | 'social' | 'parent'>(initialTab || 'smash');
-
-  // 1. イライラ爆発道場（岩破壊 → 3秒深呼吸 → 振り返り）
-  const [smashStep, setSmashStep] = useState<'hit' | 'breathe' | 'reflect'>('hit');
-  const [hp, setHp] = useState<number>(10);
-  const [breathePhase, setBreathePhase] = useState<'in' | 'out'>('in');
-  const [breatheCount, setBreatheCount] = useState<number>(3);
-  const [, setBreatheRounds] = useState<number>(0);
-
-  // 2. 対人シミュレーション
-  const [scIdx, setScIdx] = useState<number>(0);
+  const [subTab, setSubTab] = useState<'calm' | 'social' | 'parent'>(initialTab === 'social' ? 'social' : 'calm');
+  const [step, setStep] = useState<'label' | 'pulse' | 'reflect'>('label');
+  const [picked, setPicked] = useState(FEELINGS[0]);
+  const [inhale, setInhale] = useState(true);
+  const [scIdx, setScIdx] = useState(0);
   const [scFeedback, setScFeedback] = useState<{ ok: boolean; text: string } | null>(null);
-
-  // 3. 親用 6秒+10秒アンガーブレーキ
-  const [parentRunning, setParentRunning] = useState<boolean>(false);
-  const [parentSec, setParentSec] = useState<number>(16);
-
+  const [parentRunning, setParentRunning] = useState(false);
+  const [parentSec, setParentSec] = useState(16);
   useEffect(() => {
-    if (subTab !== 'smash' || smashStep !== 'breathe') return;
-    let tick = 0; // 1サイクル9秒(吸う3秒+吐く6秒) × 3回 = 27秒
-    setBreathePhase('in');
-    setBreatheCount(3);
-    let timer: ReturnType<typeof setInterval> | null = null;
-    const delayId = setTimeout(() => {
-      if (lang === 'ja') speakText('すってー', muted, lang as LangCode);
-      timer = setInterval(() => {
-        tick += 1;
-        if (tick >= 10) {
-          if (timer) clearInterval(timer);
-          setSmashStep('reflect');
-          playTone('win', muted);
-          if (lang === 'ja') speakText('おしまい！とっても じょうずに できたね', muted, lang as LangCode);
-          return;
-        }
-        const secInCycle = tick % 5; // 0..2:吸う(3秒), 3..8:吐く(6秒)
-        const isIn = secInCycle < 2;
-        const remain = isIn ? (2 - secInCycle) : (3 - (secInCycle - 2));
-        setBreathePhase(isIn ? 'in' : 'out');
-        setBreatheCount(remain);
-        if (secInCycle === 0 && lang === 'ja') {
-          speakText('すってー', muted, lang as LangCode);
-        } else if (secInCycle === 2 && lang === 'ja') {
-          speakText('はいてー', muted, lang as LangCode);
-        }
-      }, 1000);
+    if (subTab !== 'calm' || step !== 'pulse') return;
+    setInhale(true);
+    let half = 0;
+    const t = setInterval(() => {
+      half += 1;
+      if (half >= 6) { clearInterval(t); setStep('reflect'); playTone('win', muted); return; }
+      setInhale(half % 2 === 0);
     }, 2500);
-    return () => {
-      clearTimeout(delayId);
-      if (timer) clearInterval(timer);
-    };
-  }, [subTab, smashStep, muted, lang]);
+    return () => clearInterval(t);
+  }, [subTab, step, muted]);
 
   useEffect(() => {
     if (!parentRunning) return;
-    const timer = setInterval(() => {
-      setParentSec((s) => {
-        if (s <= 1) {
-          setParentRunning(false);
-          playTone('win', muted);
-          return 16;
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
+    const t = setInterval(() => setParentSec((s) => (s <= 1 ? (setParentRunning(false), playTone('win', muted), 16) : s - 1)), 1000);
+    return () => clearInterval(t);
   }, [parentRunning, muted]);
 
-  const handleSmash = () => {
-    playTone('tap', muted);
-    if (hp > 1) {
-      setHp(hp - 1);
-    } else {
-      setHp(0); recordBehavior(250, true, 'anger_smash');
-      setSmashStep('breathe');
-      setBreathePhase('in');
-      setBreatheCount(3);
-      setBreatheRounds(0);
-      speakText(lang === 'ja' ? 'やったね！いわが われたよ！ふぅーっ、ゆっくり しんこきゅう しようね' : 'Great job! Now breathe slowly', muted, lang as LangCode);
-    }
+  const pickFeeling = (f: typeof FEELINGS[0]) => {
+    setPicked(f); playTone("tap", muted); recordBehavior(250, true, "ruler_label"); setStep("pulse");
+    if (!muted && lang === "ja") speakText(f.ja + "だね。光に合わせてゆっくり呼吸しよう", muted, lang as LangCode);
   };
-
-  const resetSmash = () => {
-    setHp(10);
-    setSmashStep('hit');
-  };
-
-  const scenario = SOCIAL_SCENARIOS[scIdx % SOCIAL_SCENARIOS.length];
-
+  const sc = SOCIAL_SCENARIOS[scIdx % SOCIAL_SCENARIOS.length];
   return (
-    <div style={{ background: '#fff7ed', border: '3px solid #fb923c', borderRadius: 20, padding: 14, marginBottom: 14 }}>
+    <div style={{ background: '#0f172a', border: '2px solid #eab308', borderRadius: 20, padding: 14, marginBottom: 14, color: '#f8fafc' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <div style={{ fontWeight: 900, fontSize: 17, color: '#c2410c' }}>
-          {initialTab === 'social' ? (lang === 'ja' ? '🛡️ おともだち・トラブル練習' : 'Social Practice') : (lang === 'ja' ? '💥 イライラ爆発＆クールダウン' : 'Cool-Down Smash')}
-        </div>
-        {onClose && (
-          <button onClick={onClose} style={{ background: '#fed7aa', border: 'none', borderRadius: 12, padding: '6px 12px', fontWeight: 800, cursor: 'pointer' }}>
-            ✕
+        <div style={{ fontWeight: 900, fontSize: 16, color: '#fde047' }}>{lang === 'ja' ? '🌙 ほのか鎮静＆対人道場' : 'Calm & Social Dojo'}</div>
+        {onClose && <button onClick={onClose} style={{ background: '#1e293b', color: '#fde047', border: '1px solid #eab308', borderRadius: 10, padding: '4px 10px', cursor: 'pointer' }}>✕</button>}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, marginBottom: 12 }}>
+        {(['calm', 'social', 'parent'] as const).map((t) => (
+          <button key={t} onClick={() => { setSubTab(t); setStep('label'); }} style={{ padding: '8px 4px', borderRadius: 10, border: '1px solid #eab308', fontWeight: 800, fontSize: 12, background: subTab === t ? '#eab308' : '#1e293b', color: subTab === t ? '#0f172a' : '#fef08a', cursor: 'pointer' }}>
+            {t === 'calm' ? '🌙 ほのか呼吸' : t === 'social' ? '🛡️ 修羅場練習' : '🛑 親ブレーキ'}
           </button>
-        )}
+        ))}
       </div>
-
-      {/* 3モード切替ボタン */}
-      {!initialTab && (
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 12 }}>
-        <button
-          onClick={() => { setSubTab('smash'); resetSmash(); }}
-          style={{ padding: '10px 4px', borderRadius: 12, border: 'none', fontWeight: 800, fontSize: 13, background: subTab === 'smash' ? '#ea580c' : '#ffedd5', color: subTab === 'smash' ? '#fff' : '#9a3412', cursor: 'pointer' }}
-        >
-          🪨 {noTextMode ? '💥' : (lang === 'ja' ? 'いわ破壊' : 'Smash')}
-        </button>
-        <button
-          onClick={() => { setSubTab('social'); setScFeedback(null); }}
-          style={{ padding: '10px 4px', borderRadius: 12, border: 'none', fontWeight: 800, fontSize: 13, background: subTab === 'social' ? '#0284c7' : '#e0f2fe', color: subTab === 'social' ? '#fff' : '#075985', cursor: 'pointer' }}
-        >
-          🛡️ {noTextMode ? '🤝' : (lang === 'ja' ? '修羅場練習' : 'Social Sim')}
-        </button>
-
-      </div>
-      )}
-
-      {/* 1. 子ども用：岩破壊 → 3秒深呼吸 → 振り返り */}
-      {subTab === 'smash' && (
-        <div style={{ textAlign: 'center', padding: 10, background: '#fff', borderRadius: 16 }}>
-          {smashStep === 'hit' && (
-            <>
-              {!noTextMode && (
-                <div style={{ fontWeight: 800, fontSize: 15, color: '#9a3412', marginBottom: 8 }}>
-                  {lang === 'ja' ? 'イライラ岩を 連打（れんだ）で ぶっこわせ！' : 'Tap fast to smash the anger rock!'}
-                </div>
-              )}
-              <button
-                onClick={handleSmash}
-                style={{
-                  width: 160, height: 160, borderRadius: '50%', border: '4px solid #f97316',
-                  background: 'radial-gradient(circle, #ffedd5, #fdba74)', fontSize: 72,
-                  cursor: 'pointer', transform: `scale(${0.85 + (hp / 10) * 0.35})`, transition: 'transform 0.06s', willChange: 'transform', touchAction: 'manipulation'
-                }}
-              >
-                {hp > 6 ? '🪨' : hp > 3 ? '🌋' : '💥'}
-              </button>
-              <div style={{ marginTop: 8, fontWeight: 900, fontSize: 18, color: '#ea580c' }}>
-                HP: {'❤️'.repeat(Math.min(hp, 5))} ({hp})
-              </div>
-            </>
-          )}
-
-          {smashStep === 'breathe' && (
-            <div style={{ padding: 12 }}>
-              <div style={{ fontSize: 64, marginBottom: 6 }}>{breathePhase === 'in' ? '🌬️' : '😮‍💨'}</div>
-              <div style={{ fontWeight: 900, fontSize: 22, color: '#0284c7' }}>
-                {breathePhase === 'in'
-                  ? (lang === 'ja' ? '3びょう すってー……〜' : 'Breathe IN (3s)')
-                  : (lang === 'ja' ? '6びょう はいてー……' : 'Breathe OUT (3s)')}
-              </div>
-              <div style={{ fontSize: 44, fontWeight: 900, color: '#0369a1', margin: '8px 0' }}>{breatheCount}</div>
+      {subTab === 'calm' && (
+        <div style={{ textAlign: 'center', padding: 14, background: '#1e293b', borderRadius: 16 }}>
+          {step === 'label' && (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
+              {FEELINGS.map((f) => (
+                <button key={f.id} onClick={() => pickFeeling(f)} style={{ padding: 12, borderRadius: 14, border: `2px solid ${f.color}`, background: '#0f172a', color: '#f8fafc', cursor: 'pointer' }}>
+                  <div style={{ fontSize: 36 }}>{f.emoji}</div>
+                  {!noTextMode && <div style={{ fontSize: 12, fontWeight: 800, marginTop: 4 }}>{lang === 'ja' ? f.ja : f.en}</div>}
+                </button>
+              ))}
             </div>
           )}
-
-          {smashStep === 'reflect' && (
-            <div style={{ padding: 8 }}>
-              <div style={{ fontSize: 44 }}>🌈✨</div>
-              {!noTextMode && (
-                <div style={{ fontWeight: 800, fontSize: 15, color: '#15803d', marginBottom: 10 }}>
-                  {lang === 'ja' ? 'おちついたね！つぎは どうする？ 絵をえらぼう' : 'Calm now! Pick your next move:'}
-                </div>
-              )}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                {[
-                  { e: '💧', t: 'おみずをのむ' },
-                  { e: '🗣️', t: 'ことばでつたえる' },
-                  { e: '🧸', t: 'すきなことをする' },
-                  { e: '🛋️', t: 'すこし休む' },
-                ].map((item) => (
-                  <button
-                    key={item.e}
-                    onClick={() => {
-                      playTone('win', muted);
-                      onAddStars(2);
-                      resetSmash();
-                    }}
-                    style={{ padding: 12, borderRadius: 14, border: '2px solid #86efac', background: '#f0fdf4', fontSize: 28, cursor: 'pointer' }}
-                  >
-                    <div>{item.e}</div>
-                    {!noTextMode && <div style={{ fontSize: 12, fontWeight: 800, color: '#166534' }}>{item.t}</div>}
-                  </button>
-                ))}
-              </div>
+          {step === 'pulse' && (
+            <div style={{ padding: 24 }}><div style={{ fontSize: 32, marginBottom: 10 }}>{picked.emoji}</div>
+              <div style={{ width: 96, height: 96, margin: '0 auto', borderRadius: '50%', background: 'radial-gradient(circle, rgba(253,224,71,0.55) 0%, rgba(15,23,42,0) 72%)', transform: `scale(${inhale ? 1.45 : 0.75})`, transition: 'transform 2.5s ease-in-out', willChange: 'transform' }} />
+              {!noTextMode && <div style={{ marginTop: 18, fontSize: 13, color: '#fef08a', opacity: 0.85 }}>{inhale ? '… ゆっくり すう …' : '… 静かに はく …'}</div>}
+            </div>
+          )}
+          {step === 'reflect' && (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              {[{ e: '💧', t: 'おみず' }, { e: '🗣️', t: 'ことば' }, { e: '🧸', t: 'すきなこと' }, { e: '🛋️', t: 'やすむ' }].map((x) => (
+                <button key={x.e} onClick={() => { playTone('win', muted); onAddStars(2); setStep('label'); }} style={{ padding: 10, borderRadius: 12, border: '1px solid #eab308', background: '#0f172a', color: '#fef08a', cursor: 'pointer' }}>
+                  <div style={{ fontSize: 26 }}>{x.e}</div>{!noTextMode && <div style={{ fontSize: 12 }}>{x.t}</div>}
+                </button>
+              ))}
             </div>
           )}
         </div>
@@ -267,12 +135,12 @@ export function AngerAndSocialDojo({ lang, muted, noTextMode = false, onAddStars
       {/* 2. 対人・修羅場シミュレーション */}
       {subTab === 'social' && (
         <div style={{ background: '#fff', borderRadius: 16, padding: 12, textAlign: 'center' }}>
-          <div style={{ fontSize: 46, marginBottom: 6 }}>{scenario.emoji}</div>
+          <div style={{ fontSize: 46, marginBottom: 6 }}>{sc.emoji}</div>
           <div style={{ fontWeight: 900, fontSize: 15, color: '#0f172a', marginBottom: 10 }}>
-            {lang === 'ja' ? scenario.situationJa : scenario.situationEn}
+            {lang === 'ja' ? sc.situationJa : sc.situationEn}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            {scenario.choices.map((c, idx) => (
+            {sc.choices.map((c, idx) => (
               <button
                 key={idx}
                 onClick={() => {

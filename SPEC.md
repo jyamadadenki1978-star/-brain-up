@@ -45,3 +45,6 @@
 ## 5. 次のステップ（新しいスレッドで進めること）
 1. **Android 提出用ファイル（`.apk` / `.aab`）の自動ビルド設定**: GitHub Actions を使ってクラウド上でAndroidアプリを自動作成する
 2. **ストア登録・公開手続き**: Google Play Console（初回約3,700円）および Apple Developer Program（年間約15,000円・プリペイド/デビットカード可）での申請
+
+
+- 1/2完了: AngerAndSocialDojo.tsxをRULER感情ラベリング＋微光パルス呼吸へ刷新(ビルド合格)。次は最新医学エビデンス調査＆全ゲーム厳密審査を実施
