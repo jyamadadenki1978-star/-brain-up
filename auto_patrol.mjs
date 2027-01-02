@@ -65,8 +65,8 @@ try {
         const beforeHtml = await page.locator('body').innerHTML();
         try {
           await btn.click({ timeout: 1500 });
-          clickCount++;
-          await page.waitForTimeout(250);
+          clickCount++;process.stdout.write(`⏳ 巡回中: ${clickCount}件 [${label.slice(0,12)}]   `);
+          await page.waitForTimeout(80);
           const afterHtml = await page.locator('body').innerHTML();
           if (beforeHtml === afterHtml) {
             deadButtons.push(label);
