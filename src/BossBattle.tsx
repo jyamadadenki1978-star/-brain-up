@@ -7,10 +7,10 @@ interface BossBattleProps {
 }
 
 const BOSS_LIST = [
-  { emoji: '👾', name: 'モヤモヤ怪獣' },
-  { emoji: '🦖', name: 'イライラ恐竜' },
-  { emoji: '👻', name: 'わすれんぼオバケ' },
-  { emoji: '🛸', name: 'パニックUFO' },
+  { emoji: '👾', name: 'モヤモヤちゃん' },
+  { emoji: '🦖', name: 'イライラくん' },
+  { emoji: '👻', name: 'わすれんぼちゃん' },
+  { emoji: '🛸', name: 'パニックくん' },
 ];
 
 export const BossBattle: React.FC<BossBattleProps> = ({ bossHp, maxHp, defeatedCount }) => {
@@ -21,14 +21,14 @@ export const BossBattle: React.FC<BossBattleProps> = ({ bossHp, maxHp, defeatedC
     <div className="boss-bar-card">
       <div className="boss-top">
         <span className="boss-name">
-          {boss.emoji} {boss.name}（撃破 {defeatedCount}たい）
+          {boss.emoji} {boss.name}（スヤスヤ {defeatedCount}たい）
         </span>
         <span className="boss-hp-text">
-          あと {bossHp}かい せいかいで げきは！
+          あと {bossHp}かい せいかいで スヤスヤねむるよ💤
         </span>
       </div>
       <div style={{ fontSize: '0.78rem', color: '#636e72', marginBottom: '4px', fontWeight: 'bold' }}>
-        ⚡ {maxHp}回せいかいで 1たい げきは！（HP {bossHp} / {maxHp}）
+        🫧 {maxHp}回せいかいで 1たい スヤスヤねむるよ💤（モヤモヤのこり {bossHp} / {maxHp}）
       </div>
       <div className="boss-hp-bg">
         <div className="boss-hp-fill" style={{ width: `${percent}%` }} />

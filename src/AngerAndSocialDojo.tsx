@@ -41,8 +41,8 @@ const SOCIAL_SCENARIOS: SocialScenario[] = [
     situationJa: 'たのしみにしていた 予定が きゅうに 変わった！',
     situationEn: 'A fun plan suddenly changed!',
     choices: [
-      { emoji: '💥', labelJa: 'あばれる', labelEn: 'Throw things', isSafe: false, resultJa: 'あばれると もっと つらくなる。まず 3秒 深呼吸しよう！', resultEn: 'Tantrums hurt more. Take a 3-second breath first!' },
-      { emoji: '😮‍💨🔄', labelJa: '3秒しんこきゅう', labelEn: 'Breathe 3s & pick plan B', isSafe: true, resultJa: 'すごい切り替え力！脳が どんどん 強くなっているよ！', resultEn: 'Amazing flexibility! Your brain is getting stronger!' },
+      { emoji: '💥', labelJa: 'あばれる', labelEn: 'Throw things', isSafe: false, resultJa: 'きゅうに 変わると ビックリするよね！まず ふーっと 長く 息をはこう！', resultEn: 'Tantrums hurt more. Take a 3-second breath first!' },
+      { emoji: '😮‍💨🔄', labelJa: 'ふーっとしんこきゅう', labelEn: 'Breathe 3s & pick plan B', isSafe: true, resultJa: 'すごい切り替え力！脳が どんどん 強くなっているよ！', resultEn: 'Amazing flexibility! Your brain is getting stronger!' },
     ],
   },
   {
